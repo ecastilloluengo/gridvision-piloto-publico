@@ -1,0 +1,23 @@
+{
+  "mes": "2027-01",
+  "corte": "2027-01-02T14:51:26-03:00",
+  "metodologia": "GridVision referencial. Última observación retenida máximo 20 minutos; no oficial CEN.",
+  "centrales": {
+    "capullo": {
+      "disponibilidad_estimada_pct": 100.0,
+      "cobertura_temporal_pct": 1.26,
+      "horas_observadas": 0.49,
+      "horas_sin_fuente": 0.0,
+      "horas_senal_invalidas": 0.0,
+      "variables": 15
+    },
+    "pulelfu": {
+      "disponibilidad_estimada_pct": 100.0,
+      "cobertura_temporal_pct": 1.26,
+      "horas_observadas": 0.49,
+      "horas_sin_fuente": 0.0,
+      "horas_senal_invalidas": 0.0,
+      "variables": 30
+    }
+  }
+}
