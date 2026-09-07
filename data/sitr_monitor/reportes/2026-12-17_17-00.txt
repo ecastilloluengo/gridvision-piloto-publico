@@ -1,0 +1,94 @@
+📡 REPORTE SITR
+17-12-2026 | Corte 17:00
+
+🟢 ESTADO GENERAL: NORMAL
+
+Período: 09:00 → 17:00
+
+CENTRAL CAPULLO
+15/15 variables válidas
+Disponibilidad SITR: 100 %
+
+CENTRAL PULELFU
+30/30 variables válidas
+Disponibilidad SITR: 100 %
+
+RESUMEN
+45/45 variables válidas
+0 variables faltantes
+0 incidencias
+
+FUENTE CEN
+🟢 Actualizada
+Última actualización: 17-12-2026 19:43
+Antigüedad: 8 min
+
+ÚLTIMA EVIDENCIA PREVIA AL CORTE
+16:15 · 30/45 válidas · CEN fresco (6 min)
+
+EVENTOS DEL PERÍODO
+🔴 16:15 — CAPULLO
+Variable: PULELFU   66   B2     Q
+Condición: Inválido
+
+🔴 16:15 — CAPULLO
+Variable: PULELFU   66   B2     P
+Condición: Inválido
+
+🔴 16:15 — CAPULLO
+Variable: PULELFU   66   BP     V
+Condición: Inválido
+
+🔴 16:15 — CAPULLO
+Variable: PULELFU   66   B2     DESC1
+Condición: Inválido
+
+🔴 16:15 — CAPULLO
+Variable: PULELFU   66   B2     INT
+Condición: Inválido
+
+🔴 16:15 — CAPULLO
+Variable: PULELFU   66   B2     DESC2
+Condición: Inválido
+
+🔴 16:15 — CAPULLO
+Variable: CAPULLO   66   BG     INT
+Condición: Inválido
+
+🔴 16:15 — CAPULLO
+Variable: CAPULLO   TR01   ATF
+Condición: Inválido
+
+🔴 16:15 — CAPULLO
+Variable: CAPULLO   TR01   ATV
+Condición: Inválido
+
+🔴 16:15 — CAPULLO
+Variable: CAPULLO   13.  GEN1   V
+Condición: Inválido
+
+🔴 16:15 — CAPULLO
+Variable: CAPULLO   13.  GEN1   Q
+Condición: Inválido
+
+🔴 16:15 — CAPULLO
+Variable: CAPULLO   13.  GEN1   P
+Condición: Inválido
+
+🔴 16:15 — CAPULLO
+Variable: CAPULLO   13.  GEN1   F
+Condición: Inválido
+
+🔴 16:15 — CAPULLO
+Variable: CAPULLO   TR01   ATP
+Condición: Inválido
+
+🔴 16:15 — CAPULLO
+Variable: CAPULLO   TR01   ATQ
+Condición: Inválido
+
+
+EVIDENCIAS
+2 controles automáticos registrados en el período.
+
+Fuente: Coordinador Eléctrico Nacional
