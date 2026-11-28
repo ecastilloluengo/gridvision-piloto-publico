@@ -1,0 +1,69 @@
+{
+  "codigo": "A651/2026",
+  "tipo": "Aviso",
+  "titulo": "Altas Temperaturas en Comunas de Angol y Renaico",
+  "fenomeno": "Altas Temperaturas",
+  "emisionTexto": "Sábado 28 de noviembre del 2026 a las 12:44 hrs.",
+  "condicionSinoptica": "Dorsal en altura",
+  "desde": "la tarde del sábado 28 de noviembre del 2026",
+  "hasta": "la tarde del martes 01 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Comunas de Angol y Renaico",
+  "tablaTitulo": "Valores estimados de temperatura en grados Celsius (°C)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Área"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "sábado 28"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 29"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 30"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 01"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Comunas de Angol y Renaico"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "27-29"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "26-28"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "26-28"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "26-28"
+      }
+    ]
+  ]
+}

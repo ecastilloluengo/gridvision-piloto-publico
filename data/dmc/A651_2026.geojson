@@ -1,0 +1,79 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "codigoMeteo": "A651/2026"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.05908203125001,
+              -37.622933594900864
+            ],
+            [
+              -72.77893066406251,
+              -37.590295170521934
+            ],
+            [
+              -72.49328613281251,
+              -37.65120864327175
+            ],
+            [
+              -72.52075195312501,
+              -37.93986540897978
+            ],
+            [
+              -72.58117675781251,
+              -37.95935781079229
+            ],
+            [
+              -72.88879394531251,
+              -37.80978395301097
+            ],
+            [
+              -73.03985595703126,
+              -37.83148014503288
+            ],
+            [
+              -73.02062988281251,
+              -37.73379707124428
+            ],
+            [
+              -73.04809570312501,
+              -37.712072193108476
+            ],
+            [
+              -73.09753417968751,
+              -37.718590325588146
+            ],
+            [
+              -73.12500000000001,
+              -37.69034094371771
+            ],
+            [
+              -73.05908203125001,
+              -37.622933594900864
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "codigoMeteo": "A651/2026",
+        "tipo": "Aviso",
+        "titulo": "Altas Temperaturas en Comunas de Angol y Renaico",
+        "fenomeno": "Altas Temperaturas",
+        "desde": "la tarde del sábado 28 de noviembre del 2026",
+        "hasta": "la tarde del martes 01 de diciembre del 2026",
+        "observacion": "",
+        "emisionTexto": "Sábado 28 de noviembre del 2026 a las 12:44 hrs.",
+        "fechaEmision": "2026-11-28T12:44:00-03:00",
+        "regiones": [],
+        "indice": "Area DMC"
+      }
+    }
+  ]
+}

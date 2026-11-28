@@ -1,0 +1,273 @@
+{
+  "codigo": "A651/2026",
+  "criterio": "intersección geográfica",
+  "advertencia": "Área del aviso: exposición potencial, no impacto confirmado.",
+  "totales": {
+    "activos": 22,
+    "lineas": 10,
+    "netbilling": 0
+  },
+  "elementos": {
+    "activos": [
+      {
+        "id": "GV-02243",
+        "nombre": "1014_TAP OFF RENAICO",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-01727",
+        "nombre": "1740_S/E CENTRAL PICOIQUEN",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-02446",
+        "nombre": "1753_PE RENAICO II",
+        "categoria": "Central",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-03387",
+        "nombre": "1760_PMGD TER DEUCO",
+        "categoria": "Central",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-01755",
+        "nombre": "1771_S/E NAHUELBUTA",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-01757",
+        "nombre": "1774_S/E PARQUE EOLICO RENAICO",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-03033",
+        "nombre": "1966_PMGD PFV FULGOR",
+        "categoria": "Central",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-02019",
+        "nombre": "2103_S/E DEUCO",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-02030",
+        "nombre": "2122_S/E SAN GABRIEL",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-03160",
+        "nombre": "2134_PMGD PFV REN",
+        "categoria": "Central",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-03161",
+        "nombre": "2136_PMGD PFV REN - AMPLIACION",
+        "categoria": "Central",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-02070",
+        "nombre": "2184_S/E CENTRAL PE LA FLOR",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-02077",
+        "nombre": "2194_S/E TOLPAN SUR",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-02222",
+        "nombre": "2418_S/E LA CABAÑA",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-02562",
+        "nombre": "293_HP RIO PICOIQUEN",
+        "categoria": "Central",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-02415",
+        "nombre": "342_PE RENAICO I",
+        "categoria": "Central",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-01217",
+        "nombre": "379_S/E ANGOL",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-02429",
+        "nombre": "544_PE SAN GABRIEL",
+        "categoria": "Central",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-02433",
+        "nombre": "611_PE LA FLOR",
+        "categoria": "Central",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-02435",
+        "nombre": "626_PE TOLPAN SUR",
+        "categoria": "Central",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-01602",
+        "nombre": "940_S/E RENAICO (FFCC)",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-02369",
+        "nombre": "BT PICOIQUÉN",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "Area DMC"
+        ]
+      }
+    ],
+    "lineas": [
+      {
+        "id": "GV-00933",
+        "nombre": "1343_ANGOL - DEUCO 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00934",
+        "nombre": "1344_DEUCO - PICOIQUEN 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00267",
+        "nombre": "1400_SAN GABRIEL - MULCHEN 220KV C1",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-01064",
+        "nombre": "1470_NAHUELBUTA – CENTRAL PE LA FLOR 23KV C1",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00364",
+        "nombre": "1665_LOS OLMOS – MULCHEN 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00411",
+        "nombre": "1892_LA CABAÑA – PARQUE EOLICO RENAICO 220kV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00419",
+        "nombre": "2025_CELULOSA SANTA FE - CELULOSA PACIFICO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00778",
+        "nombre": "264_ANGOL - VICTORIA 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00879",
+        "nombre": "903_ANGOL - LOS SAUCES 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00160",
+        "nombre": "976_PARQUE EOLICO RENAICO - MULCHEN 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      }
+    ],
+    "netbilling": []
+  }
+}
