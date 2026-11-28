@@ -25,6 +25,20 @@
     // v13: detalle geográfico oficial de las fichas guardado en memoria.
     const zonasResumenCache = new Map();
     const zonasPendientes = new Map();
+    let ultimaConsultaDmc = null;
+
+    function actualizarEstadoConsulta() {
+        const estado = porId("dmc-estado-consulta");
+        if (!estado) return;
+        const instante = Date.parse(ultimaConsultaDmc);
+        if (!Number.isFinite(instante)) {
+            estado.textContent = "Última consulta exitosa sin confirmar";
+            return;
+        }
+        const atrasada = Date.now() - instante > 3 * 60 * 60 * 1000;
+        estado.textContent = (atrasada ? "⚠ Actualización atrasada · " : "") +
+            "Última consulta exitosa: " + formatoFecha(ultimaConsultaDmc);
+    }
     let fechaCopiaDmc = null;
     let focoAnterior = null;
     // Contexto de navegacion entre selector de documentos y ficha individual.
@@ -351,7 +365,7 @@
         const total = porId("dmc-documentos-disponibles-v10");
         if (total) total.textContent = String(disponibles.length);
         const resumen = porId("dmc-resumen-corto-v10");
-        if (resumen) resumen.textContent = `${visibles} seleccionados de ${avisos.length} documentos · ` +
+        if (resumen) resumen.textContent = `${visibles} seleccionados de ${disponibles.length} documentos · ` +
             (fechaCopiaDmc ? `DMC: ${formatoFecha(fechaCopiaDmc)}` : "copia local sin fecha");
         const coincidencias = porId("dmc-coincidencias-v13");
         if (coincidencias) coincidencias.textContent =
@@ -395,7 +409,9 @@
 
     function renderizarFiltros() {
         const niveles = { aviso: 0, alerta: 0, alarma: 0 };
-        avisos.forEach(a => niveles[obtenerNivel(a.tipo)]++);
+        const enPeriodo = avisos.filter(incluidoEnVista);
+        enPeriodo.forEach(a => niveles[obtenerNivel(a.tipo)]++);
+        porId("dmc-contador-header").textContent = `(${enPeriodo.length})`;
         for (const [nivel, id] of Object.entries({ aviso:"dmc-n-avisos", alerta:"dmc-n-alertas", alarma:"dmc-n-alarmas" })) {
             const el = porId(id);
             if (el) el.textContent = String(niveles[nivel]);
@@ -878,10 +894,29 @@
             if (indice.fuente !== "DMC" || !Array.isArray(indice.avisos)) throw new Error("Índice DMC inválido");
             avisos = indice.avisos;
             fechaCopiaDmc = indice.generadoEn || null;
+            ultimaConsultaDmc = indice.ultimaConsultaExitosa || indice.generadoEn;
+            const estado = document.createElement("div");
+            estado.id = "dmc-estado-consulta";
+            estado.setAttribute("role", "status");
+            porId("dmc-resumen-corto-v10").after(estado);
+            actualizarEstadoConsulta();
+            window.setInterval(async () => {
+                actualizarEstadoConsulta();
+                try {
+                    const ultimo = await leerJson(RUTA_INDICE);
+                    if (ultimo.catalogoActualizadoEn === indice.catalogoActualizadoEn) {
+                        ultimaConsultaDmc = ultimo.ultimaConsultaExitosa || ultimo.generadoEn;
+                        actualizarEstadoConsulta();
+                    } else {
+                        estado.textContent = "Nuevo catálogo DMC disponible · Recarga para verlo";
+                    }
+                } catch {
+                    // Conserva la hora de la última consulta confirmada.
+                }
+            }, 60000);
             documentoSeleccionados = new Set(avisos.map(a=>a.codigo));
             cargarOpcionesRegiones();
             renderizarFiltros();
-            porId("dmc-contador-header").textContent = `(${avisos.length})`;
             const niveles = { aviso: 0, alerta: 0, alarma: 0 };
             for (const a of avisos) niveles[obtenerNivel(a.tipo)]++;
             const recientes = avisos.filter(a => incluidoEnVista(a)).length;
