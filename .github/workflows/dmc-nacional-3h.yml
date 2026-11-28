@@ -46,8 +46,9 @@ jobs:
           cp data/dmc/indice.json "$RUNNER_TEMP/indice_anterior.json"
           python scripts/sincronizar_dmc_nacional.py --raiz . --aplicar
           python scripts/control_dmc_automatico.py validar --raiz . --antes "$RUNNER_TEMP/indice_anterior.json"
+      - name: Registrar consulta DMC exitosa
+        run: python scripts/control_dmc_automatico.py registrar-consulta --raiz .
       - name: Preparar cambios DMC exclusivamente
-        if: steps.dmc.outputs.actualizar == 'true'
         id: cambios
         shell: bash
         run: |

@@ -2,7 +2,8 @@
 """Validaciones conservadoras para DMC nacional en marcha blanca."""
 import argparse
 from collections import Counter
-from datetime import datetime
+from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
 import json
 import os
 from pathlib import Path
@@ -56,7 +57,7 @@ def comprobar(raiz):
         raise ValueError('Duplicados o tipos inconsistentes')
     actual=fecha(nuevo['fecha_actualizacion']); guardada=fecha(previo['catalogoActualizadoEn'])
     if actual<guardada:raise ValueError('Fuente DMC retrocedio en fecha')
-    if actual==guardada and not {x['codigo'] for x in previo['avisos']}.issubset(codigos):
+    if actual==guardada and {x['codigo'] for x in previo['avisos']} != set(codigos):
         raise ValueError('Documentos cambiados sin cambiar fecha de catalogo')
     actualizar=actual>guardada
     print('Actualizacion DMC disponible:',actualizar)
@@ -73,8 +74,16 @@ def validar(raiz, antes):
         raise ValueError('No hay fecha nueva')
     docs=nuevo.get('avisos')
     if not isinstance(docs,list) or not docs:raise ValueError('Catalogo vacio')
-    if len(docs)<max(1,(len(previo.get('avisos',[]))+1)//2):
-        raise ValueError('Reduccion anormal de documentos; requiere revision')
+    anteriores = previo['avisos']
+    if len(docs) < (len(anteriores) + 1) // 2:
+        presentes = {d['codigo'] for d in docs}
+        hoy = datetime.now(ZoneInfo('America/Santiago')).date()
+        for anterior in anteriores:
+            if anterior['codigo'] in presentes:
+                continue
+            fin = anterior.get('fechaFinDia')
+            if not fin or date.fromisoformat(fin) >= hoy:
+                raise ValueError('Reduccion anormal: retiro sin vencimiento comprobado de ' + anterior['codigo'])
     codigos=set()
     for d in docs:
         c=d.get('codigo')
@@ -92,13 +101,20 @@ def validar(raiz, antes):
     print('Validacion completa:',len(docs),'documentos')
 
 
+def registrar_consulta(raiz):
+    ruta = raiz/'data/dmc/indice.json'
+    indice = leer(ruta)
+    indice['ultimaConsultaExitosa'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
+    ruta.write_text(json.dumps(indice, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
 def verificar_web(raiz):
-    objetivo=leer(raiz/'data/dmc/indice.json')['catalogoActualizadoEn']
+    objetivo=leer(raiz/'data/dmc/indice.json')
     for n in range(24):
         try:
             publicado=web_json(PAGES+'?ver='+str(int(time.time())))
-            if publicado.get('catalogoActualizadoEn')==objetivo:
-                print('GitHub Pages actualizado:',objetivo)
+            if all(publicado.get(k) == objetivo.get(k) for k in ('catalogoActualizadoEn', 'ultimaConsultaExitosa')):
+                print('GitHub Pages actualizado:',objetivo['catalogoActualizadoEn'])
                 return
         except (OSError,ValueError,json.JSONDecodeError) as e:
             print('Esperando Pages:',e)
@@ -108,7 +124,7 @@ def verificar_web(raiz):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('accion',choices=['comprobar','validar','verificar-web'])
+    ap.add_argument('accion',choices=['comprobar','validar','registrar-consulta','verificar-web'])
     ap.add_argument('--raiz',default='.',type=Path)
     ap.add_argument('--antes',type=Path)
     a=ap.parse_args(); raiz=a.raiz.resolve()
@@ -116,6 +132,7 @@ def main():
     elif a.accion=='validar':
         if a.antes is None:ap.error('Falta --antes')
         validar(raiz,a.antes)
+    elif a.accion=='registrar-consulta':registrar_consulta(raiz)
     else:verificar_web(raiz)
 
 
