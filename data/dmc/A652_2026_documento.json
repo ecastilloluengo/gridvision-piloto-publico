@@ -1,0 +1,139 @@
+{
+  "codigo": "A652/2026",
+  "tipo": "Aviso",
+  "titulo": "Altas Temperaturas en zonas de las regiones de La Araucanía y Los Ríos",
+  "fenomeno": "Altas Temperaturas",
+  "emisionTexto": "Domingo 29 de noviembre del 2026 a las 12:14 hrs.",
+  "condicionSinoptica": "Dorsal en altura",
+  "desde": "la tarde del miércoles 02 de diciembre del 2026",
+  "hasta": "la tarde del viernes 04 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "La Araucanía (Precordillera)\nLos Ríos (Valle, Precordillera)",
+  "tablaTitulo": "Valores estimados de temperatura en grados Celsius (°C)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 4,
+        "texto": "Región: La Araucanía"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "miércoles 02"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "jueves 03"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "viernes 04"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Precordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 4,
+        "texto": "Región: Los Ríos"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "miércoles 02"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "jueves 03"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "viernes 04"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Valle"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Precordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "27-29"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      }
+    ]
+  ]
+}

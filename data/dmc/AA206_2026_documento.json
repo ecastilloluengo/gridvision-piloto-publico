@@ -1,0 +1,168 @@
+{
+  "codigo": "AA206/2026",
+  "tipo": "Alerta",
+  "titulo": "Evento de Altas Temperaturas Extremas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
+  "fenomeno": "Altas Temperaturas",
+  "emisionTexto": "Domingo 29 de noviembre del 2026 a las 12:13 hrs.",
+  "condicionSinoptica": "Dorsal en altura",
+  "desde": "la tarde del miércoles 02 de diciembre del 2026",
+  "hasta": "la tarde del viernes 04 de diciembre del 2026",
+  "observacion": "Este evento también afectará la comuna de Valdivia",
+  "textoZonaAfecta": "La Araucanía (Valle)\nLos Ríos (Cordillera Costa)\nLos Lagos (Cordillera Costa)",
+  "tablaTitulo": "Valores estimados de temperatura en grados Celsius (°C)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 4,
+        "texto": "Región: La Araucanía"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "miércoles 02"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "jueves 03"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "viernes 04"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Valle"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "31-33"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "31-33"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "31-33"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 4,
+        "texto": "Región: Los Ríos"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "miércoles 02"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "jueves 03"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "viernes 04"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera Costa"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "27-29"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 4,
+        "texto": "Región: Los Lagos"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "miércoles 02"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "jueves 03"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "viernes 04"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera Costa"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "26-28"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "26-28"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "27-29"
+      }
+    ]
+  ]
+}

@@ -1,32 +1,75 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-11-28 21:24",
+  "catalogoActualizadoEn": "2026-11-29 12:48",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-11-29T07:26:26+00:00",
+  "ultimaConsultaExitosa": "2026-11-29T17:51:15+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
     {
-      "codigo": "A636-7/2026",
+      "codigo": "A652/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Altas Temperaturas en zonas de las regiones de La Araucanía y Los Ríos",
+      "desdeTexto": "la tarde del miércoles 02 de diciembre del 2026",
+      "hastaTexto": "la tarde del viernes 04 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-02",
+      "fechaFinDia": "2026-12-04",
+      "fechaEmision": "2026-11-29T12:14:00-03:00",
+      "regiones": [
+        "La Araucanía",
+        "Los Ríos"
+      ],
+      "numeroPoligonos": 3,
+      "archivoGeojson": "data/dmc/A652_2026.geojson",
+      "archivoCobertura": "data/dmc/A652_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A652_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A652_2026_documento.json"
+    },
+    {
+      "codigo": "AA206/2026",
+      "tipo": "Alerta",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Evento de Altas Temperaturas Extremas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
+      "desdeTexto": "la tarde del miércoles 02 de diciembre del 2026",
+      "hastaTexto": "la tarde del viernes 04 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-02",
+      "fechaFinDia": "2026-12-04",
+      "fechaEmision": "2026-11-29T12:13:00-03:00",
+      "regiones": [
+        "La Araucanía",
+        "Los Lagos",
+        "Los Ríos"
+      ],
+      "numeroPoligonos": 3,
+      "archivoGeojson": "data/dmc/AA206_2026.geojson",
+      "archivoCobertura": "data/dmc/AA206_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/AA206_2026_impactos.json",
+      "observacion": "Este evento también afectará la comuna de Valdivia",
+      "archivoDocumento": "data/dmc/AA206_2026_documento.json"
+    },
+    {
+      "codigo": "A636-8/2026",
       "tipo": "Aviso",
       "fenomeno": "Altas Temperaturas",
       "titulo": "Altas Temperaturas en zonas de las regiones del Maule, Ñuble y Biobío",
       "desdeTexto": "la tarde del domingo 29 de noviembre del 2026",
-      "hastaTexto": "la tarde del miércoles 02 de diciembre del 2026",
+      "hastaTexto": "la tarde del jueves 03 de diciembre del 2026",
       "fechaInicioDia": "2026-11-29",
-      "fechaFinDia": "2026-12-02",
-      "fechaEmision": "2026-11-28T17:18:00-03:00",
+      "fechaFinDia": "2026-12-03",
+      "fechaEmision": "2026-11-29T12:43:00-03:00",
       "regiones": [
         "Biobío",
         "Maule",
         "Ñuble"
       ],
       "numeroPoligonos": 10,
-      "archivoGeojson": "data/dmc/A636-7_2026.geojson",
-      "archivoCobertura": "data/dmc/A636-7_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A636-7_2026_impactos.json",
+      "archivoGeojson": "data/dmc/A636-8_2026.geojson",
+      "archivoCobertura": "data/dmc/A636-8_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A636-8_2026_impactos.json",
       "observacion": "",
-      "archivoDocumento": "data/dmc/A636-7_2026_documento.json"
+      "archivoDocumento": "data/dmc/A636-8_2026_documento.json"
     },
     {
       "codigo": "A651/2026",
@@ -91,5 +134,5 @@
       "archivoDocumento": "data/dmc/A649_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-11-29T04:26:26.536403-03:00"
+  "generadoEn": "2026-11-29T14:51:15.557170-03:00"
 }
