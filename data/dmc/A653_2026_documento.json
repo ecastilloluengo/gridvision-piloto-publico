@@ -1,0 +1,46 @@
+{
+  "codigo": "A653/2026",
+  "tipo": "Aviso",
+  "titulo": "Probables Tormentas Eléctricas en cordillera de la región de Arica y Parinacota",
+  "fenomeno": "Tormentas Eléctricas",
+  "emisionTexto": "Lunes 30 de noviembre del 2026 a las 13:26 hrs.",
+  "condicionSinoptica": "Dorsal en altura",
+  "desde": "la tarde del lunes 30 de noviembre del 2026",
+  "hasta": "la noche del lunes 30 de noviembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Arica y Parinacota (Cordillera)",
+  "tablaTitulo": "Ocurrencia de Tormentas Eléctricas",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 2,
+        "texto": "Región: Arica y Parinacota"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 30"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "⚡"
+      }
+    ]
+  ]
+}
