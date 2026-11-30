@@ -1,0 +1,97 @@
+{
+  "codigo": "A650-4/2026",
+  "tipo": "Aviso",
+  "titulo": "Probables Tormentas Eléctricas en cordillera de las regiones de Valparaíso y Metropolitana",
+  "fenomeno": "Tormentas Eléctricas",
+  "emisionTexto": "Domingo 29 de noviembre del 2026 a las 15:46 hrs.",
+  "condicionSinoptica": "Vaguada en altura",
+  "desde": "la tarde del domingo 29 de noviembre del 2026",
+  "hasta": "la noche del lunes 30 de noviembre del 2026",
+  "observacion": "Asociadas con Chubascos aislados",
+  "textoZonaAfecta": "Valparaíso (Cordillera)\nMetropolitana (Cordillera)",
+  "tablaTitulo": "Ocurrencia de Tormentas Eléctricas",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 3,
+        "texto": "Región: Valparaíso"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 29"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 30"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "SI"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "SI"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 3,
+        "texto": "Región: Metropolitana"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 29"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 30"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "SI"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "SI"
+      }
+    ]
+  ]
+}

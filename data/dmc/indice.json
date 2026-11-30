@@ -1,8 +1,8 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-11-29 12:48",
+  "catalogoActualizadoEn": "2026-11-29 18:24",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-11-29T17:51:15+00:00",
+  "ultimaConsultaExitosa": "2026-11-30T00:14:52+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
@@ -90,49 +90,26 @@
       "archivoDocumento": "data/dmc/A651_2026_documento.json"
     },
     {
-      "codigo": "A650-3/2026",
+      "codigo": "A650-4/2026",
       "tipo": "Aviso",
       "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en cordillera desde la región de Atacama a la región de O'Higgins",
-      "desdeTexto": "la tarde del sábado 28 de noviembre del 2026",
-      "hastaTexto": "la noche del domingo 29 de noviembre del 2026",
-      "fechaInicioDia": "2026-11-28",
-      "fechaFinDia": "2026-11-29",
-      "fechaEmision": "2026-11-28T17:20:00-03:00",
+      "titulo": "Probables Tormentas Eléctricas en cordillera de las regiones de Valparaíso y Metropolitana",
+      "desdeTexto": "la tarde del domingo 29 de noviembre del 2026",
+      "hastaTexto": "la noche del lunes 30 de noviembre del 2026",
+      "fechaInicioDia": "2026-11-29",
+      "fechaFinDia": "2026-11-30",
+      "fechaEmision": "2026-11-29T15:46:00-03:00",
       "regiones": [
-        "Atacama",
-        "Coquimbo",
         "Metropolitana",
-        "O’Higgins",
         "Valparaíso"
       ],
-      "numeroPoligonos": 5,
-      "archivoGeojson": "data/dmc/A650-3_2026.geojson",
-      "archivoCobertura": "data/dmc/A650-3_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A650-3_2026_impactos.json",
+      "numeroPoligonos": 2,
+      "archivoGeojson": "data/dmc/A650-4_2026.geojson",
+      "archivoCobertura": "data/dmc/A650-4_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A650-4_2026_impactos.json",
       "observacion": "Asociadas con Chubascos aislados",
-      "archivoDocumento": "data/dmc/A650-3_2026_documento.json"
-    },
-    {
-      "codigo": "A649/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en cordillera de la región de Arica y Parinacota",
-      "desdeTexto": "la tarde del sábado 28 de noviembre del 2026",
-      "hastaTexto": "la noche del domingo 29 de noviembre del 2026",
-      "fechaInicioDia": "2026-11-28",
-      "fechaFinDia": "2026-11-29",
-      "fechaEmision": "2026-11-27T15:53:00-03:00",
-      "regiones": [
-        "Arica y Parinacota"
-      ],
-      "numeroPoligonos": 1,
-      "archivoGeojson": "data/dmc/A649_2026.geojson",
-      "archivoCobertura": "data/dmc/A649_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A649_2026_impactos.json",
-      "observacion": "Asociadas con Chubascos aislados",
-      "archivoDocumento": "data/dmc/A649_2026_documento.json"
+      "archivoDocumento": "data/dmc/A650-4_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-11-29T14:51:15.557170-03:00"
+  "generadoEn": "2026-11-29T21:14:52.827945-03:00"
 }
