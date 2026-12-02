@@ -1,0 +1,58 @@
+{
+  "codigo": "A656/2026",
+  "tipo": "Aviso",
+  "titulo": "Precipitaciones Normales a Moderadas en corto periodo de tiempo en zonas de la región de Magallanes",
+  "fenomeno": "Precipitaciones",
+  "emisionTexto": "Miércoles 2 de diciembre del 2026 a las 10:13 hrs.",
+  "condicionSinoptica": "Sistema frontal",
+  "desde": "la madrugada del jueves 03 de diciembre del 2026",
+  "hasta": "la mañana del jueves 03 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Magallanes (Insular Central, Insular Sur)",
+  "tablaTitulo": "Montos estimados de precipitaciones en milímetros (mm)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 2,
+        "texto": "Región: Magallanes"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Monto"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Insular Central"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "10 - 16"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Insular Sur"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "15 - 19"
+      }
+    ]
+  ]
+}

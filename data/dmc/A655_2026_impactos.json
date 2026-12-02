@@ -1,0 +1,489 @@
+{
+  "codigo": "A655/2026",
+  "criterio": "intersección geográfica",
+  "advertencia": "Área del aviso: exposición potencial, no impacto confirmado.",
+  "totales": {
+    "activos": 42,
+    "lineas": 17,
+    "netbilling": 0
+  },
+  "elementos": {
+    "activos": [
+      {
+        "id": "GV-02510",
+        "nombre": "115_HP ABANICO",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02464",
+        "nombre": "116_HE ANTUCO",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02466",
+        "nombre": "121_HE EL TORO",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02513",
+        "nombre": "125_HP PALMUCHO",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02467",
+        "nombre": "127_HE RALCO",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01672",
+        "nombre": "1646_S/E ANTUCO (TRANSELEC)",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02523",
+        "nombre": "164_HP MAMPIL",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02524",
+        "nombre": "165_HP PEUCHEN",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02626",
+        "nombre": "1697_HP AILLIN",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01733",
+        "nombre": "1747_S/E CENTRAL LLAUQUEREO",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02470",
+        "nombre": "178_HE PANGUE",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01983",
+        "nombre": "2056_S/E SAN FABIAN",
+        "categoria": "Subestación",
+        "zonas": [
+          "08a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02018",
+        "nombre": "2102_S/E CENTRAL EL PINAR",
+        "categoria": "Subestación",
+        "zonas": [
+          "08a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02020",
+        "nombre": "2104_S/E EL PINAR",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02111",
+        "nombre": "2242_S/E FAENAS PANGUE",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02134",
+        "nombre": "2270_S/E LAS JUNTAS",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02135",
+        "nombre": "2271_S/E AILLIN",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01122",
+        "nombre": "242_S/E CENTRAL ABANICO",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01123",
+        "nombre": "243_S/E CENTRAL ANTUCO (ENEL GENERACION)",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01127",
+        "nombre": "247_S/E CENTRAL RALCO",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01133",
+        "nombre": "253_S/E CENTRAL PALMUCHO",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02557",
+        "nombre": "286_HP LLAUQUEREO",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01159",
+        "nombre": "289_S/E CENTRAL MAMPIL",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01160",
+        "nombre": "290_S/E CENTRAL PEUCHEN",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02563",
+        "nombre": "298_PMGD HP BOQUIAMARGO",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02568",
+        "nombre": "303_PMGD HP LOS PADRES",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01174",
+        "nombre": "307_S/E CENTRAL PANGUE",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02584",
+        "nombre": "343_PMGD HP EL MIRADOR",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01310",
+        "nombre": "500_S/E ZONA DE CAIDA",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02614",
+        "nombre": "520_HP EL PINAR",
+        "categoria": "Central",
+        "zonas": [
+          "08a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01349",
+        "nombre": "572_S/E CENTRAL EL TORO",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01510",
+        "nombre": "828_S/E RECINTO",
+        "categoria": "Subestación",
+        "zonas": [
+          "08a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02287",
+        "nombre": "AUX_2_TAP ZONA DE CAIDA",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02395",
+        "nombre": "BT AILLIN",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "08b_cordillera"
+        ]
+      },
+      {
+        "id": "GV-02368",
+        "nombre": "BT LA CONFIANZA",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02366",
+        "nombre": "BT LLAUQUEREO",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "08b_cordillera"
+        ]
+      },
+      {
+        "id": "GV-02365",
+        "nombre": "CM AILLIN",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02367",
+        "nombre": "CM LA CONFIANZA",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02364",
+        "nombre": "CM LLAUQUEREO",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02226",
+        "nombre": "EXT_001_S/E ZONA PRESA",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02397",
+        "nombre": "reconectador la confianza",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02363",
+        "nombre": "S/E LAS JUNTAS",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      }
+    ],
+    "lineas": [
+      {
+        "id": "GV-00422",
+        "nombre": "126_ABANICO - CHARRUA 154KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00234",
+        "nombre": "1283_ANCOA - SAN FABIAN 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00047",
+        "nombre": "1294_ENTRE RIOS - ANCOA 500KV L2",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00050",
+        "nombre": "1315_CHARRUA - ANCOA 500KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00935",
+        "nombre": "1347_TCBB - EL PINAR 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00090",
+        "nombre": "138_ANTUCO - CHARRUA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01068",
+        "nombre": "1571_CENTRAL MAMPIL - CENTRAL PEUCHEN 23KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00096",
+        "nombre": "166_EL TORO - ANTUCO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00395",
+        "nombre": "1780_LOS NOTROS - RALCO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00397",
+        "nombre": "1784_LOS NOTROS - PANGUE 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01003",
+        "nombre": "1794_SANTA BARBARA – FAENAS PANGUE 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00420",
+        "nombre": "2095_ANTUCO (TRANSELEC) - EST. E195 (TAP TRUPAN) 220kV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00849",
+        "nombre": "440_PALMUCHO - ZONA DE CAIDA 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00113",
+        "nombre": "441_TAP ZONA DE CAIDA - ZONA DE CAIDA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00073",
+        "nombre": "77_CENTRAL MAMPIL - CENTRAL PEUCHEN 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00074",
+        "nombre": "78_CENTRAL MAMPIL - CENTRAL RUCUE 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01048",
+        "nombre": "838_CIRUELITO - RECINTO 33KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08a_precordillera"
+        ]
+      }
+    ],
+    "netbilling": []
+  }
+}
