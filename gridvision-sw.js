@@ -43,6 +43,19 @@ self.addEventListener('install', event=>{
   })());
 });
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('notificationclick', event => {
+  if (event.notification.data?.modulo !== 'sitr') return;
+  event.notification.close();
+  event.waitUntil((async () => {
+    const destino = urlFor('sitr.html');
+    const ventanas = await self.clients.matchAll({type: 'window', includeUncontrolled: true});
+    const abierta = ventanas.find(ventana => normURL(ventana.url) === destino);
+    if (abierta) {
+      try { await abierta.focus(); return; } catch (_) { /* La pestaña pudo cerrarse. */ }
+    }
+    await self.clients.openWindow(destino);
+  })());
+});
 self.addEventListener('fetch',event=>{
   const req=event.request;
   if(req.method!=='GET')return;

@@ -263,7 +263,7 @@
         });
         n.onshow = () => { console.info('GV PFV V3: show', clave, marca); respuesta('show'); };
         n.onerror = () => { console.warn('GV PFV V3: error', clave, marca); respuesta('error'); };
-        n.onclick = () => { window.focus(); if (alClic) alClic(); n.close(); };
+        n.onclick = evento => { evento.preventDefault(); window.focus(); if (alClic) alClic(); n.close(); };
         return n;
       } catch (err) { console.warn('GV PFV V3: aviso no disponible', err); respuesta('error'); return null; }
     }
@@ -334,6 +334,30 @@
     });
 
     const avisosNativos = Object.create(null);
+    const destinoSitr = new URL('sitr.html', location.href).href;
+    async function avisarSitr(titulo, estado, clave) {
+      const persistente = estado.tipo !== 'normal';
+      try {
+        const registro = await navigator.serviceWorker?.getRegistration();
+        if (registro?.active && !registro.installing && !registro.waiting &&
+            registro.active.scriptURL === new URL('gridvision-sw.js', location.href).href) {
+          await registro.showNotification(titulo, {
+            body: estado.texto + '\n' + new Date().toLocaleString('es-CL'),
+            icon: new URL('assets/logo-pecket-energy.png', location.href).href,
+            tag: 'gv-' + clave,
+            renotify: true,
+            requireInteraction: persistente,
+            data: {modulo: 'sitr'}
+          });
+          return;
+        }
+      } catch (error) {
+        console.warn('SITR: se usará el aviso de la pestaña', error);
+      }
+      avisosNativos[clave]?.close();
+      avisosNativos[clave] = enviarNativo(titulo, estado.texto, clave, persistente,
+        () => location.assign(destinoSitr));
+    }
     function mostrar(id, estado, prueba = false) {
       const esSitr = Object.hasOwn(sitrDestinos,id);
       const planta = esSitr ? sitrDestinos[id] : PLANTAS[id];
@@ -357,16 +381,17 @@
       const texto = document.createElement('p'); texto.textContent = estado.texto;
       const pie = document.createElement('div'); pie.className = 'gv-pfv-toast-pie';
       const hora = document.createElement('small'); hora.textContent = new Date().toLocaleTimeString('es-CL'); pie.appendChild(hora);
-      if (esSitr) { const a = document.createElement('a'); a.href='sitr.html'; a.textContent='Ver SITR'; pie.appendChild(a); }
+      if (esSitr) { const a = document.createElement('a'); a.href=destinoSitr; a.textContent='Ver SITR'; pie.appendChild(a); }
       else if (planta && !prueba) { const a = document.createElement('a'); a.href=planta.url; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent='Abrir '+planta.fabricante; pie.appendChild(a); }
       tarjeta.append(cab,texto,pie); bandeja.appendChild(tarjeta);
       setTimeout(() => tarjeta.remove(), 15000);
       // Reemplazar el aviso previo de la misma planta solo al cambiar de estado.
       if (activo()) {
+        if (esSitr) { void avisarSitr(titulo, estado, clave); return; }
         avisosNativos[clave]?.close();
         avisosNativos[clave] = enviarNativo(titulo, estado.texto, clave,
           !prueba && estado.tipo !== 'normal',
-          () => { if (esSitr) location.href='sitr.html'; else document.getElementById('solar-'+id)?.scrollIntoView({block:'center'}); });
+          () => document.getElementById('solar-'+id)?.scrollIntoView({block:'center'}));
       }
     }
     // La misma maquina de estados sirve para lecturas reales y simuladas.
