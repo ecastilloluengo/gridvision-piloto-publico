@@ -1,8 +1,8 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-03 11:52",
+  "catalogoActualizadoEn": "2026-12-03 20:45",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-03T17:17:56+00:00",
+  "ultimaConsultaExitosa": "2026-12-04T09:40:26+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
@@ -31,6 +31,27 @@
       "archivoImpactos": "data/dmc/A657_2026_impactos.json",
       "observacion": "Asociadas con Chubascos aislados",
       "archivoDocumento": "data/dmc/A657_2026_documento.json"
+    },
+    {
+      "codigo": "A658/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de La Araucanía y Los Ríos",
+      "desdeTexto": "la tarde del viernes 04 de diciembre del 2026",
+      "hastaTexto": "la noche del viernes 04 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-04",
+      "fechaFinDia": "2026-12-04",
+      "fechaEmision": "2026-12-03T15:27:00-03:00",
+      "regiones": [
+        "La Araucanía",
+        "Los Ríos"
+      ],
+      "numeroPoligonos": 4,
+      "archivoGeojson": "data/dmc/A658_2026.geojson",
+      "archivoCobertura": "data/dmc/A658_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A658_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A658_2026_documento.json"
     },
     {
       "codigo": "A652-3/2026",
@@ -75,49 +96,7 @@
       "archivoImpactos": "data/dmc/AA206-1_2026_impactos.json",
       "observacion": "Este evento también afectará la comuna de Valdivia",
       "archivoDocumento": "data/dmc/AA206-1_2026_documento.json"
-    },
-    {
-      "codigo": "A636-11/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Altas Temperaturas",
-      "titulo": "Altas Temperaturas en zonas de las regiones del Maule, Ñuble y Biobío",
-      "desdeTexto": "la tarde del jueves 03 de diciembre del 2026",
-      "hastaTexto": "la tarde del jueves 03 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-03",
-      "fechaFinDia": "2026-12-03",
-      "fechaEmision": "2026-12-02T20:20:00-03:00",
-      "regiones": [
-        "Biobío",
-        "Maule",
-        "Ñuble"
-      ],
-      "numeroPoligonos": 11,
-      "archivoGeojson": "data/dmc/A636-11_2026.geojson",
-      "archivoCobertura": "data/dmc/A636-11_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A636-11_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A636-11_2026_documento.json"
-    },
-    {
-      "codigo": "A656/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Precipitaciones",
-      "titulo": "Precipitaciones Normales a Moderadas en corto periodo de tiempo en zonas de la región de Magallanes",
-      "desdeTexto": "la madrugada del jueves 03 de diciembre del 2026",
-      "hastaTexto": "la mañana del jueves 03 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-03",
-      "fechaFinDia": "2026-12-03",
-      "fechaEmision": "2026-12-02T10:13:00-03:00",
-      "regiones": [
-        "Magallanes"
-      ],
-      "numeroPoligonos": 2,
-      "archivoGeojson": "data/dmc/A656_2026.geojson",
-      "archivoCobertura": "data/dmc/A656_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A656_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A656_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-03T14:17:56.434600-03:00"
+  "generadoEn": "2026-12-04T06:40:26.008584-03:00"
 }

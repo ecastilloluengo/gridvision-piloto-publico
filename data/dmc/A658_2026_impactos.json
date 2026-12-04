@@ -1,0 +1,473 @@
+{
+  "codigo": "A658/2026",
+  "criterio": "intersección geográfica",
+  "advertencia": "Área del aviso: exposición potencial, no impacto confirmado.",
+  "totales": {
+    "activos": 51,
+    "lineas": 6,
+    "netbilling": 0
+  },
+  "elementos": {
+    "activos": [
+      {
+        "id": "GV-02506",
+        "nombre": "107_HP LICAN",
+        "categoria": "Central",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01734",
+        "nombre": "1748_S/E CENTRAL CAREN BAJO",
+        "categoria": "Subestación",
+        "zonas": [
+          "09_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01735",
+        "nombre": "1749_S/E MELIPEUCO",
+        "categoria": "Subestación",
+        "zonas": [
+          "09_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02628",
+        "nombre": "1779_PMGD HP CENTRAL HIDROELECTRICA CHILCO",
+        "categoria": "Central",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02634",
+        "nombre": "2049_PMGD HP LOS PORTONES - AMPLIACION II",
+        "categoria": "Central",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01981",
+        "nombre": "2054_S/E MANTILHUE",
+        "categoria": "Subestación",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02534",
+        "nombre": "209_PMGD HP RECA",
+        "categoria": "Central",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02027",
+        "nombre": "2117_S/E CENTRAL CUMBRES",
+        "categoria": "Subestación",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02039",
+        "nombre": "2133_S/E MOCHO",
+        "categoria": "Subestación",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02071",
+        "nombre": "2185_S/E CENTRAL MOCHO",
+        "categoria": "Subestación",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02483",
+        "nombre": "21_PMGD HP EL MANZANO (MELIPEUCO)",
+        "categoria": "Central",
+        "zonas": [
+          "09_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02537",
+        "nombre": "221_PMGD HP MUCHI",
+        "categoria": "Central",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02636",
+        "nombre": "2259_PMGD HP TRANCA DEL TORO",
+        "categoria": "Central",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02484",
+        "nombre": "24_PMGD HP DOÑA HILDA",
+        "categoria": "Central",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02556",
+        "nombre": "280_PMGD HP PICHILONCO",
+        "categoria": "Central",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02488",
+        "nombre": "28_PMGD HP TRUFULTRUFUL",
+        "categoria": "Central",
+        "zonas": [
+          "09_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02566",
+        "nombre": "301_PMGD HP LAS FLORES",
+        "categoria": "Central",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02570",
+        "nombre": "310_PMGD HP EL CANELO",
+        "categoria": "Central",
+        "zonas": [
+          "09_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01188",
+        "nombre": "322_S/E CENTRAL LICAN",
+        "categoria": "Subestación",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02575",
+        "nombre": "323_HP CARILAFQUEN",
+        "categoria": "Central",
+        "zonas": [
+          "09_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02576",
+        "nombre": "324_HP MALALCAHUELLO",
+        "categoria": "Central",
+        "zonas": [
+          "09_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02590",
+        "nombre": "410_PMGD HP EL AGRIO",
+        "categoria": "Central",
+        "zonas": [
+          "09_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02595",
+        "nombre": "432_PMGD HP TRANQUIL",
+        "categoria": "Central",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-03301",
+        "nombre": "43_PMGD TER LONQUIMAY",
+        "categoria": "Central",
+        "zonas": [
+          "09_cordillera"
+        ]
+      },
+      {
+        "id": "GV-02599",
+        "nombre": "458_PMGD HP LOS PORTONES",
+        "categoria": "Central",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00001",
+        "nombre": "538_HP CUMBRES",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02616",
+        "nombre": "542_PMGD HP SANTA ELENA",
+        "categoria": "Central",
+        "zonas": [
+          "09_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02618",
+        "nombre": "553_PMGD HP MSA-I",
+        "categoria": "Central",
+        "zonas": [
+          "09_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02623",
+        "nombre": "613_HP MOCHO",
+        "categoria": "Central",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-03465",
+        "nombre": "A BT LOS PORTONES",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-03459",
+        "nombre": "A Porton ingreso C. Muchi",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00010",
+        "nombre": "BT CUMBRES",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02373",
+        "nombre": "BT CUMBRES",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02394",
+        "nombre": "BT LAS NIEVES",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "09_cordillera"
+        ]
+      },
+      {
+        "id": "GV-03464",
+        "nombre": "BT LOS PORTONES",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00009",
+        "nombre": "BT MOCHO",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "10a_cordillera"
+        ]
+      },
+      {
+        "id": "GV-02374",
+        "nombre": "BT MOCHO",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "10a_cordillera"
+        ]
+      },
+      {
+        "id": "GV-03460",
+        "nombre": "BT MUCHI",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00003",
+        "nombre": "CM CUMBRES",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02372",
+        "nombre": "CM CUMBRES",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02393",
+        "nombre": "CM LAS NIEVES",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "09_precordillera"
+        ]
+      },
+      {
+        "id": "GV-03462",
+        "nombre": "CM LOS PORTONES",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00007",
+        "nombre": "CM MOCHO",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02371",
+        "nombre": "CM MOCHO",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-03461",
+        "nombre": "CM MUCHI",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-03458",
+        "nombre": "Entrada C. Los Portones",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00002",
+        "nombre": "Entrada Cumbres",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-03463",
+        "nombre": "Reconectador Los Portones",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00008",
+        "nombre": "S/E MOCHO",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02370",
+        "nombre": "S/E MOCHO",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02396",
+        "nombre": "Tap off Las Nieves",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "09_precordillera"
+        ]
+      }
+    ],
+    "lineas": [
+      {
+        "id": "GV-00649",
+        "nombre": "1341_CUNCO - MELIPEUCO 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "09_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00654",
+        "nombre": "1398_CHIRRE - MANTILHUE 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00655",
+        "nombre": "1399_MANTILHUE - CENTRAL LICAN 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01061",
+        "nombre": "1411_CENTRAL CUMBRES - MOCHO 23KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01062",
+        "nombre": "1412_CENTRAL MOCHO - MOCHO 23KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00656",
+        "nombre": "1417_MANTILHUE - MOCHO 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_precordillera"
+        ]
+      }
+    ],
+    "netbilling": []
+  }
+}
