@@ -1,8 +1,8 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-04 14:42",
+  "catalogoActualizadoEn": "2026-12-04 23:14",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-04T20:49:51+00:00",
+  "ultimaConsultaExitosa": "2026-12-05T02:54:35+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
@@ -70,72 +70,7 @@
       "archivoImpactos": "data/dmc/A657-1_2026_impactos.json",
       "observacion": "Asociadas con Chubascos aislados",
       "archivoDocumento": "data/dmc/A657-1_2026_documento.json"
-    },
-    {
-      "codigo": "A658/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de La Araucanía y Los Ríos",
-      "desdeTexto": "la tarde del viernes 04 de diciembre del 2026",
-      "hastaTexto": "la noche del viernes 04 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-04",
-      "fechaFinDia": "2026-12-04",
-      "fechaEmision": "2026-12-03T15:27:00-03:00",
-      "regiones": [
-        "La Araucanía",
-        "Los Ríos"
-      ],
-      "numeroPoligonos": 4,
-      "archivoGeojson": "data/dmc/A658_2026.geojson",
-      "archivoCobertura": "data/dmc/A658_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A658_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A658_2026_documento.json"
-    },
-    {
-      "codigo": "A652-3/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Altas Temperaturas",
-      "titulo": "Altas Temperaturas en zonas de las regiones de Los Ríos, Los Lagos y Aysén",
-      "desdeTexto": "la tarde del jueves 03 de diciembre del 2026",
-      "hastaTexto": "la tarde del viernes 04 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-03",
-      "fechaFinDia": "2026-12-04",
-      "fechaEmision": "2026-12-03T06:45:00-03:00",
-      "regiones": [
-        "Aysén",
-        "Los Lagos",
-        "Los Ríos"
-      ],
-      "numeroPoligonos": 7,
-      "archivoGeojson": "data/dmc/A652-3_2026.geojson",
-      "archivoCobertura": "data/dmc/A652-3_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A652-3_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A652-3_2026_documento.json"
-    },
-    {
-      "codigo": "AA206-1/2026",
-      "tipo": "Alerta",
-      "fenomeno": "Altas Temperaturas",
-      "titulo": "Evento de Altas Temperaturas Extremas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
-      "desdeTexto": "la tarde del miércoles 02 de diciembre del 2026",
-      "hastaTexto": "la tarde del viernes 04 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-02",
-      "fechaFinDia": "2026-12-04",
-      "fechaEmision": "2026-12-02T14:56:00-03:00",
-      "regiones": [
-        "La Araucanía",
-        "Los Lagos",
-        "Los Ríos"
-      ],
-      "numeroPoligonos": 8,
-      "archivoGeojson": "data/dmc/AA206-1_2026.geojson",
-      "archivoCobertura": "data/dmc/AA206-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/AA206-1_2026_impactos.json",
-      "observacion": "Este evento también afectará la comuna de Valdivia",
-      "archivoDocumento": "data/dmc/AA206-1_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-04T17:49:50.925559-03:00"
+  "generadoEn": "2026-12-04T23:54:35.733084-03:00"
 }
