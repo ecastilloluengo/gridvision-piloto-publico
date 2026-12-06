@@ -1,8 +1,8 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-05 11:03",
+  "catalogoActualizadoEn": "2026-12-06 00:14",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-06T02:20:48+00:00",
+  "ultimaConsultaExitosa": "2026-12-06T11:53:37+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
@@ -23,55 +23,7 @@
       "archivoImpactos": "data/dmc/A660_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A660_2026_documento.json"
-    },
-    {
-      "codigo": "A659-1/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
-      "desdeTexto": "la mañana del sábado 05 de diciembre del 2026",
-      "hastaTexto": "la tarde del sábado 05 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-05",
-      "fechaFinDia": "2026-12-05",
-      "fechaEmision": "2026-12-05T10:58:00-03:00",
-      "regiones": [
-        "La Araucanía",
-        "Los Lagos",
-        "Los Ríos"
-      ],
-      "numeroPoligonos": 12,
-      "archivoGeojson": "data/dmc/A659-1_2026.geojson",
-      "archivoCobertura": "data/dmc/A659-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A659-1_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A659-1_2026_documento.json"
-    },
-    {
-      "codigo": "A657-1/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas desde la región de Coquimbo a la región del Biobío",
-      "desdeTexto": "la tarde del viernes 04 de diciembre del 2026",
-      "hastaTexto": "la noche del sábado 05 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-04",
-      "fechaFinDia": "2026-12-05",
-      "fechaEmision": "2026-12-04T12:19:00-03:00",
-      "regiones": [
-        "Biobío",
-        "Coquimbo",
-        "Maule",
-        "Metropolitana",
-        "O’Higgins",
-        "Valparaíso",
-        "Ñuble"
-      ],
-      "numeroPoligonos": 15,
-      "archivoGeojson": "data/dmc/A657-1_2026.geojson",
-      "archivoCobertura": "data/dmc/A657-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A657-1_2026_impactos.json",
-      "observacion": "Asociadas con Chubascos aislados",
-      "archivoDocumento": "data/dmc/A657-1_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-05T17:29:05.625053-03:00"
+  "generadoEn": "2026-12-06T08:53:37.290118-03:00"
 }
