@@ -1,29 +1,72 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-06 00:14",
+  "catalogoActualizadoEn": "2026-12-06 13:19",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-06T11:53:37+00:00",
+  "ultimaConsultaExitosa": "2026-12-06T20:30:18+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
     {
-      "codigo": "A660/2026",
-      "tipo": "Aviso",
+      "codigo": "AA207/2026",
+      "tipo": "Alerta",
       "fenomeno": "Precipitaciones",
-      "titulo": "Precipitaciones Normales a Moderadas en Isla de Pascua",
-      "desdeTexto": "la noche del lunes 07 de diciembre del 2026",
+      "titulo": "Precipitaciones Moderadas a Fuertes en Isla de Pascua",
+      "desdeTexto": "la madrugada del martes 08 de diciembre del 2026",
       "hastaTexto": "la noche del martes 08 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-07",
+      "fechaInicioDia": "2026-12-08",
       "fechaFinDia": "2026-12-08",
-      "fechaEmision": "2026-12-04T14:37:00-03:00",
+      "fechaEmision": "2026-12-06T13:14:00-03:00",
       "regiones": [],
       "numeroPoligonos": 1,
-      "archivoGeojson": "data/dmc/A660_2026.geojson",
-      "archivoCobertura": "data/dmc/A660_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A660_2026_impactos.json",
+      "archivoGeojson": "data/dmc/AA207_2026.geojson",
+      "archivoCobertura": "data/dmc/AA207_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/AA207_2026_impactos.json",
       "observacion": "",
-      "archivoDocumento": "data/dmc/A660_2026_documento.json"
+      "archivoDocumento": "data/dmc/AA207_2026_documento.json"
+    },
+    {
+      "codigo": "A662/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en cordillera de la región de Arica y Parinacota",
+      "desdeTexto": "la tarde del lunes 07 de diciembre del 2026",
+      "hastaTexto": "la noche del lunes 07 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-07",
+      "fechaFinDia": "2026-12-07",
+      "fechaEmision": "2026-12-06T12:59:00-03:00",
+      "regiones": [
+        "Arica y Parinacota"
+      ],
+      "numeroPoligonos": 1,
+      "archivoGeojson": "data/dmc/A662_2026.geojson",
+      "archivoCobertura": "data/dmc/A662_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A662_2026_impactos.json",
+      "observacion": "Asociadas con Chubascos aislados",
+      "archivoDocumento": "data/dmc/A662_2026_documento.json"
+    },
+    {
+      "codigo": "A661/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en cordillera desde la región de Coquimbo a la región de O'Higgins",
+      "desdeTexto": "la tarde del lunes 07 de diciembre del 2026",
+      "hastaTexto": "la noche del lunes 07 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-07",
+      "fechaFinDia": "2026-12-07",
+      "fechaEmision": "2026-12-06T12:35:00-03:00",
+      "regiones": [
+        "Coquimbo",
+        "Metropolitana",
+        "O’Higgins",
+        "Valparaíso"
+      ],
+      "numeroPoligonos": 4,
+      "archivoGeojson": "data/dmc/A661_2026.geojson",
+      "archivoCobertura": "data/dmc/A661_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A661_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A661_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-06T08:53:37.290118-03:00"
+  "generadoEn": "2026-12-06T17:30:18.089323-03:00"
 }
