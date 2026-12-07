@@ -57,6 +57,101 @@
 }
 </style>
   <link rel="stylesheet" href="fusionsolar-detalle-v1.css?v=20261111-alineacion-pfv-v1">
+<style id="gv-sidebar-v2-css">
+#gv-sidebar-toggle-v2 { display: none; }
+.gv-sidebar-home-v2 { display: contents; }
+#gv-sidebar-tooltip-v2 { display: none; }
+@media (min-width: 851px) {
+  .portal-shell.gv-sidebar-collapsed-v2 { --sidebar: 76px; }
+  .portal-shell > .sidebar {
+    height: 100vh; height: 100dvh; min-height: 0; overflow: hidden;
+    padding-bottom: 12px; transition: width 200ms ease, padding 200ms ease;
+  }
+  .portal-shell > .main { transition: margin-left 200ms ease; }
+  #portal-nav {
+    flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-x: hidden;
+    overscroll-behavior-y: contain; scrollbar-width: thin;
+    scrollbar-color: rgba(157,178,201,.28) transparent;
+  }
+  #portal-nav > *, #portal-nav .nav-alertas-grupo > * { flex-shrink: 0; }
+  #portal-nav .nav-item { min-width: 0; }
+  #portal-nav .nav-item:focus-visible, #gv-sidebar-toggle-v2:focus-visible {
+    outline: 2px solid #34d7ff; outline-offset: -2px;
+  }
+  .gv-sidebar-home-v2 {
+    display: block; position: sticky; top: 0; z-index: 4;
+    background: #06121e; border-radius: 10px;
+  }
+  #portal-nav .gv-sidebar-home-v2 > .nav-item { padding-right: 29px; }
+  #gv-sidebar-toggle-v2 {
+    display: grid; place-items: center; position: absolute;
+    top: 50%; right: 4px; transform: translateY(-50%);
+    width: 24px; height: 32px; padding: 0; border: 0;
+    border-radius: 5px; background: transparent; color: #9be000;
+    cursor: pointer; touch-action: manipulation;
+  }
+  #gv-sidebar-toggle-v2:hover { background: rgba(155,224,0,.18); }
+  #gv-sidebar-toggle-v2 svg {
+    width: 16px; height: 16px; fill: none; stroke: currentColor;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    transition: transform 200ms ease;
+  }
+  .portal-shell > .sidebar > .system-card { flex: 0 0 auto; margin-top: 9px; }
+  .gv-sidebar-collapsed-v2 > .sidebar { padding: 14px 6px 12px; }
+  .gv-sidebar-collapsed-v2 #gv-sidebar-toggle-v2 { width: 22px; right: 1px; }
+  .gv-sidebar-collapsed-v2 #gv-sidebar-toggle-v2 svg { transform: rotate(180deg); }
+  .gv-sidebar-collapsed-v2 #portal-nav .nav-item > span:not(.nav-alert-badge):not(.nav-external),
+  .gv-sidebar-collapsed-v2 > .sidebar > .system-card > div {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); clip-path: inset(50%);
+    white-space: nowrap; border: 0;
+  }
+  .gv-sidebar-collapsed-v2 #portal-nav .nav-item {
+    position: relative; justify-content: center; padding: 0 3px;
+    min-height: 40px; gap: 0;
+  }
+  .gv-sidebar-collapsed-v2 #portal-nav .gv-sidebar-home-v2 > .nav-item {
+    justify-content: flex-start; padding: 0 23px 0 3px;
+  }
+  .gv-sidebar-collapsed-v2 #portal-nav .nav-item img { width: 28px; height: 27px; }
+  .gv-sidebar-collapsed-v2 #portal-nav .nav-item svg { width: 21px; height: 21px; }
+  .gv-sidebar-collapsed-v2 #portal-nav .nav-external { display: none; }
+  .gv-sidebar-collapsed-v2 #portal-nav #nav-sitr,
+  .gv-sidebar-collapsed-v2 #portal-nav #nav-senapred {
+    justify-content: flex-start; padding-left: 5px;
+  }
+  .gv-sidebar-collapsed-v2 #portal-nav .nav-item > .nav-alert-badge {
+    position: absolute; top: 4px; right: 1px; margin: 0;
+    min-width: 19px; padding: 1px 3px; font-size: 10px; line-height: 15px;
+    white-space: nowrap; font-weight: 700; box-sizing: border-box;
+  }
+  .gv-sidebar-collapsed-v2 > .sidebar > .system-card {
+    display: grid; grid-template-columns: 1fr; justify-items: center;
+    gap: 0; padding: 12px 4px;
+  }
+  .gv-sidebar-collapsed-v2 > .sidebar > .system-card .heartbeat { display: none; }
+  #gv-sidebar-tooltip-v2:not([hidden]) {
+    display: block; position: fixed; z-index: 999;
+    max-width: min(280px, calc(100vw - 20px));
+    padding: 7px 11px; border: 1px solid #3b6076; border-radius: 7px;
+    color: #eff8ff; background: #102838; box-shadow: 0 5px 18px #0008;
+    font-size: 12px; line-height: 1.35; pointer-events: none;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 850px) {
+  #portal-nav .gv-sidebar-home-v2 > .nav-item {
+    display: flex; width: 100%; min-height: 43px; flex: none;
+    align-items: center; justify-content: flex-start; gap: 10px;
+    padding: 0 13px; white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-shell > .sidebar, .portal-shell > .main, #gv-sidebar-toggle-v2 svg {
+    transition: none !important;
+  }
+}
+</style>
 </head>
 <body>
 <div class="portal-shell">
@@ -72,7 +167,12 @@
   <span>Menú</span>
 </button>
     <nav class="nav" id="portal-nav" aria-label="Navegación principal">
+      <div class="gv-sidebar-home-v2">
       <a class="nav-item active" href="portal.html"><img src="assets/logo-pecket-energy.png" alt="" width="40" height="30" style="object-fit:contain"><span>Inicio</span></a>
+<button id="gv-sidebar-toggle-v2" type="button" aria-controls="portal-nav" aria-expanded="true" title="Contraer menu lateral" aria-label="Contraer menu lateral">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+</button>
+      </div>
       <button class="nav-item" type="button" data-module="novedades"><svg><use href="#i-doc"></use></svg><span>Novedades</span></button>
       <button class="nav-item" type="button" data-module="fatiga"><svg><use href="#i-eye"></use></svg><span>Fatiga y Somnolencia</span></button>
       <a class="nav-item" href="index.html"><svg><use href="#i-map"></use></svg><span>GridVision</span></a>
@@ -622,5 +722,95 @@
 <script src="portal-alertas-pfv.js?v=gv-sitr-click-v5"></script>
 <script src="components/alertas/estado-alertas.js"></script>
   <script src="fusionsolar-detalle-v1.js?v=gv-portal-offline-v2153"></script>
+<script id="gv-sidebar-v2-js">
+(() => {
+  'use strict';
+  const shell = document.querySelector('.portal-shell');
+  const nav = document.getElementById('portal-nav');
+  const toggle = document.getElementById('gv-sidebar-toggle-v2');
+  if (!shell || !nav || !toggle) return;
+  const desktop = window.matchMedia('(min-width: 851px)');
+  const key = 'gv-portal-sidebar-collapsed-v2';
+  let collapsed = false;
+  try { collapsed = (localStorage.getItem(key) ?? localStorage.getItem('gv-portal-sidebar-collapsed-v1')) === '1'; } catch (_) {}
+  const items = Array.from(nav.querySelectorAll('.nav-item'));
+  const status = shell.querySelector('.sidebar > .system-card');
+  const names = new Map(items.map(item => {
+    const label = Array.from(item.children).find(el =>
+      el.tagName === 'SPAN' && !el.matches('.nav-alert-badge,.nav-external'));
+    return [item, label ? label.textContent.trim() : (item.title || '')];
+  }));
+  const originalTitles = new Map(items.map(item => [item, item.getAttribute('title')]));
+  const tip = document.createElement('div');
+  tip.id = 'gv-sidebar-tooltip-v2';
+  tip.setAttribute('aria-hidden', 'true');
+  tip.hidden = true;
+  document.body.appendChild(tip);
+  let current = null;
+  function hide() { current = null; tip.hidden = true; }
+  function labelFor(item) {
+    if (item === toggle) return toggle.getAttribute('aria-label');
+    if (item === status) return status.textContent.trim().replace(/\s+/g, ' ');
+    const badge = item.querySelector('.nav-alert-badge');
+    const value = badge && badge.textContent.trim();
+    return (names.get(item) || '') + (value ? ': ' + value : '');
+  }
+  function show(item) {
+    if (!desktop.matches || !item) return;
+    const label = labelFor(item);
+    if (!label) return;
+    current = item;
+    tip.textContent = label;
+    tip.hidden = false;
+    const rect = item.getBoundingClientRect();
+    const sidebar = shell.querySelector('.sidebar').getBoundingClientRect();
+    const left = Math.min(sidebar.right + 8, window.innerWidth - tip.offsetWidth - 8);
+    const top = Math.max(8, Math.min(rect.top + (rect.height - tip.offsetHeight)/2,
+      window.innerHeight - tip.offsetHeight - 8));
+    tip.style.left = Math.max(8, left) + 'px';
+    tip.style.top = top + 'px';
+  }
+  function render() {
+    const active = desktop.matches && collapsed;
+    shell.classList.toggle('gv-sidebar-collapsed-v2', active);
+    toggle.setAttribute('aria-expanded', String(!active));
+    const label = active ? 'Expandir men\u00fa lateral' : 'Contraer men\u00fa lateral';
+    toggle.setAttribute('aria-label', label);
+    toggle.removeAttribute('title');
+    items.forEach(item => {
+      if (desktop.matches) item.removeAttribute('title');
+      else if (originalTitles.get(item) !== null) item.setAttribute('title', originalTitles.get(item));
+      else item.removeAttribute('title');
+    });
+    hide();
+  }
+  function bind(item) {
+    item.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') show(item); });
+    item.addEventListener('pointerleave', () => { if (current === item) hide(); });
+    item.addEventListener('focus', () => show(item));
+    item.addEventListener('blur', () => { if (current === item) hide(); });
+  }
+  items.forEach(bind);
+  bind(toggle);
+  if (status) bind(status);
+  nav.addEventListener('scroll', hide, {passive:true});
+  window.addEventListener('scroll', hide, {passive:true});
+  window.addEventListener('resize', hide, {passive:true});
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  // Update the displayed tooltip if its original live counter changes.
+  const observer = new MutationObserver(() => { if (current) show(current); });
+  nav.querySelectorAll('.nav-alert-badge').forEach(badge =>
+    observer.observe(badge, {childList:true, characterData:true, subtree:true}));
+  toggle.addEventListener('click', () => {
+    if (!desktop.matches) return;
+    collapsed = !collapsed;
+    try { localStorage.setItem(key, collapsed ? '1' : '0'); } catch (_) {}
+    render();
+  });
+  if (desktop.addEventListener) desktop.addEventListener('change', render);
+  else desktop.addListener(render);
+  render();
+})();
+</script>
 </body>
 </html>
