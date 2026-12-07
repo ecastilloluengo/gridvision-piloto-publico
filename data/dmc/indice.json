@@ -1,11 +1,31 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-06 13:19",
+  "catalogoActualizadoEn": "2026-12-07 09:18",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-07T02:32:41+00:00",
+  "ultimaConsultaExitosa": "2026-12-07T13:23:50+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
+    {
+      "codigo": "A664/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de la región de Magallanes",
+      "desdeTexto": "la tarde del martes 08 de diciembre del 2026",
+      "hastaTexto": "la tarde del miércoles 09 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-08",
+      "fechaFinDia": "2026-12-09",
+      "fechaEmision": "2026-12-07T09:13:00-03:00",
+      "regiones": [
+        "Magallanes"
+      ],
+      "numeroPoligonos": 3,
+      "archivoGeojson": "data/dmc/A664_2026.geojson",
+      "archivoCobertura": "data/dmc/A664_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A664_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A664_2026_documento.json"
+    },
     {
       "codigo": "AA207/2026",
       "tipo": "Alerta",
@@ -23,6 +43,28 @@
       "archivoImpactos": "data/dmc/AA207_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/AA207_2026_documento.json"
+    },
+    {
+      "codigo": "A663/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
+      "desdeTexto": "la tarde del lunes 07 de diciembre del 2026",
+      "hastaTexto": "la noche del lunes 07 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-07",
+      "fechaFinDia": "2026-12-07",
+      "fechaEmision": "2026-12-07T06:01:00-03:00",
+      "regiones": [
+        "La Araucanía",
+        "Los Lagos",
+        "Los Ríos"
+      ],
+      "numeroPoligonos": 11,
+      "archivoGeojson": "data/dmc/A663_2026.geojson",
+      "archivoCobertura": "data/dmc/A663_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A663_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A663_2026_documento.json"
     },
     {
       "codigo": "A662/2026",
@@ -68,5 +110,5 @@
       "archivoDocumento": "data/dmc/A661_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-06T17:30:18.089323-03:00"
+  "generadoEn": "2026-12-07T10:23:50.599938-03:00"
 }

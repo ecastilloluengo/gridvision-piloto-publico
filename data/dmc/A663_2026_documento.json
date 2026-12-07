@@ -1,0 +1,14 @@
+{
+  "codigo": "A663/2026",
+  "tipo": "Aviso",
+  "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
+  "fenomeno": "Tormentas Eléctricas",
+  "emisionTexto": "Lunes 7 de diciembre del 2026 a las 06:01 hrs.",
+  "condicionSinoptica": "Frente frío e inestabilidad post frontal",
+  "desde": "la tarde del lunes 07 de diciembre del 2026",
+  "hasta": "la noche del lunes 07 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "La Araucanía (Valle, Precordillera)\nLos Ríos (Valle, Precordillera, Cordillera)\nLos Lagos (Valle, Precordillera, Cordillera, Chiloé, Litoral Interior, Cordillera Austral)",
+  "tablaTitulo": "",
+  "tablaFilas": []
+}
