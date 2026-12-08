@@ -1,0 +1,39 @@
+{
+  "codigo": "AA207-1/2026",
+  "tipo": "Alerta",
+  "titulo": "Precipitaciones Moderadas a Fuertes en Isla de Pascua",
+  "fenomeno": "Precipitaciones",
+  "emisionTexto": "Lunes 7 de diciembre del 2026 a las 13:42 hrs.",
+  "condicionSinoptica": "Sistema frontal",
+  "desde": "la madrugada del martes 08 de diciembre del 2026",
+  "hasta": "la noche del martes 08 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Isla de Pascua",
+  "tablaTitulo": "Montos estimados de precipitaciones en milímetros (mm)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Región"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 08"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Isla de Pascua"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "60 - 70"
+      }
+    ]
+  ]
+}

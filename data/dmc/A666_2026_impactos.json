@@ -1,0 +1,1842 @@
+{
+  "codigo": "A666/2026",
+  "criterio": "intersección geográfica",
+  "advertencia": "Área del aviso: exposición potencial, no impacto confirmado.",
+  "totales": {
+    "activos": 120,
+    "lineas": 107,
+    "netbilling": 0
+  },
+  "elementos": {
+    "activos": [
+      {
+        "id": "GV-00013",
+        "nombre": "10_CA S/E ANGAMOS CT1",
+        "categoria": "Almacenamiento de energía",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-03430",
+        "nombre": "133_TER TALTAL",
+        "categoria": "Central",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00016",
+        "nombre": "13_CA S/E CERRO DOMINADOR FT1",
+        "categoria": "Almacenamiento de energía",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02812",
+        "nombre": "1651_PFV SANTA ISABEL",
+        "categoria": "Central",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02820",
+        "nombre": "1665_PFV NUEVO QUILLAGUA",
+        "categoria": "Central",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02445",
+        "nombre": "1712_PE CERRO TIGRE",
+        "categoria": "Central",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02867",
+        "nombre": "1740_PFV SOL DEL DESIERTO",
+        "categoria": "Central",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02868",
+        "nombre": "1741_PFV LA CRUZ SOLAR",
+        "categoria": "Central",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02914",
+        "nombre": "1810_PFV PAMPA TIGRE",
+        "categoria": "Central",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01791",
+        "nombre": "1811_S/E AGUAS BLANCAS",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01796",
+        "nombre": "1816_S/E ANGAMOS",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01797",
+        "nombre": "1817_S/E ANTOFAGASTA",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01800",
+        "nombre": "1820_S/E ATACAMA",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01805",
+        "nombre": "1825_S/E CENTRAL ATACAMA",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01808",
+        "nombre": "1828_S/E CENTRAL DIESEL ENAEX",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01810",
+        "nombre": "1833_S/E CENTRAL MEJILLONES",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-02935",
+        "nombre": "1839_PFV VALLE DEL SOL",
+        "categoria": "Central",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01815",
+        "nombre": "1839_S/E CENTRAL TOCOPILLA",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01816",
+        "nombre": "1840_S/E CENTRO",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01820",
+        "nombre": "1844_S/E CHACAYA",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01825",
+        "nombre": "1849_S/E COCHRANE",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01834",
+        "nombre": "1858_S/E CRUCERO",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01836",
+        "nombre": "1860_S/E DESALANT",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01841",
+        "nombre": "1865_S/E EL LOA",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01844",
+        "nombre": "1868_S/E ENCUENTRO",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01847",
+        "nombre": "1871_S/E ESMERALDA",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01849",
+        "nombre": "1873_S/E ESTACION DE BOMBEO SIERRA GORDA N°1",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01850",
+        "nombre": "1874_S/E ESTACION DE BOMBEO SIERRA GORDA N°2",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01851",
+        "nombre": "1875_S/E FARELLON",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01853",
+        "nombre": "1877_S/E GNL MEJILLONES",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01861",
+        "nombre": "1886_S/E KAPATUR",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01862",
+        "nombre": "1887_S/E KELAR",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-02974",
+        "nombre": "1889_PFV ELENA",
+        "categoria": "Central",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01865",
+        "nombre": "1890_S/E LA PORTADA",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01876",
+        "nombre": "1901_S/E MARIA ELENA",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01877",
+        "nombre": "1902_S/E MEJILLONES",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01879",
+        "nombre": "1904_S/E MOLYCOP",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01881",
+        "nombre": "1906_S/E MUELLE",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01883",
+        "nombre": "1908_S/E NORGENER",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01889",
+        "nombre": "1914_S/E PEQ",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01901",
+        "nombre": "1926_S/E RANDE",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01902",
+        "nombre": "1927_S/E SE021-A",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01905",
+        "nombre": "1930_S/E SIERRA GORDA",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01908",
+        "nombre": "1935_S/E SPENCE",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01910",
+        "nombre": "1937_S/E SUR",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-02268",
+        "nombre": "1950_TAP OFF DESALANT",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01921",
+        "nombre": "1952_S/E TAP OFF E.B. ALGORTA N°1",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-02269",
+        "nombre": "1955_TAP OFF EL LOA",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01926",
+        "nombre": "1958_TAP OFF ENLACE",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01927",
+        "nombre": "1962_TAP OFF ESTACION DE BOMBEO N°2",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01929",
+        "nombre": "1965_TAP OFF LA CRUZ",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01931",
+        "nombre": "1967_TAP OFF LICANCABUR",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01932",
+        "nombre": "1968_TAP OFF LLANOS",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01935",
+        "nombre": "1973_TAP OFF PALESTINA",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02276",
+        "nombre": "1977_TAP OFF QUILLAGUA",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02278",
+        "nombre": "1981_TAP OFF URIBE",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01939",
+        "nombre": "1985_S/E TOCOPILLA",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-03072",
+        "nombre": "2010_PFV CEME 1",
+        "categoria": "Central",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01954",
+        "nombre": "2010_S/E TEN GIS",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01955",
+        "nombre": "2011_S/E LOS CHANGOS",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01976",
+        "nombre": "2043_S/E MIRAJE",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01984",
+        "nombre": "2057_S/E KIMAL",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01989",
+        "nombre": "2063_S/E PARANAL",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01990",
+        "nombre": "2064_S/E IEM",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-01991",
+        "nombre": "2069_S/E GIS COCHRANE BESS",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-03128",
+        "nombre": "2088_PMGD PFV TALLADO",
+        "categoria": "Central",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-02010",
+        "nombre": "2094_S/E CERRO DOMINADOR",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02011",
+        "nombre": "2095_S/E PV CERRO DOMINADOR",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02016",
+        "nombre": "2100_S/E CENTRAL DIESEL AGUAS BLANCAS",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02025",
+        "nombre": "2112_S/E SGO",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02040",
+        "nombre": "2135_S/E FRONTERA",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02053",
+        "nombre": "2156_S/E CSP CERRO DOMINADOR",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02063",
+        "nombre": "2174_S/E CAITAN",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-02064",
+        "nombre": "2178_S/E DESALINIZADORA Y BOMBEO 1 (SGO)",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-03199",
+        "nombre": "2214_PMGD PFV PARQUE FAROL SOLAR",
+        "categoria": "Central",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-02094",
+        "nombre": "2221_S/E ANA MARIA",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02095",
+        "nombre": "2222_S/E DON ANTONIO",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02100",
+        "nombre": "2227_S/E PALLATA",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02131",
+        "nombre": "2266_S/E CENTRAL ANDINA",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-02132",
+        "nombre": "2267_S/E CENTRAL HORNITOS (TER)",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-02142",
+        "nombre": "2282_S/E CENTRAL CERRO TIGRE",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02146",
+        "nombre": "2286_S/E SOL DEL DESIERTO",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02148",
+        "nombre": "2288_S/E GUARDIAMARINA",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-02152",
+        "nombre": "2292_S/E LA CRUZ SOLAR",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02172",
+        "nombre": "2317_S/E TIGRE",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02173",
+        "nombre": "2318_S/E PAMPA TIGRE",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02177",
+        "nombre": "2323_S/E VALLE DEL SOL",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02189",
+        "nombre": "2339_S/E PALPANA",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02195",
+        "nombre": "2352_S/E IBERELENA",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02215",
+        "nombre": "2381_S/E CEME 1",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01129",
+        "nombre": "249_S/E CENTRAL TALTAL (ENEL GENERACION)",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-03278",
+        "nombre": "376_TER ANDINA",
+        "categoria": "Central",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-03279",
+        "nombre": "377_TER ANGAMOS",
+        "categoria": "Central",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-03280",
+        "nombre": "379_TER COCHRANE",
+        "categoria": "Central",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-03444",
+        "nombre": "386_TER MEJILLONES",
+        "categoria": "Central",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-03281",
+        "nombre": "387_TER TOCOPILLA",
+        "categoria": "Central",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-03445",
+        "nombre": "393_TER ATACAMA",
+        "categoria": "Central",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-02682",
+        "nombre": "394_PFV MARIA ELENA",
+        "categoria": "Central",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-03282",
+        "nombre": "395_TER HORNITOS",
+        "categoria": "Central",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-03283",
+        "nombre": "397_TER PLANTA DE ACIDO SULFURICO MEJILLONES",
+        "categoria": "Central",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-03351",
+        "nombre": "398_TER AGUAS BLANCAS",
+        "categoria": "Central",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-02683",
+        "nombre": "399_PFV FINIS TERRAE",
+        "categoria": "Central",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-03446",
+        "nombre": "404_TER KELAR",
+        "categoria": "Central",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-03352",
+        "nombre": "405_TER LA PORTADA",
+        "categoria": "Central",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-03284",
+        "nombre": "488_TER IEM",
+        "categoria": "Central",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-02715",
+        "nombre": "490_PFV CERRO DOMINADOR",
+        "categoria": "Central",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00026",
+        "nombre": "57_CA S/E PALPANA F1",
+        "categoria": "Almacenamiento de energía",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01358",
+        "nombre": "582_S/E PAPOSO",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00027",
+        "nombre": "58_CA S/E PALPANA F2",
+        "categoria": "Almacenamiento de energía",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00028",
+        "nombre": "59_CA S/E PALPANA F3",
+        "categoria": "Almacenamiento de energía",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00029",
+        "nombre": "60_CA S/E PALPANA F4",
+        "categoria": "Almacenamiento de energía",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00030",
+        "nombre": "61_CA S/E PALPANA F5",
+        "categoria": "Almacenamiento de energía",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00031",
+        "nombre": "62_CA S/E PALPANA F7",
+        "categoria": "Almacenamiento de energía",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00032",
+        "nombre": "63_CA S/E PALPANA F8",
+        "categoria": "Almacenamiento de energía",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-03456",
+        "nombre": "649_CSP CERRO DOMINADOR",
+        "categoria": "Central",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00033",
+        "nombre": "64_CA S/E PALPANA F9",
+        "categoria": "Almacenamiento de energía",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00034",
+        "nombre": "65_CA S/E PALPANA F10",
+        "categoria": "Almacenamiento de energía",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00035",
+        "nombre": "66_CA S/E PALPANA F11",
+        "categoria": "Almacenamiento de energía",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-01515",
+        "nombre": "836_S/E TALTAL (ELECDA)",
+        "categoria": "Subestación",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00012",
+        "nombre": "9_CA S/E COCHRANE D12",
+        "categoria": "Almacenamiento de energía",
+        "zonas": [
+          "02_litoral"
+        ]
+      }
+    ],
+    "lineas": [
+      {
+        "id": "GV-00617",
+        "nombre": "1004_ANTOFAGASTA - ALTO NORTE 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00620",
+        "nombre": "1007_CAPRICORNIO - ANTOFAGASTA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00621",
+        "nombre": "1009_CENTRAL DIESEL TAMAYA - A 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00622",
+        "nombre": "1010_CENTRAL DIESEL TAMAYA - SALAR 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00623",
+        "nombre": "1013_CHACAYA - GNL MEJILLONES 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00624",
+        "nombre": "1014_CHACAYA - MEJILLONES 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00625",
+        "nombre": "1015_CHACAYA - MUELLE 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00629",
+        "nombre": "1019_ESMERALDA - CENTRO 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00630",
+        "nombre": "1021_ESMERALDA - SUR 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00631",
+        "nombre": "1022_ESMERALDA - URIBE 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00632",
+        "nombre": "1023_EST. DE BOMBEO SG N°1 - EST. DE BOMBEO SG N°2 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00633",
+        "nombre": "1025_MEJILLONES - EL LINCE 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00634",
+        "nombre": "1026_MEJILLONES - ENAEX 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00635",
+        "nombre": "1027_MUELLE - GUAYAQUES 110 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00639",
+        "nombre": "1031_TAP DESALANT - DESALANT 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00165",
+        "nombre": "1042_ANGAMOS - ESTACION DE BOMBEO SIERRA GORDA N°1 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00166",
+        "nombre": "1043_ANGAMOS - KAPATUR 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00167",
+        "nombre": "1047_ATACAMA - ESMERALDA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00168",
+        "nombre": "1048_ATACAMA - MIRAJE 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral",
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00169",
+        "nombre": "1049_ATACAMA - O'HIGGINS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00171",
+        "nombre": "1053_CHACAYA - CRUCERO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral",
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00172",
+        "nombre": "1054_CHACAYA - EL COBRE 220 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral",
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00173",
+        "nombre": "1055_CHACAYA - MANTOS BLANCOS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00174",
+        "nombre": "1056_CHACAYA - MEJILLONES 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00175",
+        "nombre": "1057_CHACAYA - MOLYCOP 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00177",
+        "nombre": "1059_COCHRANE - ENCUENTRO 220 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral",
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00181",
+        "nombre": "1064_CRUCERO - CHUQUICAMATA 7B 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00182",
+        "nombre": "1065_CRUCERO - CONCHI 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00183",
+        "nombre": "1072_CRUCERO - EST. 340 (SALAR) 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00190",
+        "nombre": "1080_EL COBRE - ESPERANZA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00192",
+        "nombre": "1083_ENCUENTRO - COLLAHUASI 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00193",
+        "nombre": "1085_ENCUENTRO - MMH 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00194",
+        "nombre": "1086_ENCUENTRO - RANDE 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00195",
+        "nombre": "1087_ENCUENTRO - SIERRA GORDA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00196",
+        "nombre": "1090_FARELLON - CHIMBORAZO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00197",
+        "nombre": "1091_KAPATUR - LABERINTO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral",
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00198",
+        "nombre": "1092_KAPATUR - O'HIGGINS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00199",
+        "nombre": "1093_KELAR - KAPATUR 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00202",
+        "nombre": "1096_LABERINTO - MANTOS BLANCOS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00206",
+        "nombre": "1102_MEJILLONES - O'HIGGINS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00207",
+        "nombre": "1103_MIRAJE - ENCUENTRO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00208",
+        "nombre": "1104_NORGENER - CRUCERO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral",
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00212",
+        "nombre": "1109_O'HIGGINS - COLOSO 220KV L1",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00213",
+        "nombre": "1109_O'HIGGINS - COLOSO 220KV L2",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00214",
+        "nombre": "1110_O'HIGGINS - DOMEYKO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00215",
+        "nombre": "1111_O´HIGGINS - FARELLON 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00216",
+        "nombre": "1112_O'HIGGINS - PURI 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00220",
+        "nombre": "1116_TAP OFF EL LOA - EL LOA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00221",
+        "nombre": "1117_TAP OFF ENLACE - ANTUCOYA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00222",
+        "nombre": "1119_TAP OFF QUILLAGUA - PEQ 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00913",
+        "nombre": "1145_TAP OFF LA CRUZ - SE021 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00914",
+        "nombre": "1146_TAP OFF LLANOS - AGUAS BLANCAS 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00917",
+        "nombre": "1149_TAP OFF PALESTINA - EL PEÑON 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00224",
+        "nombre": "1164_TEN – CHANGOS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00226",
+        "nombre": "1231_ATACAMA - O'HIGGINS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00232",
+        "nombre": "1281_KIMAL - CRUCERO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00233",
+        "nombre": "1282_KIMAL - ENCUENTRO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00235",
+        "nombre": "1287_LABERINTO - KIMAL 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00930",
+        "nombre": "1297_PARANAL - ARMAZONES 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00238",
+        "nombre": "1298_CHANGOS - KAPATUR 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00239",
+        "nombre": "1299_IEM - TEN 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00249",
+        "nombre": "1329_CERRO DOMINADOR - SIERRA GORDA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00250",
+        "nombre": "1330_CERRO DOMINADOR - ENCUENTRO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00251",
+        "nombre": "1331_CERRO DOMINADOR - PV CERRO DOMINADOR 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00255",
+        "nombre": "1345_MARIA ELENA – KIMAL 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00258",
+        "nombre": "1363_SGO - SPENCE 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00651",
+        "nombre": "1373_CENTRAL TOCOPILLA - A 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral",
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00652",
+        "nombre": "1374_CENTRAL TOCOPILLA - CENTRAL DIESEL TAMAYA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00051",
+        "nombre": "1381_LOS CHANGOS – KIMAL 500KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral",
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00264",
+        "nombre": "1393_ENCUENTRO - TCHITACK 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00268",
+        "nombre": "1413_FRONTERA - MARIA ELENA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00269",
+        "nombre": "1414_FRONTERA - SAN SIMON 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00273",
+        "nombre": "1428_EL ARRIERO - SIERRA GORDA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00274",
+        "nombre": "1436_TEN - CENTRAL MEJILLONES CTM3-TG 220 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00275",
+        "nombre": "1437_TEN - CENTRAL MEJILLONES CTM3-TV 220 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00278",
+        "nombre": "1444_CERRO DOMINADOR - CSP CERRO DOMINADOR 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00951",
+        "nombre": "1462_CAITAN – DESALINIZADORA Y BOMBEO (SGO) 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00952",
+        "nombre": "1463_CAITAN – BOMBEO 2 (SGO) 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00297",
+        "nombre": "1521_ENCUENTRO - ANA MARIA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00298",
+        "nombre": "1522_ANA MARIA - LAGUNAS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00299",
+        "nombre": "1523_DON ANTONIO - ANA MARIA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00300",
+        "nombre": "1529_SGO - PALLATA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00301",
+        "nombre": "1530_PALLATA - ENCUENTRO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00318",
+        "nombre": "1563_NUEVA CHUQUICAMATA - KIMAL 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00325",
+        "nombre": "1568_ENCUENTRO - CENTINELA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00337",
+        "nombre": "1592_TCHAMMA - PALLATA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00344",
+        "nombre": "1607_SOL DEL DESIERTO - MARIA ELENA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00347",
+        "nombre": "1610_FRONTERA - LAGUNAS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00671",
+        "nombre": "1613_MEJILLONES - GUARDIAMARINA 110 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00672",
+        "nombre": "1614_GUARDIAMARINA - ANTOFAGASTA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00673",
+        "nombre": "1615_LA PORTADA - GUARDIAMARINA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00674",
+        "nombre": "1616_GUARDIAMARINA - ESMERALDA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00356",
+        "nombre": "1634_LA CRUZ SOLAR - TAP OFF LA CRUZ SOLAR 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00365",
+        "nombre": "1667_LLANOS DEL VIENTO – O'HIGGINS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00371",
+        "nombre": "1688_TIGRE - FARELLON 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00372",
+        "nombre": "1689_CENTRAL CERRO TIGRE - TIGRE 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00373",
+        "nombre": "1690_PAMPA TIGRE - TIGRE 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00377",
+        "nombre": "1724_VALLE DEL SOL - MIRAJE 220 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00387",
+        "nombre": "1751_PALPANA - RADOMIRO TOMIC 220 KV C1",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00388",
+        "nombre": "1752_PALPANA - CRUCERO 220 KV C1",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00390",
+        "nombre": "1769_IBERELENA - KIMAL 220kV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00406",
+        "nombre": "1847_CEME 1 – MIRAJE 220kV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00052",
+        "nombre": "1848_LOS CHANGOS – PARINAS 500 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral",
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00053",
+        "nombre": "1849_PARINAS – CUMBRE 500 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_pampa"
+        ]
+      },
+      {
+        "id": "GV-00102",
+        "nombre": "199_PAPOSO - FRANCISCO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00579",
+        "nombre": "849_PFV JAVIERA - TAL TAL 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      },
+      {
+        "id": "GV-00155",
+        "nombre": "919_PAPOSO - CACHIYUYAL 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "02_litoral"
+        ]
+      }
+    ],
+    "netbilling": []
+  }
+}

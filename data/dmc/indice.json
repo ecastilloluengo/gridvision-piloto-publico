@@ -1,11 +1,31 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-07 09:18",
+  "catalogoActualizadoEn": "2026-12-07 21:53",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-07T13:23:50+00:00",
+  "ultimaConsultaExitosa": "2026-12-08T04:23:45+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
+    {
+      "codigo": "A666/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Altas Temperaturas en zonas de la región de Antofagasta",
+      "desdeTexto": "la mañana del martes 08 de diciembre del 2026",
+      "hastaTexto": "la noche del jueves 10 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-08",
+      "fechaFinDia": "2026-12-10",
+      "fechaEmision": "2026-12-07T15:25:00-03:00",
+      "regiones": [
+        "Antofagasta"
+      ],
+      "numeroPoligonos": 2,
+      "archivoGeojson": "data/dmc/A666_2026.geojson",
+      "archivoCobertura": "data/dmc/A666_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A666_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A666_2026_documento.json"
+    },
     {
       "codigo": "A664/2026",
       "tipo": "Aviso",
@@ -27,75 +47,15 @@
       "archivoDocumento": "data/dmc/A664_2026_documento.json"
     },
     {
-      "codigo": "AA207/2026",
-      "tipo": "Alerta",
-      "fenomeno": "Precipitaciones",
-      "titulo": "Precipitaciones Moderadas a Fuertes en Isla de Pascua",
-      "desdeTexto": "la madrugada del martes 08 de diciembre del 2026",
-      "hastaTexto": "la noche del martes 08 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-08",
-      "fechaFinDia": "2026-12-08",
-      "fechaEmision": "2026-12-06T13:14:00-03:00",
-      "regiones": [],
-      "numeroPoligonos": 1,
-      "archivoGeojson": "data/dmc/AA207_2026.geojson",
-      "archivoCobertura": "data/dmc/AA207_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/AA207_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/AA207_2026_documento.json"
-    },
-    {
-      "codigo": "A663/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
-      "desdeTexto": "la tarde del lunes 07 de diciembre del 2026",
-      "hastaTexto": "la noche del lunes 07 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-07",
-      "fechaFinDia": "2026-12-07",
-      "fechaEmision": "2026-12-07T06:01:00-03:00",
-      "regiones": [
-        "La Araucanía",
-        "Los Lagos",
-        "Los Ríos"
-      ],
-      "numeroPoligonos": 11,
-      "archivoGeojson": "data/dmc/A663_2026.geojson",
-      "archivoCobertura": "data/dmc/A663_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A663_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A663_2026_documento.json"
-    },
-    {
-      "codigo": "A662/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en cordillera de la región de Arica y Parinacota",
-      "desdeTexto": "la tarde del lunes 07 de diciembre del 2026",
-      "hastaTexto": "la noche del lunes 07 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-07",
-      "fechaFinDia": "2026-12-07",
-      "fechaEmision": "2026-12-06T12:59:00-03:00",
-      "regiones": [
-        "Arica y Parinacota"
-      ],
-      "numeroPoligonos": 1,
-      "archivoGeojson": "data/dmc/A662_2026.geojson",
-      "archivoCobertura": "data/dmc/A662_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A662_2026_impactos.json",
-      "observacion": "Asociadas con Chubascos aislados",
-      "archivoDocumento": "data/dmc/A662_2026_documento.json"
-    },
-    {
-      "codigo": "A661/2026",
+      "codigo": "A661-1/2026",
       "tipo": "Aviso",
       "fenomeno": "Tormentas Eléctricas",
       "titulo": "Probables Tormentas Eléctricas en cordillera desde la región de Coquimbo a la región de O'Higgins",
       "desdeTexto": "la tarde del lunes 07 de diciembre del 2026",
-      "hastaTexto": "la noche del lunes 07 de diciembre del 2026",
+      "hastaTexto": "la noche del martes 08 de diciembre del 2026",
       "fechaInicioDia": "2026-12-07",
-      "fechaFinDia": "2026-12-07",
-      "fechaEmision": "2026-12-06T12:35:00-03:00",
+      "fechaFinDia": "2026-12-08",
+      "fechaEmision": "2026-12-07T16:38:00-03:00",
       "regiones": [
         "Coquimbo",
         "Metropolitana",
@@ -103,12 +63,48 @@
         "Valparaíso"
       ],
       "numeroPoligonos": 4,
-      "archivoGeojson": "data/dmc/A661_2026.geojson",
-      "archivoCobertura": "data/dmc/A661_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A661_2026_impactos.json",
+      "archivoGeojson": "data/dmc/A661-1_2026.geojson",
+      "archivoCobertura": "data/dmc/A661-1_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A661-1_2026_impactos.json",
+      "observacion": "Asociadas con Chubascos aislados",
+      "archivoDocumento": "data/dmc/A661-1_2026_documento.json"
+    },
+    {
+      "codigo": "AA207-1/2026",
+      "tipo": "Alerta",
+      "fenomeno": "Precipitaciones",
+      "titulo": "Precipitaciones Moderadas a Fuertes en Isla de Pascua",
+      "desdeTexto": "la madrugada del martes 08 de diciembre del 2026",
+      "hastaTexto": "la noche del martes 08 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-08",
+      "fechaFinDia": "2026-12-08",
+      "fechaEmision": "2026-12-07T13:42:00-03:00",
+      "regiones": [],
+      "numeroPoligonos": 1,
+      "archivoGeojson": "data/dmc/AA207-1_2026.geojson",
+      "archivoCobertura": "data/dmc/AA207-1_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/AA207-1_2026_impactos.json",
       "observacion": "",
-      "archivoDocumento": "data/dmc/A661_2026_documento.json"
+      "archivoDocumento": "data/dmc/AA207-1_2026_documento.json"
+    },
+    {
+      "codigo": "A665/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Viento",
+      "titulo": "Viento Normal a Moderado en Isla de Pascua",
+      "desdeTexto": "la mañana del martes 08 de diciembre del 2026",
+      "hastaTexto": "la tarde del martes 08 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-08",
+      "fechaFinDia": "2026-12-08",
+      "fechaEmision": "2026-12-07T13:42:00-03:00",
+      "regiones": [],
+      "numeroPoligonos": 1,
+      "archivoGeojson": "data/dmc/A665_2026.geojson",
+      "archivoCobertura": "data/dmc/A665_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A665_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A665_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-07T10:23:50.599938-03:00"
+  "generadoEn": "2026-12-08T01:23:45.692480-03:00"
 }

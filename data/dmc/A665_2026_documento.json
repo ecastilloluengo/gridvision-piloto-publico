@@ -1,0 +1,39 @@
+{
+  "codigo": "A665/2026",
+  "tipo": "Aviso",
+  "titulo": "Viento Normal a Moderado en Isla de Pascua",
+  "fenomeno": "Viento",
+  "emisionTexto": "Lunes 7 de diciembre del 2026 a las 13:42 hrs.",
+  "condicionSinoptica": "Sistema frontal",
+  "desde": "la mañana del martes 08 de diciembre del 2026",
+  "hasta": "la tarde del martes 08 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Isla de Pascua",
+  "tablaTitulo": "Intensidad estimada del Viento en Km/h",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Región"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 08"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Isla de Pascua"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25 - 40 RACHAS 60"
+      }
+    ]
+  ]
+}

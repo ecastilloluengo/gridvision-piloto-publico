@@ -1,0 +1,88 @@
+{
+  "codigo": "A666/2026",
+  "tipo": "Aviso",
+  "titulo": "Altas Temperaturas en zonas de la región de Antofagasta",
+  "fenomeno": "Altas Temperaturas",
+  "emisionTexto": "Lunes 7 de diciembre del 2026 a las 15:25 hrs.",
+  "condicionSinoptica": "Predominio de alta presión",
+  "desde": "la mañana del martes 08 de diciembre del 2026",
+  "hasta": "la noche del jueves 10 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Antofagasta (Litoral, Pampa)",
+  "tablaTitulo": "Valores estimados de temperatura en grados Celsius (°C)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 4,
+        "texto": "Región: Antofagasta"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 08"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "miércoles 09"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "jueves 10"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Litoral"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "27-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "27-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "27-30"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Pampa"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "35-36"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "35-36"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "--"
+      }
+    ]
+  ]
+}
