@@ -1,0 +1,88 @@
+{
+  "codigo": "A667/2026",
+  "tipo": "Aviso",
+  "titulo": "Probables Tormentas Eléctricas en zonas de la región de Atacama",
+  "fenomeno": "Tormentas Eléctricas",
+  "emisionTexto": "Martes 8 de diciembre del 2026 a las 12:54 hrs.",
+  "condicionSinoptica": "Vaguada en altura",
+  "desde": "la tarde del jueves 10 de diciembre del 2026",
+  "hasta": "la noche del sábado 12 de diciembre del 2026",
+  "observacion": "Asociadas con Chubascos aislados",
+  "textoZonaAfecta": "Atacama (Precordillera, Cordillera)",
+  "tablaTitulo": "Ocurrencia de Tormentas Eléctricas",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 4,
+        "texto": "Región: Atacama"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "jueves 10"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "viernes 11"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "sábado 12"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Precordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "⚡"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "⚡"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "⚡"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "⚡"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "⚡"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "⚡"
+      }
+    ]
+  ]
+}

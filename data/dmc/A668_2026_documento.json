@@ -1,0 +1,46 @@
+{
+  "codigo": "A668/2026",
+  "tipo": "Aviso",
+  "titulo": "Nevadas Normales a Moderadas en cordillera de la región de Atacama",
+  "fenomeno": "Nevadas",
+  "emisionTexto": "Martes 8 de diciembre del 2026 a las 13:03 hrs.",
+  "condicionSinoptica": "Vaguada en altura",
+  "desde": "la mañana del viernes 11 de diciembre del 2026",
+  "hasta": "la mañana del sábado 12 de diciembre del 2026",
+  "observacion": "Probabilidad de ventisca",
+  "textoZonaAfecta": "Atacama (Cordillera)",
+  "tablaTitulo": "Montos estimados de nieve en centímetros (cm)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 2,
+        "texto": "Región: Atacama"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Monto"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "10-20"
+      }
+    ]
+  ]
+}

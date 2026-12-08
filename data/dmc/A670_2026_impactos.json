@@ -1,0 +1,401 @@
+{
+  "codigo": "A670/2026",
+  "criterio": "intersección geográfica",
+  "advertencia": "Área del aviso: exposición potencial, no impacto confirmado.",
+  "totales": {
+    "activos": 35,
+    "lineas": 13,
+    "netbilling": 0
+  },
+  "elementos": {
+    "activos": [
+      {
+        "id": "GV-03324",
+        "nombre": "143_TER TRAPEN",
+        "categoria": "Central",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-03383",
+        "nombre": "1673_PMGD TER ALERCE",
+        "categoria": "Central",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-03384",
+        "nombre": "1674_PMGD TER CALAFATE",
+        "categoria": "Central",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-01720",
+        "nombre": "1728_S/E ALTO BONITO",
+        "categoria": "Subestación",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-03391",
+        "nombre": "1776_PMGD TER BLUEGATE",
+        "categoria": "Central",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-02633",
+        "nombre": "1890_HP SAN VICTOR (SM)",
+        "categoria": "Central",
+        "zonas": [
+          "11_cordillera_austral_norte"
+        ]
+      },
+      {
+        "id": "GV-03404",
+        "nombre": "1937_PMGD TER GENERADORA LAGUNITAS",
+        "categoria": "Central",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-02026",
+        "nombre": "2115_S/E CENTRAL CUCHILDEO",
+        "categoria": "Subestación",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-02635",
+        "nombre": "2225_HP HORNOPIREN (SM)",
+        "categoria": "Central",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-02538",
+        "nombre": "222_PMGD HP LA ARENA",
+        "categoria": "Central",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-02196",
+        "nombre": "2353_S/E SAN VICTOR (SM)",
+        "categoria": "Subestación",
+        "zonas": [
+          "11_cordillera_austral_norte"
+        ]
+      },
+      {
+        "id": "GV-02197",
+        "nombre": "2354_S/E CENTRAL HP SAN VICTOR (SM)",
+        "categoria": "Subestación",
+        "zonas": [
+          "11_cordillera_austral_norte"
+        ]
+      },
+      {
+        "id": "GV-02198",
+        "nombre": "2355_S/E TAP OFF SAN VICTOR (SM)",
+        "categoria": "Subestación",
+        "zonas": [
+          "11_cordillera_austral_norte"
+        ]
+      },
+      {
+        "id": "GV-01145",
+        "nombre": "268_S/E MOLINOS (ENLASA)",
+        "categoria": "Subestación",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-03301",
+        "nombre": "43_PMGD TER LONQUIMAY",
+        "categoria": "Central",
+        "zonas": [
+          "09_cordillera"
+        ]
+      },
+      {
+        "id": "GV-01315",
+        "nombre": "506_S/E COLACO",
+        "categoria": "Subestación",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-01322",
+        "nombre": "513_S/E MELIPULLI",
+        "categoria": "Subestación",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-01332",
+        "nombre": "526_S/E CALBUCO",
+        "categoria": "Subestación",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-01335",
+        "nombre": "529_S/E PUERTO MONTT (STS)",
+        "categoria": "Subestación",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-02615",
+        "nombre": "532_HP CUCHILDEO (SM)",
+        "categoria": "Central",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-03360",
+        "nombre": "533_TER HORNOPIREN (SM)",
+        "categoria": "Central",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-03305",
+        "nombre": "55_PMGD TER MULTIEXPORT",
+        "categoria": "Central",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-03306",
+        "nombre": "56_PMGD TER MULTIEXPORT II",
+        "categoria": "Central",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-01361",
+        "nombre": "585_S/E PUERTO MONTT",
+        "categoria": "Subestación",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-03379",
+        "nombre": "650_PMGD TER RIO AZUL",
+        "categoria": "Central",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-03380",
+        "nombre": "652_PMGD TER CALFUCO",
+        "categoria": "Central",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-02394",
+        "nombre": "BT LAS NIEVES",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "09_cordillera"
+        ]
+      },
+      {
+        "id": "GV-02638",
+        "nombre": "EXT_006_HP HIELOS DEL SUR",
+        "categoria": "Central",
+        "zonas": [
+          "11_cordillera_austral_sur"
+        ]
+      },
+      {
+        "id": "GV-02639",
+        "nombre": "EXT_007_HP EL TRARO",
+        "categoria": "Central",
+        "zonas": [
+          "11_patagonia_subandina_sur"
+        ]
+      },
+      {
+        "id": "GV-02641",
+        "nombre": "EXT_009_HP LAGO ATREVESADO",
+        "categoria": "Central",
+        "zonas": [
+          "11_cordillera_austral_norte"
+        ]
+      },
+      {
+        "id": "GV-02643",
+        "nombre": "EXT_011_HP PUERTO AYSEN",
+        "categoria": "Central",
+        "zonas": [
+          "11_cordillera_austral_norte"
+        ]
+      },
+      {
+        "id": "GV-03416",
+        "nombre": "EXT_013_TER CENTRAL CALETA ANDRADE",
+        "categoria": "Central",
+        "zonas": [
+          "11_cordillera_austral_norte"
+        ]
+      },
+      {
+        "id": "GV-03418",
+        "nombre": "EXT_015_TER CENTRAL TERMICA AYSEN",
+        "categoria": "Central",
+        "zonas": [
+          "11_cordillera_austral_norte"
+        ]
+      },
+      {
+        "id": "GV-03419",
+        "nombre": "EXT_016_TER CENTRAL TERMICA CHAITEN",
+        "categoria": "Central",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-03422",
+        "nombre": "EXT_019_TER CENTRAL TERMICA NUEVO REINO",
+        "categoria": "Central",
+        "zonas": [
+          "11_litoral_interior_norte"
+        ]
+      }
+    ],
+    "lineas": [
+      {
+        "id": "GV-00263",
+        "nombre": "1386_MELIPULLI - PARGUA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-00091",
+        "nombre": "141_CANUTILLAR - PUERTO MONTT 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-00947",
+        "nombre": "1430_SANGRA - MELIPULLI 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-00659",
+        "nombre": "1448_COLACO - EST. AT 15097 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-00351",
+        "nombre": "1619_TINEO - PUERTO MONTT 220 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-00352",
+        "nombre": "1619_TINEO - PUERTO MONTT 220 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-01073",
+        "nombre": "1771_SAN VICTOR – TAP OFF SAN VICTOR 33kV (SM)",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "11_cordillera_austral_norte"
+        ]
+      },
+      {
+        "id": "GV-00491",
+        "nombre": "235_EL EMPALME - CALBUCO 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-00109",
+        "nombre": "244_PUERTO MONTT - MELIPULLI 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-00546",
+        "nombre": "640_MOLINOS - EL EMPALME 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-00565",
+        "nombre": "726_MELIPULLI - ALTO BONITO 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-00566",
+        "nombre": "727_EL EMPALME - COLACO 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      },
+      {
+        "id": "GV-00586",
+        "nombre": "871_ALTO BONITO - MOLINOS 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10b_litoral_interior"
+        ]
+      }
+    ],
+    "netbilling": []
+  }
+}

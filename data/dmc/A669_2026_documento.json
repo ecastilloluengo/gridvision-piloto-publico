@@ -1,0 +1,39 @@
+{
+  "codigo": "A669/2026",
+  "tipo": "Aviso",
+  "titulo": "Precipitaciones Normales a Moderadas en Isla de Pascua",
+  "fenomeno": "Precipitaciones",
+  "emisionTexto": "Martes 8 de diciembre del 2026 a las 14:19 hrs.",
+  "condicionSinoptica": "Sistema frontal",
+  "desde": "la noche del jueves 10 de diciembre del 2026",
+  "hasta": "la noche del viernes 11 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Isla de Pascua",
+  "tablaTitulo": "Montos estimados de precipitaciones en milímetros (mm)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Región"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Monto"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Isla de Pascua"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25 - 35"
+      }
+    ]
+  ]
+}

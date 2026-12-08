@@ -1,11 +1,69 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-07 21:53",
+  "catalogoActualizadoEn": "2026-12-08 14:51",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-08T04:23:45+00:00",
+  "ultimaConsultaExitosa": "2026-12-08T18:24:21+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
+    {
+      "codigo": "A668/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Nevadas",
+      "titulo": "Nevadas Normales a Moderadas en cordillera de la región de Atacama",
+      "desdeTexto": "la mañana del viernes 11 de diciembre del 2026",
+      "hastaTexto": "la mañana del sábado 12 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-11",
+      "fechaFinDia": "2026-12-12",
+      "fechaEmision": "2026-12-08T13:03:00-03:00",
+      "regiones": [
+        "Atacama"
+      ],
+      "numeroPoligonos": 1,
+      "archivoGeojson": "data/dmc/A668_2026.geojson",
+      "archivoCobertura": "data/dmc/A668_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A668_2026_impactos.json",
+      "observacion": "Probabilidad de ventisca",
+      "archivoDocumento": "data/dmc/A668_2026_documento.json"
+    },
+    {
+      "codigo": "A667/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de la región de Atacama",
+      "desdeTexto": "la tarde del jueves 10 de diciembre del 2026",
+      "hastaTexto": "la noche del sábado 12 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-10",
+      "fechaFinDia": "2026-12-12",
+      "fechaEmision": "2026-12-08T12:54:00-03:00",
+      "regiones": [
+        "Atacama"
+      ],
+      "numeroPoligonos": 2,
+      "archivoGeojson": "data/dmc/A667_2026.geojson",
+      "archivoCobertura": "data/dmc/A667_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A667_2026_impactos.json",
+      "observacion": "Asociadas con Chubascos aislados",
+      "archivoDocumento": "data/dmc/A667_2026_documento.json"
+    },
+    {
+      "codigo": "A669/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Precipitaciones",
+      "titulo": "Precipitaciones Normales a Moderadas en Isla de Pascua",
+      "desdeTexto": "la noche del jueves 10 de diciembre del 2026",
+      "hastaTexto": "la noche del viernes 11 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-10",
+      "fechaFinDia": "2026-12-11",
+      "fechaEmision": "2026-12-08T14:19:00-03:00",
+      "regiones": [],
+      "numeroPoligonos": 1,
+      "archivoGeojson": "data/dmc/A669_2026.geojson",
+      "archivoCobertura": "data/dmc/A669_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A669_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A669_2026_documento.json"
+    },
     {
       "codigo": "A666/2026",
       "tipo": "Aviso",
@@ -25,6 +83,28 @@
       "archivoImpactos": "data/dmc/A666_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A666_2026_documento.json"
+    },
+    {
+      "codigo": "A670/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de La Araucanía, Los Lagos y Aysén",
+      "desdeTexto": "la mañana del miércoles 09 de diciembre del 2026",
+      "hastaTexto": "la tarde del miércoles 09 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-09",
+      "fechaFinDia": "2026-12-09",
+      "fechaEmision": "2026-12-08T14:46:00-03:00",
+      "regiones": [
+        "Aysén",
+        "La Araucanía",
+        "Los Lagos"
+      ],
+      "numeroPoligonos": 6,
+      "archivoGeojson": "data/dmc/A670_2026.geojson",
+      "archivoCobertura": "data/dmc/A670_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A670_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A670_2026_documento.json"
     },
     {
       "codigo": "A664/2026",
@@ -106,5 +186,5 @@
       "archivoDocumento": "data/dmc/A665_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-08T01:23:45.692480-03:00"
+  "generadoEn": "2026-12-08T15:24:21.269926-03:00"
 }
