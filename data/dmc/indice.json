@@ -1,8 +1,8 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-08 14:51",
+  "catalogoActualizadoEn": "2026-12-08 20:21",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-08T18:24:21+00:00",
+  "ultimaConsultaExitosa": "2026-12-09T05:44:23+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
@@ -85,6 +85,29 @@
       "archivoDocumento": "data/dmc/A666_2026_documento.json"
     },
     {
+      "codigo": "A661-2/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en cordillera desde la región de Coquimbo a la región de O'Higgins",
+      "desdeTexto": "la tarde del martes 08 de diciembre del 2026",
+      "hastaTexto": "la noche del miércoles 09 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-08",
+      "fechaFinDia": "2026-12-09",
+      "fechaEmision": "2026-12-08T16:48:00-03:00",
+      "regiones": [
+        "Coquimbo",
+        "Metropolitana",
+        "O’Higgins",
+        "Valparaíso"
+      ],
+      "numeroPoligonos": 4,
+      "archivoGeojson": "data/dmc/A661-2_2026.geojson",
+      "archivoCobertura": "data/dmc/A661-2_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A661-2_2026_impactos.json",
+      "observacion": "Asociadas con Chubascos aislados",
+      "archivoDocumento": "data/dmc/A661-2_2026_documento.json"
+    },
+    {
       "codigo": "A670/2026",
       "tipo": "Aviso",
       "fenomeno": "Tormentas Eléctricas",
@@ -125,66 +148,7 @@
       "archivoImpactos": "data/dmc/A664_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A664_2026_documento.json"
-    },
-    {
-      "codigo": "A661-1/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en cordillera desde la región de Coquimbo a la región de O'Higgins",
-      "desdeTexto": "la tarde del lunes 07 de diciembre del 2026",
-      "hastaTexto": "la noche del martes 08 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-07",
-      "fechaFinDia": "2026-12-08",
-      "fechaEmision": "2026-12-07T16:38:00-03:00",
-      "regiones": [
-        "Coquimbo",
-        "Metropolitana",
-        "O’Higgins",
-        "Valparaíso"
-      ],
-      "numeroPoligonos": 4,
-      "archivoGeojson": "data/dmc/A661-1_2026.geojson",
-      "archivoCobertura": "data/dmc/A661-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A661-1_2026_impactos.json",
-      "observacion": "Asociadas con Chubascos aislados",
-      "archivoDocumento": "data/dmc/A661-1_2026_documento.json"
-    },
-    {
-      "codigo": "AA207-1/2026",
-      "tipo": "Alerta",
-      "fenomeno": "Precipitaciones",
-      "titulo": "Precipitaciones Moderadas a Fuertes en Isla de Pascua",
-      "desdeTexto": "la madrugada del martes 08 de diciembre del 2026",
-      "hastaTexto": "la noche del martes 08 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-08",
-      "fechaFinDia": "2026-12-08",
-      "fechaEmision": "2026-12-07T13:42:00-03:00",
-      "regiones": [],
-      "numeroPoligonos": 1,
-      "archivoGeojson": "data/dmc/AA207-1_2026.geojson",
-      "archivoCobertura": "data/dmc/AA207-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/AA207-1_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/AA207-1_2026_documento.json"
-    },
-    {
-      "codigo": "A665/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Viento",
-      "titulo": "Viento Normal a Moderado en Isla de Pascua",
-      "desdeTexto": "la mañana del martes 08 de diciembre del 2026",
-      "hastaTexto": "la tarde del martes 08 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-08",
-      "fechaFinDia": "2026-12-08",
-      "fechaEmision": "2026-12-07T13:42:00-03:00",
-      "regiones": [],
-      "numeroPoligonos": 1,
-      "archivoGeojson": "data/dmc/A665_2026.geojson",
-      "archivoCobertura": "data/dmc/A665_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A665_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A665_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-08T15:24:21.269926-03:00"
+  "generadoEn": "2026-12-09T02:44:23.538075-03:00"
 }
