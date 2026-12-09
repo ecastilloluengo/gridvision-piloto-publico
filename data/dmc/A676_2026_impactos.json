@@ -1,0 +1,972 @@
+{
+  "codigo": "A676/2026",
+  "criterio": "intersección geográfica",
+  "advertencia": "Área del aviso: exposición potencial, no impacto confirmado.",
+  "totales": {
+    "activos": 79,
+    "lineas": 40,
+    "netbilling": 0
+  },
+  "elementos": {
+    "activos": [
+      {
+        "id": "GV-02510",
+        "nombre": "115_HP ABANICO",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02464",
+        "nombre": "116_HE ANTUCO",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02465",
+        "nombre": "119_HE CIPRESES",
+        "categoria": "Central",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02466",
+        "nombre": "121_HE EL TORO",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02511",
+        "nombre": "123_HP ISLA",
+        "categoria": "Central",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02513",
+        "nombre": "125_HP PALMUCHO",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02467",
+        "nombre": "127_HE RALCO",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02515",
+        "nombre": "134_HP OJOS DE AGUA",
+        "categoria": "Central",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02522",
+        "nombre": "163_HP LIRCAY",
+        "categoria": "Central",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01672",
+        "nombre": "1646_S/E ANTUCO (TRANSELEC)",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02523",
+        "nombre": "164_HP MAMPIL",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02524",
+        "nombre": "165_HP PEUCHEN",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02624",
+        "nombre": "1677_HP DIGUA",
+        "categoria": "Central",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01691",
+        "nombre": "1679_S/E CANAL MELADO",
+        "categoria": "Subestación",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01692",
+        "nombre": "1680_S/E CENTRAL LOS HIERROS",
+        "categoria": "Subestación",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02626",
+        "nombre": "1697_HP AILLIN",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01719",
+        "nombre": "1726_S/E CENTRAL LOS HIERROS II",
+        "categoria": "Subestación",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01733",
+        "nombre": "1747_S/E CENTRAL LLAUQUEREO",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02470",
+        "nombre": "178_HE PANGUE",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02527",
+        "nombre": "179_HP CURILLINQUE",
+        "categoria": "Central",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02528",
+        "nombre": "180_HP LOMA ALTA",
+        "categoria": "Central",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02471",
+        "nombre": "181_HE PEHUENCHE",
+        "categoria": "Central",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01946",
+        "nombre": "1996_S/E ARMERILLO",
+        "categoria": "Subestación",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02280",
+        "nombre": "1997_TAP OFF RIO COLORADO",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01947",
+        "nombre": "1998_S/E CENTRAL RIO COLORADO",
+        "categoria": "Subestación",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01948",
+        "nombre": "1999_S/E CENTRAL LA MINA",
+        "categoria": "Subestación",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01980",
+        "nombre": "2051_S/E CENTRAL ANCOA",
+        "categoria": "Subestación",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01983",
+        "nombre": "2056_S/E SAN FABIAN",
+        "categoria": "Subestación",
+        "zonas": [
+          "08a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02018",
+        "nombre": "2102_S/E CENTRAL EL PINAR",
+        "categoria": "Subestación",
+        "zonas": [
+          "08a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02020",
+        "nombre": "2104_S/E EL PINAR",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02111",
+        "nombre": "2242_S/E FAENAS PANGUE",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02123",
+        "nombre": "2254_S/E DIGUA",
+        "categoria": "Subestación",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02134",
+        "nombre": "2270_S/E LAS JUNTAS",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02135",
+        "nombre": "2271_S/E AILLIN",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01111",
+        "nombre": "231_S/E CENTRAL CHIBURGO",
+        "categoria": "Subestación",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01122",
+        "nombre": "242_S/E CENTRAL ABANICO",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02545",
+        "nombre": "243_PMGD HP ROBLERIA",
+        "categoria": "Central",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01123",
+        "nombre": "243_S/E CENTRAL ANTUCO (ENEL GENERACION)",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01125",
+        "nombre": "245_S/E CENTRAL CIPRESES",
+        "categoria": "Subestación",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01126",
+        "nombre": "246_S/E CENTRAL ISLA",
+        "categoria": "Subestación",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01127",
+        "nombre": "247_S/E CENTRAL RALCO",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01133",
+        "nombre": "253_S/E CENTRAL PALMUCHO",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01135",
+        "nombre": "255_S/E CENTRAL OJOS DE AGUA",
+        "categoria": "Subestación",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02553",
+        "nombre": "263_HP LOS HIERROS",
+        "categoria": "Central",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02557",
+        "nombre": "286_HP LLAUQUEREO",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02558",
+        "nombre": "287_HP LOS HIERROS II",
+        "categoria": "Central",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01158",
+        "nombre": "288_S/E CENTRAL LIRCAY",
+        "categoria": "Subestación",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01159",
+        "nombre": "289_S/E CENTRAL MAMPIL",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01160",
+        "nombre": "290_S/E CENTRAL PEUCHEN",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02563",
+        "nombre": "298_PMGD HP BOQUIAMARGO",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02568",
+        "nombre": "303_PMGD HP LOS PADRES",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01174",
+        "nombre": "307_S/E CENTRAL PANGUE",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01175",
+        "nombre": "308_S/E CENTRAL CURILLINQUE",
+        "categoria": "Subestación",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01176",
+        "nombre": "309_S/E LOMA ALTA",
+        "categoria": "Subestación",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01177",
+        "nombre": "310_S/E CENTRAL RIO MELADO",
+        "categoria": "Subestación",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02577",
+        "nombre": "325_PMGD HP DOSAL",
+        "categoria": "Central",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02584",
+        "nombre": "343_PMGD HP EL MIRADOR",
+        "categoria": "Central",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02591",
+        "nombre": "417_PMGD HP LA MONTAÑA",
+        "categoria": "Central",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02592",
+        "nombre": "419_HP RIO COLORADO",
+        "categoria": "Central",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02593",
+        "nombre": "420_HP LA MINA",
+        "categoria": "Central",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02473",
+        "nombre": "477_HE ANCOA",
+        "categoria": "Central",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01310",
+        "nombre": "500_S/E ZONA DE CAIDA",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02613",
+        "nombre": "509_PMGD HP LA MONTAÑA II",
+        "categoria": "Central",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02614",
+        "nombre": "520_HP EL PINAR",
+        "categoria": "Central",
+        "zonas": [
+          "08a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01349",
+        "nombre": "572_S/E CENTRAL EL TORO",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01359",
+        "nombre": "583_S/E CENTRAL PEHUENCHE",
+        "categoria": "Subestación",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01510",
+        "nombre": "828_S/E RECINTO",
+        "categoria": "Subestación",
+        "zonas": [
+          "08a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02500",
+        "nombre": "91_HP CHIBURGO",
+        "categoria": "Central",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02462",
+        "nombre": "92_HE COLBUN",
+        "categoria": "Central",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02287",
+        "nombre": "AUX_2_TAP ZONA DE CAIDA",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02368",
+        "nombre": "BT LA CONFIANZA",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02365",
+        "nombre": "CM AILLIN",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02367",
+        "nombre": "CM LA CONFIANZA",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02364",
+        "nombre": "CM LLAUQUEREO",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02226",
+        "nombre": "EXT_001_S/E ZONA PRESA",
+        "categoria": "Subestación",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02289",
+        "nombre": "LDT_001_TAP RIO MELADO",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02397",
+        "nombre": "reconectador la confianza",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02363",
+        "nombre": "S/E LAS JUNTAS",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02316",
+        "nombre": "TAP_176_TAP LOS HIERROS",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "07_precordillera"
+        ]
+      }
+    ],
+    "lineas": [
+      {
+        "id": "GV-00755",
+        "nombre": "102_MAULE - LIRCAY 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00758",
+        "nombre": "119_LIRCAY - MARIPOSAS 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00422",
+        "nombre": "126_ABANICO - CHARRUA 154KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00228",
+        "nombre": "1272_PEHUENCHE - ANCOA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00929",
+        "nombre": "1277_CENTRAL ANCOA - TAP PUTAGAN 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00234",
+        "nombre": "1283_ANCOA - SAN FABIAN 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera",
+          "08a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00047",
+        "nombre": "1294_ENTRE RIOS - ANCOA 500KV L2",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera",
+          "08a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00741",
+        "nombre": "12_CHIBURGO - COLBUN 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00050",
+        "nombre": "1315_CHARRUA - ANCOA 500KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera",
+          "08a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00248",
+        "nombre": "1322_PUENTE NEGRO - COLBUN 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00935",
+        "nombre": "1347_TCBB - EL PINAR 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00036",
+        "nombre": "134_ANCOA - ALTO JAHUEL 500KV L1",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00089",
+        "nombre": "135_ANCOA - ITAHUE 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00090",
+        "nombre": "138_ANTUCO - CHARRUA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00954",
+        "nombre": "1465_ANCOA - PANIMAVIDA 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01068",
+        "nombre": "1571_CENTRAL MAMPIL - CENTRAL PEUCHEN 23KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00332",
+        "nombre": "1579_DIGUA - CATILLO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00424",
+        "nombre": "157_CENTRAL CIPRESES - CENTRAL ISLA 154KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00425",
+        "nombre": "159_CENTRAL CIPRESES - ITAHUE 154KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00096",
+        "nombre": "166_EL TORO - ANTUCO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00395",
+        "nombre": "1780_LOS NOTROS - RALCO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00397",
+        "nombre": "1784_LOS NOTROS - PANGUE 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01003",
+        "nombre": "1794_SANTA BARBARA – FAENAS PANGUE 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00103",
+        "nombre": "201_PEHUENCHE - CANAL MELADO - ANCOA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00420",
+        "nombre": "2095_ANTUCO (TRANSELEC) - EST. E195 (TAP TRUPAN) 220kV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00107",
+        "nombre": "221_CANAL MELADO - LOMA ALTA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00832",
+        "nombre": "392_SAN CLEMENTE COLBUN - CHIBURGO 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00849",
+        "nombre": "440_PALMUCHO - ZONA DE CAIDA 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00113",
+        "nombre": "441_TAP ZONA DE CAIDA - ZONA DE CAIDA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00073",
+        "nombre": "77_CENTRAL MAMPIL - CENTRAL PEUCHEN 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00074",
+        "nombre": "78_CENTRAL MAMPIL - CENTRAL RUCUE 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00870",
+        "nombre": "795_PROVIDENCIA - LIRCAY 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00573",
+        "nombre": "813_CENTRAL LOS HIERROS - CANAL MELADO 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00037",
+        "nombre": "814_ANCOA - ALTO JAHUEL 500KV L2",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01048",
+        "nombre": "838_CIRUELITO - RECINTO 33KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "08a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00038",
+        "nombre": "864_ANCOA - ALTO JAHUEL 500KV L3",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00585",
+        "nombre": "865_LOS HIERROS II - TAP LOS HIERROS 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00039",
+        "nombre": "889_ANCOA - ALTO JAHUEL 500KV L4",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00893",
+        "nombre": "965_TAP RIO COLORADO - RIO COLORADO 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00894",
+        "nombre": "966_ARMERILLO - LA MINA 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "07_precordillera"
+        ]
+      }
+    ],
+    "netbilling": []
+  }
+}

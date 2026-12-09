@@ -1,11 +1,105 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-08 20:21",
+  "catalogoActualizadoEn": "2026-12-09 16:52",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-09T05:44:23+00:00",
+  "ultimaConsultaExitosa": "2026-12-09T20:57:07+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
+    {
+      "codigo": "A674/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Viento",
+      "titulo": "Viento Normal a Moderado en zonas desde la región de Valparaíso a la región del Biobío",
+      "desdeTexto": "la madrugada del sábado 12 de diciembre del 2026",
+      "hastaTexto": "la noche del domingo 13 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-12",
+      "fechaFinDia": "2026-12-13",
+      "fechaEmision": "2026-12-09T12:43:00-03:00",
+      "regiones": [
+        "Biobío",
+        "Maule",
+        "Metropolitana",
+        "O’Higgins",
+        "Valparaíso",
+        "Ñuble"
+      ],
+      "numeroPoligonos": 28,
+      "archivoGeojson": "data/dmc/A674_2026.geojson",
+      "archivoCobertura": "data/dmc/A674_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A674_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A674_2026_documento.json"
+    },
+    {
+      "codigo": "A676/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Precipitaciones",
+      "titulo": "Precipitaciones Normales a Moderadas en precordillera de las regiones del Maule, Ñuble y Biobío",
+      "desdeTexto": "la madrugada del sábado 12 de diciembre del 2026",
+      "hastaTexto": "la noche del sábado 12 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-12",
+      "fechaFinDia": "2026-12-12",
+      "fechaEmision": "2026-12-09T12:49:00-03:00",
+      "regiones": [
+        "Biobío",
+        "Maule",
+        "Ñuble"
+      ],
+      "numeroPoligonos": 3,
+      "archivoGeojson": "data/dmc/A676_2026.geojson",
+      "archivoCobertura": "data/dmc/A676_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A676_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A676_2026_documento.json"
+    },
+    {
+      "codigo": "A675/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas desde la región de Coquimbo a la región del Biobío",
+      "desdeTexto": "la tarde del viernes 11 de diciembre del 2026",
+      "hastaTexto": "la noche del sábado 12 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-11",
+      "fechaFinDia": "2026-12-12",
+      "fechaEmision": "2026-12-09T12:47:00-03:00",
+      "regiones": [
+        "Biobío",
+        "Coquimbo",
+        "Maule",
+        "Metropolitana",
+        "O’Higgins",
+        "Valparaíso",
+        "Ñuble"
+      ],
+      "numeroPoligonos": 30,
+      "archivoGeojson": "data/dmc/A675_2026.geojson",
+      "archivoCobertura": "data/dmc/A675_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A675_2026_impactos.json",
+      "observacion": "Probabilidad de granizos y fuertes rachas de vientos locales",
+      "archivoDocumento": "data/dmc/A675_2026_documento.json"
+    },
+    {
+      "codigo": "A671/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Viento",
+      "titulo": "Viento Normal a Moderado en zonas de las regiones de Antofagasta y Atacama",
+      "desdeTexto": "la tarde del miércoles 09 de diciembre del 2026",
+      "hastaTexto": "la noche del sábado 12 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-09",
+      "fechaFinDia": "2026-12-12",
+      "fechaEmision": "2026-12-09T11:53:00-03:00",
+      "regiones": [
+        "Antofagasta",
+        "Atacama"
+      ],
+      "numeroPoligonos": 3,
+      "archivoGeojson": "data/dmc/A671_2026.geojson",
+      "archivoCobertura": "data/dmc/A671_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A671_2026_impactos.json",
+      "observacion": "Probabilidad de ventisca",
+      "archivoDocumento": "data/dmc/A671_2026_documento.json"
+    },
     {
       "codigo": "A668/2026",
       "tipo": "Aviso",
@@ -47,6 +141,46 @@
       "archivoDocumento": "data/dmc/A667_2026_documento.json"
     },
     {
+      "codigo": "A673/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Viento",
+      "titulo": "Viento Normal a Moderado en Archipielago Juan Fernández",
+      "desdeTexto": "la mañana del viernes 11 de diciembre del 2026",
+      "hastaTexto": "la noche del viernes 11 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-11",
+      "fechaFinDia": "2026-12-11",
+      "fechaEmision": "2026-12-09T12:38:00-03:00",
+      "regiones": [
+        "Juan Fernández"
+      ],
+      "numeroPoligonos": 1,
+      "archivoGeojson": "data/dmc/A673_2026.geojson",
+      "archivoCobertura": "data/dmc/A673_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A673_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A673_2026_documento.json"
+    },
+    {
+      "codigo": "A672/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Precipitaciones",
+      "titulo": "Precipitaciones Normales a Moderadas en Archipielago Juan Fernández",
+      "desdeTexto": "la madrugada del viernes 11 de diciembre del 2026",
+      "hastaTexto": "la noche del viernes 11 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-11",
+      "fechaFinDia": "2026-12-11",
+      "fechaEmision": "2026-12-09T12:37:00-03:00",
+      "regiones": [
+        "Juan Fernández"
+      ],
+      "numeroPoligonos": 1,
+      "archivoGeojson": "data/dmc/A672_2026.geojson",
+      "archivoCobertura": "data/dmc/A672_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A672_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A672_2026_documento.json"
+    },
+    {
       "codigo": "A669/2026",
       "tipo": "Aviso",
       "fenomeno": "Precipitaciones",
@@ -63,6 +197,48 @@
       "archivoImpactos": "data/dmc/A669_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A669_2026_documento.json"
+    },
+    {
+      "codigo": "A677/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de Los Ríos, Los Lagos y Aysén",
+      "desdeTexto": "la mañana del jueves 10 de diciembre del 2026",
+      "hastaTexto": "la tarde del jueves 10 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-10",
+      "fechaFinDia": "2026-12-10",
+      "fechaEmision": "2026-12-09T16:47:00-03:00",
+      "regiones": [
+        "Aysén",
+        "Los Lagos",
+        "Los Ríos"
+      ],
+      "numeroPoligonos": 8,
+      "archivoGeojson": "data/dmc/A677_2026.geojson",
+      "archivoCobertura": "data/dmc/A677_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A677_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A677_2026_documento.json"
+    },
+    {
+      "codigo": "A664-1/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de la región de Magallanes",
+      "desdeTexto": "la mañana del miércoles 09 de diciembre del 2026",
+      "hastaTexto": "la tarde del jueves 10 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-09",
+      "fechaFinDia": "2026-12-10",
+      "fechaEmision": "2026-12-09T09:09:00-03:00",
+      "regiones": [
+        "Magallanes"
+      ],
+      "numeroPoligonos": 3,
+      "archivoGeojson": "data/dmc/A664-1_2026.geojson",
+      "archivoCobertura": "data/dmc/A664-1_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A664-1_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A664-1_2026_documento.json"
     },
     {
       "codigo": "A666/2026",
@@ -128,27 +304,7 @@
       "archivoImpactos": "data/dmc/A670_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A670_2026_documento.json"
-    },
-    {
-      "codigo": "A664/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas de la región de Magallanes",
-      "desdeTexto": "la tarde del martes 08 de diciembre del 2026",
-      "hastaTexto": "la tarde del miércoles 09 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-08",
-      "fechaFinDia": "2026-12-09",
-      "fechaEmision": "2026-12-07T09:13:00-03:00",
-      "regiones": [
-        "Magallanes"
-      ],
-      "numeroPoligonos": 3,
-      "archivoGeojson": "data/dmc/A664_2026.geojson",
-      "archivoCobertura": "data/dmc/A664_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A664_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A664_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-09T02:44:23.538075-03:00"
+  "generadoEn": "2026-12-09T17:57:06.545508-03:00"
 }

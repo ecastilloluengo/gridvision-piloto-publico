@@ -1,0 +1,39 @@
+{
+  "codigo": "A672/2026",
+  "tipo": "Aviso",
+  "titulo": "Precipitaciones Normales a Moderadas en Archipielago Juan Fernández",
+  "fenomeno": "Precipitaciones",
+  "emisionTexto": "Miércoles 9 de diciembre del 2026 a las 12:37 hrs.",
+  "condicionSinoptica": "Sistema frontal",
+  "desde": "la madrugada del viernes 11 de diciembre del 2026",
+  "hasta": "la noche del viernes 11 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Archipielago Juan Fernández",
+  "tablaTitulo": "Montos estimados de precipitaciones en milímetros (mm)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Región"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "viernes 11"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Archipielago Juan Fernández"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "30-45"
+      }
+    ]
+  ]
+}
