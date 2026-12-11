@@ -5,7 +5,7 @@
   "totales": {
     "activos": 367,
     "lineas": 198,
-    "netbilling": 0
+    "netbilling": 2
   },
   "elementos": {
     "activos": [
@@ -4586,6 +4586,23 @@
         ]
       }
     ],
-    "netbilling": []
+    "netbilling": [
+      {
+        "id": "PFV-NB-005",
+        "nombre": "PFV Santa Berta",
+        "categoria": "Central",
+        "zonas": [
+          "08a_valle_longitudinal"
+        ]
+      },
+      {
+        "id": "PFV-NB-004",
+        "nombre": "PFV Santa Leónides",
+        "categoria": "Central",
+        "zonas": [
+          "08a_valle_longitudinal"
+        ]
+      }
+    ]
   }
 }

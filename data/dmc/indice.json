@@ -1,11 +1,37 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-10 17:55",
+  "catalogoActualizadoEn": "2026-12-11 14:08",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-11T05:52:41+00:00",
+  "ultimaConsultaExitosa": "2026-12-11T23:29:11+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
+    {
+      "codigo": "A674-2/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Viento",
+      "titulo": "Viento Normal a Moderado en zonas desde la región de Coquimbo a la región del Biobío",
+      "desdeTexto": "la madrugada del sábado 12 de diciembre del 2026",
+      "hastaTexto": "la mañana del lunes 14 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-12",
+      "fechaFinDia": "2026-12-14",
+      "fechaEmision": "2026-12-11T11:30:00-03:00",
+      "regiones": [
+        "Biobío",
+        "Coquimbo",
+        "Maule",
+        "Metropolitana",
+        "O’Higgins",
+        "Valparaíso",
+        "Ñuble"
+      ],
+      "numeroPoligonos": 25,
+      "archivoGeojson": "data/dmc/A674-2_2026.geojson",
+      "archivoCobertura": "data/dmc/A674-2_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A674-2_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A674-2_2026_documento.json"
+    },
     {
       "codigo": "A679/2026",
       "tipo": "Aviso",
@@ -25,33 +51,7 @@
       "archivoDocumento": "data/dmc/A679_2026_documento.json"
     },
     {
-      "codigo": "A674-1/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Viento",
-      "titulo": "Viento Normal a Moderado en zonas desde la región de Coquimbo a la región del Biobío",
-      "desdeTexto": "la madrugada del sábado 12 de diciembre del 2026",
-      "hastaTexto": "la mañana del lunes 14 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-12",
-      "fechaFinDia": "2026-12-14",
-      "fechaEmision": "2026-12-10T11:00:00-03:00",
-      "regiones": [
-        "Biobío",
-        "Coquimbo",
-        "Maule",
-        "Metropolitana",
-        "O’Higgins",
-        "Valparaíso",
-        "Ñuble"
-      ],
-      "numeroPoligonos": 25,
-      "archivoGeojson": "data/dmc/A674-1_2026.geojson",
-      "archivoCobertura": "data/dmc/A674-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A674-1_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A674-1_2026_documento.json"
-    },
-    {
-      "codigo": "A678/2026",
+      "codigo": "A678-1/2026",
       "tipo": "Aviso",
       "fenomeno": "Viento",
       "titulo": "Viento Normal a Moderado en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
@@ -59,18 +59,90 @@
       "hastaTexto": "la mañana del domingo 13 de diciembre del 2026",
       "fechaInicioDia": "2026-12-12",
       "fechaFinDia": "2026-12-13",
-      "fechaEmision": "2026-12-10T11:27:00-03:00",
+      "fechaEmision": "2026-12-11T14:03:00-03:00",
       "regiones": [
         "La Araucanía",
         "Los Lagos",
         "Los Ríos"
       ],
-      "numeroPoligonos": 6,
-      "archivoGeojson": "data/dmc/A678_2026.geojson",
-      "archivoCobertura": "data/dmc/A678_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A678_2026_impactos.json",
+      "numeroPoligonos": 7,
+      "archivoGeojson": "data/dmc/A678-1_2026.geojson",
+      "archivoCobertura": "data/dmc/A678-1_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A678-1_2026_impactos.json",
       "observacion": "",
-      "archivoDocumento": "data/dmc/A678_2026_documento.json"
+      "archivoDocumento": "data/dmc/A678-1_2026_documento.json"
+    },
+    {
+      "codigo": "A675-2/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas desde la región de Coquimbo a la región de Los Lagos",
+      "desdeTexto": "la tarde del viernes 11 de diciembre del 2026",
+      "hastaTexto": "la noche del domingo 13 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-11",
+      "fechaFinDia": "2026-12-13",
+      "fechaEmision": "2026-12-11T11:25:00-03:00",
+      "regiones": [
+        "Biobío",
+        "Coquimbo",
+        "La Araucanía",
+        "Los Lagos",
+        "Los Ríos",
+        "Maule",
+        "Metropolitana",
+        "O’Higgins",
+        "Valparaíso",
+        "Ñuble"
+      ],
+      "numeroPoligonos": 42,
+      "archivoGeojson": "data/dmc/A675-2_2026.geojson",
+      "archivoCobertura": "data/dmc/A675-2_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A675-2_2026_impactos.json",
+      "observacion": "Probabilidad de granizos y fuertes rachas de vientos locales",
+      "archivoDocumento": "data/dmc/A675-2_2026_documento.json"
+    },
+    {
+      "codigo": "A664-3/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de la región de Magallanes",
+      "desdeTexto": "la mañana del viernes 11 de diciembre del 2026",
+      "hastaTexto": "la tarde del sábado 12 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-11",
+      "fechaFinDia": "2026-12-12",
+      "fechaEmision": "2026-12-11T10:08:00-03:00",
+      "regiones": [
+        "Magallanes"
+      ],
+      "numeroPoligonos": 3,
+      "archivoGeojson": "data/dmc/A664-3_2026.geojson",
+      "archivoCobertura": "data/dmc/A664-3_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A664-3_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A664-3_2026_documento.json"
+    },
+    {
+      "codigo": "AA208-1/2026",
+      "tipo": "Alerta",
+      "fenomeno": "Viento",
+      "titulo": "Viento Moderado a Fuerte en zonas desde la región de O'Higgins a la región del Biobío",
+      "desdeTexto": "la noche del viernes 11 de diciembre del 2026",
+      "hastaTexto": "la tarde del sábado 12 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-11",
+      "fechaFinDia": "2026-12-12",
+      "fechaEmision": "2026-12-11T07:17:00-03:00",
+      "regiones": [
+        "Biobío",
+        "Maule",
+        "O’Higgins",
+        "Ñuble"
+      ],
+      "numeroPoligonos": 7,
+      "archivoGeojson": "data/dmc/AA208-1_2026.geojson",
+      "archivoCobertura": "data/dmc/AA208-1_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/AA208-1_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/AA208-1_2026_documento.json"
     },
     {
       "codigo": "A680/2026",
@@ -97,29 +169,6 @@
       "archivoDocumento": "data/dmc/A680_2026_documento.json"
     },
     {
-      "codigo": "AA208/2026",
-      "tipo": "Alerta",
-      "fenomeno": "Viento",
-      "titulo": "Viento Moderado a Fuerte en zonas desde la región de O'Higgins a la región del Biobío",
-      "desdeTexto": "la madrugada del viernes 11 de diciembre del 2026",
-      "hastaTexto": "la tarde del sábado 12 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-11",
-      "fechaFinDia": "2026-12-12",
-      "fechaEmision": "2026-12-10T11:00:00-03:00",
-      "regiones": [
-        "Biobío",
-        "Maule",
-        "O’Higgins",
-        "Ñuble"
-      ],
-      "numeroPoligonos": 7,
-      "archivoGeojson": "data/dmc/AA208_2026.geojson",
-      "archivoCobertura": "data/dmc/AA208_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/AA208_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/AA208_2026_documento.json"
-    },
-    {
       "codigo": "A676-1/2026",
       "tipo": "Aviso",
       "fenomeno": "Precipitaciones",
@@ -142,32 +191,6 @@
       "archivoImpactos": "data/dmc/A676-1_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A676-1_2026_documento.json"
-    },
-    {
-      "codigo": "A675/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas desde la región de Coquimbo a la región del Biobío",
-      "desdeTexto": "la tarde del viernes 11 de diciembre del 2026",
-      "hastaTexto": "la noche del sábado 12 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-11",
-      "fechaFinDia": "2026-12-12",
-      "fechaEmision": "2026-12-09T12:47:00-03:00",
-      "regiones": [
-        "Biobío",
-        "Coquimbo",
-        "Maule",
-        "Metropolitana",
-        "O’Higgins",
-        "Valparaíso",
-        "Ñuble"
-      ],
-      "numeroPoligonos": 30,
-      "archivoGeojson": "data/dmc/A675_2026.geojson",
-      "archivoCobertura": "data/dmc/A675_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A675_2026_impactos.json",
-      "observacion": "Probabilidad de granizos y fuertes rachas de vientos locales",
-      "archivoDocumento": "data/dmc/A675_2026_documento.json"
     },
     {
       "codigo": "A671/2026",
@@ -231,26 +254,6 @@
       "archivoDocumento": "data/dmc/A667_2026_documento.json"
     },
     {
-      "codigo": "A664-2/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas de la región de Magallanes",
-      "desdeTexto": "la mañana del jueves 10 de diciembre del 2026",
-      "hastaTexto": "la tarde del viernes 11 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-10",
-      "fechaFinDia": "2026-12-11",
-      "fechaEmision": "2026-12-10T10:05:00-03:00",
-      "regiones": [
-        "Magallanes"
-      ],
-      "numeroPoligonos": 3,
-      "archivoGeojson": "data/dmc/A664-2_2026.geojson",
-      "archivoCobertura": "data/dmc/A664-2_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A664-2_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A664-2_2026_documento.json"
-    },
-    {
       "codigo": "A673/2026",
       "tipo": "Aviso",
       "fenomeno": "Viento",
@@ -309,5 +312,5 @@
       "archivoDocumento": "data/dmc/A669_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-11T02:52:41.588672-03:00"
+  "generadoEn": "2026-12-11T20:29:10.203605-03:00"
 }
