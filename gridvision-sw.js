@@ -3,6 +3,12 @@
 'use strict';
 const CACHE='gridvision-nav-offline-v1';
 const CORE=['portal.html',
+  'portal-alertas-pfv-v49.js',
+  'portal-meteo-v45.js',
+  'fusionsolar-detalle-v461.js',
+  'portal-santa-v2.js',
+  'portal-resumen-pfv-v43.js',
+
   'portal.css',
   'portal.js',
   'portal-offline.js',

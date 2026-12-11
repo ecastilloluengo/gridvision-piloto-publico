@@ -70,6 +70,54 @@
         "categoria": "Central",
         "subcategoria": "PFV Net Billing"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.91565007073388,
+          -37.0679869183948
+        ]
+      },
+      "properties": {
+        "tipo": "Central Solar Netbilling",
+        "tecnologia": "Solar fotovoltaica",
+        "segmento": "Net Billing < 300 kW",
+        "icono": "solar",
+        "origen_kml": "PFV_Sta_LeónidesUbicación Pozo el Peral.kml",
+        "plataforma_monitoreo": "FusionSolar",
+        "id": "PFV-NB-004",
+        "nombre": "PFV Santa Leónides",
+        "categoria": "Central",
+        "subcategoria": "PFV Net Billing",
+        "potencia_nominal_kw": 100,
+        "referencia_geografica": "Centroide del poligono PFV en KML"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.93004835875408,
+          -37.0676351717328
+        ]
+      },
+      "properties": {
+        "tipo": "Central Solar Netbilling",
+        "tecnologia": "Solar fotovoltaica",
+        "segmento": "Net Billing < 300 kW",
+        "icono": "solar",
+        "origen_kml": "PFV_Sta Berta_Ubicación Pozo los montes.kml",
+        "plataforma_monitoreo": "FusionSolar",
+        "id": "PFV-NB-005",
+        "nombre": "PFV Santa Berta",
+        "categoria": "Central",
+        "subcategoria": "PFV Net Billing",
+        "potencia_nominal_kw": 150,
+        "referencia_geografica": "Centroide del poligono PFV en KML"
+      }
     }
   ]
 }

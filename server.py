@@ -1,9 +1,11 @@
 import json
+import math
 import os
 import time
 import secrets
 import threading
 import sys
+from fusionsolar_santa import PLANTAS as SANTA_PLANTAS, CACHE_SECONDS as SANTA_CACHE_SECONDS, cliente as cliente_santa
 
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -1067,6 +1069,44 @@ def agregar_cors_google(handler):
         )
 class GridVisionHandler(SimpleHTTPRequestHandler):
 
+    # GV V49: proteger archivos privados del servidor estatico (GET y HEAD).
+    def send_head(self):
+        def privado(partes):
+            for parte in partes:
+                n = parte.casefold().rstrip(" .")
+                if not n or n.startswith(".") or n.startswith("__"):
+                    return True
+                if (n in {"scripts", "secrets", "secret", "backups", "respaldos", "venv", "node_modules"}
+                    or ".env" in n or ".backup" in n or ".bak" in n
+                    or ".respaldo" in n or n.endswith("~")
+                    or n.endswith((".py", ".pyc", ".pyo", ".pem", ".key", ".pfx", ".p12", ".sqlite", ".sqlite3", ".db", ".log", ".patch", ".diff"))):
+                    return True
+            return False
+
+        try:
+            raiz = Path(self.directory).resolve()
+            # Revisar tanto la ruta solicitada como el destino resuelto.
+            solicitada = urllib.parse.unquote(self.path.split("?", 1)[0].split("#", 1)[0])
+            partes = [p for p in solicitada.replace(chr(92), "/").split("/") if p]
+            destino = Path(self.translate_path(self.path))
+            real = destino.resolve()
+            if privado(partes) or privado(real.relative_to(raiz).parts):
+                raise ValueError("ruta privada")
+            if destino.is_dir():
+                for nombre in ("index.html", "index.htm"):
+                    indice = destino / nombre
+                    if indice.is_file():
+                        if privado(indice.resolve().relative_to(raiz).parts):
+                            raise ValueError("indice privado")
+                        break
+                else:
+                    raise ValueError("listado de directorios no permitido")
+        except (ValueError, OSError, RuntimeError):
+            self.send_error(403, "Recurso no disponible")
+            return None
+        return super().send_head()
+
+
     def do_OPTIONS(self):
         self.send_response(204)
 
@@ -1328,7 +1368,8 @@ class GridVisionHandler(SimpleHTTPRequestHandler):
                 ""
             ).strip("/")
 
-            if clave not in FUSIONSOLAR_PLANTAS:
+            es_santa = clave in SANTA_PLANTAS
+            if clave not in FUSIONSOLAR_PLANTAS and not es_santa:
                 self.send_error(
                     404,
                     "Planta FusionSolar no encontrada"
@@ -1336,9 +1377,12 @@ class GridVisionHandler(SimpleHTTPRequestHandler):
                 return
 
             try:
-                datos = obtener_planta_fusionsolar(
-                    clave
-                )
+                if es_santa:
+                    datos = cliente_santa.obtener(clave)
+                    cache_time_planta = datos["_cache_time"]
+                else:
+                    datos = obtener_planta_fusionsolar(clave)
+                    cache_time_planta = fusionsolar_cache_time
 
                 # -------------------------------------------------
                 # FRESCURA REAL DEL DATO FUSIONSOLAR
@@ -1350,21 +1394,22 @@ class GridVisionHandler(SimpleHTTPRequestHandler):
                     0,
                     int(
                         ahora_fusionsolar
-                        - fusionsolar_cache_time
+                        - cache_time_planta
                     )
                 )
 
                 actualizado_en = datetime.fromtimestamp(
-                    fusionsolar_cache_time,
+                    cache_time_planta,
                     ZoneInfo("America/Santiago")
                 ).isoformat(
                     timespec="seconds"
                 )
 
+                intervalo_cache = SANTA_CACHE_SECONDS if es_santa else FUSIONSOLAR_CACHE_SECONDS
                 proxima_actualizacion_segundos = max(
                     0,
                     int(
-                        FUSIONSOLAR_CACHE_SECONDS
+                        intervalo_cache
                         - edad_dato_segundos
                     )
                 )
@@ -1389,6 +1434,9 @@ class GridVisionHandler(SimpleHTTPRequestHandler):
                     potencia = valores.get(
                         "active_power"
                     )
+
+                    if es_santa and (type(potencia) not in (int, float) or not math.isfinite(potencia)):
+                        potencia = None
 
                     if isinstance(
                         potencia,
@@ -1432,6 +1480,10 @@ class GridVisionHandler(SimpleHTTPRequestHandler):
                 else:
                     potencia_total_kw = None
 
+                # En Santa, no sumar una potencia parcial como total.
+                if es_santa and len(potencias_validas) != len(inversores_resumen):
+                    potencia_total_kw = None
+
                 estado_codigo = kpi.get(
                     "real_health_state"
                 )
@@ -1462,7 +1514,7 @@ class GridVisionHandler(SimpleHTTPRequestHandler):
                         proxima_actualizacion_segundos,
 
                     "intervalo_actualizacion_segundos":
-                        FUSIONSOLAR_CACHE_SECONDS,
+                        intervalo_cache,
 
                     "estado_codigo":
                         estado_codigo,
@@ -1498,6 +1550,25 @@ class GridVisionHandler(SimpleHTTPRequestHandler):
                     "inversores":
                         inversores_resumen
                 }
+
+                if es_santa:
+                    respuesta["alarmas"] = datos.get("alarmas", {"verificadas": False})
+                    respuesta["medidor"] = datos.get("medidor")
+                    respuesta["datos_desactualizados"] = datos["_desactualizado"]
+                    respuesta["reintento_segundos"] = datos["_reintento_segundos"]
+                    respuesta["inventario_configurado"] = datos["_inventario_configurado"]
+                    if datos["_desactualizado"]:
+                        respuesta["ultimo_dato"] = {"potencia_kw": potencia_total_kw, "energia_hoy_kwh": respuesta["energia_hoy_kwh"]}
+                        for campo in ("potencia_instantanea_kw", "energia_hoy_kwh", "energia_mes_kwh", "energia_total_kwh", "energia_red_hoy_kwh", "consumo_hoy_kwh"):
+                            respuesta[campo] = None
+                        respuesta["estado"] = "SIN CONEXION - ULTIMO DATO NO VIGENTE"
+                        respuesta["estado_codigo"] = None
+                        respuesta["inversores"] = []
+                    respuesta["potencia_completa"] = (
+                        datos["_inventario_configurado"]
+                        and potencia_total_kw is not None
+                        and not datos["_desactualizado"]
+                    )
 
                 self.send_response(200)
 

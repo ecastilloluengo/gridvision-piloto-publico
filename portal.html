@@ -152,6 +152,25 @@
   }
 }
 </style>
+
+<style id="gv-portada-v42">
+.primary-grid,
+.tools-grid,
+.section-title:has(+ .tools-grid) {
+    display: none !important;
+}
+</style>
+<style id="gv-resumen-pfv-v43-css">
+#solar-resumen-pfv {cursor:default; min-width:0;}
+#solar-resumen-pfv:hover {transform:none;}
+#solar-resumen-pfv .gv-res-lista {border-top:1px solid rgba(140,180,195,.18); margin-top:13px; padding-top:8px; display:grid; gap:7px;}
+#solar-resumen-pfv .gv-res-leyenda {display:flex; justify-content:space-between; color:#8fa3b4; font-size:9px; margin-bottom:1px;}
+#solar-resumen-pfv .gv-res-fila {display:grid;grid-template-columns:minmax(65px,1fr) minmax(25px,1fr) minmax(45px,auto) minmax(37px,auto); gap:7px;align-items:center;font-size:10px;color:#c3d5df;}
+#solar-resumen-pfv .gv-res-fila strong {font-size:10px; font-weight:600; white-space:nowrap;text-align:right;color:#9be000;}
+#solar-resumen-pfv .gv-res-fila small {font-size:9px;color:#8fa3b4;text-align:right;white-space:nowrap;}
+#solar-resumen-pfv .gv-res-pista {height:5px;background:#233c49;border-radius:4px;overflow:hidden;}
+#solar-resumen-pfv .gv-res-pista i {display:block;background:#9be000;height:100%;width:0;border-radius:4px;}
+</style>
 </head>
 <body>
 <div class="portal-shell">
@@ -201,7 +220,7 @@
   <span class="nav-alert-badge sitr-badge-unknown" id="badge-sitr" title="SITR: consultando estado" aria-label="SITR: estado no disponible">—</span>
 </a>
       <div class="nav-alertas-grupo">
-        
+
 
         <a
           class="nav-item nav-subitem"
@@ -214,7 +233,7 @@
           <span class="nav-alert-badge" id="badge-senapred">--</span>
         </a>
 
-       
+
 
         <a
           class="nav-item nav-subitem"
@@ -379,7 +398,7 @@
         <div class="tool-copy"><h3>Indicadores - KPI<br>Fatiga y Somnolencia</h3><div class="tool-line"></div><p>Alertas, Fatiga, Somnolencia, conductor al teléfono por faenas.</p></div>
         <span class="tool-arrow">→</span>
       </button>
-      
+
     </section>
 
     <div class="section-title solar-section-title">
@@ -678,7 +697,196 @@
 
       </article>
 
-    </section>
+
+<article class="solar-card" id="solar-santa-leonides">
+        <div class="solar-head">
+          <div>
+            <small>FusionSolar</small>
+            <h3>Santa Le&oacute;nides</h3>
+            <div class="solar-nominal">Potencia nominal: <strong>100 kW</strong></div>
+          </div>
+
+          <button
+            class="solar-refresh"
+            type="button"
+            id="santa-refresh-santa-leonides"
+            title="Actualizar Santa Le&oacute;nides"
+            aria-label="Actualizar Santa Le&oacute;nides"
+          >&#8635;</button>
+
+          <span
+            class="solar-status"
+            id="solar-status-santa-leonides"
+          >
+            Consultando...
+          </span>
+        </div>
+
+        <div class="solar-values solar-values-electricos">
+
+          <div>
+            <span>Potencia actual</span>
+            <strong id="solar-power-santa-leonides">
+              -- kW
+            </strong>
+          </div>
+
+          <div>
+            <span>Energ&iacute;a hoy</span>
+            <strong id="solar-energy-santa-leonides">
+              -- kWh
+            </strong>
+          </div>
+
+          <div>
+            <span>Inversores</span>
+            <strong id="solar-inverters-santa-leonides">
+              -- / --
+            </strong>
+          </div>
+
+        </div>
+
+        <div class="solar-weather">
+
+          <div>
+            <span>Irradiancia GHI</span>
+            <strong id="solar-irradiance-santa-leonides">
+              -- W/m&sup2;
+            </strong>
+          </div>
+
+          <div>
+            <span>Temperatura</span>
+            <strong id="solar-temperature-santa-leonides">
+              -- &deg;C
+            </strong>
+          </div>
+
+          <div>
+            <span>Nubosidad</span>
+            <strong id="solar-clouds-santa-leonides">
+              -- %
+            </strong>
+          </div>
+
+        </div>
+
+        <div
+          class="solar-update"
+          id="solar-update-santa-leonides"
+        >
+          &Uacute;ltima actualizaci&oacute;n: --
+        </div>
+
+
+        <div class="solar-open-map"><a href="index.html?lat=-37.067987&amp;lng=-71.915650&amp;zoom=18" style="color:inherit;text-decoration:none" title="Centro del poligono PFV segun KML">Ver ubicaci&oacute;n en GridVision &rarr;</a></div>
+
+
+      </article>
+<article class="solar-card" id="solar-santa-berta">
+        <div class="solar-head">
+          <div>
+            <small>FusionSolar</small>
+            <h3>Santa Berta</h3>
+            <div class="solar-nominal">Potencia nominal: <strong>150 kW</strong></div>
+          </div>
+
+          <button
+            class="solar-refresh"
+            type="button"
+            id="santa-refresh-santa-berta"
+            title="Actualizar Santa Berta"
+            aria-label="Actualizar Santa Berta"
+          >&#8635;</button>
+
+          <span
+            class="solar-status"
+            id="solar-status-santa-berta"
+          >
+            Consultando...
+          </span>
+        </div>
+
+        <div class="solar-values solar-values-electricos">
+
+          <div>
+            <span>Potencia actual</span>
+            <strong id="solar-power-santa-berta">
+              -- kW
+            </strong>
+          </div>
+
+          <div>
+            <span>Energ&iacute;a hoy</span>
+            <strong id="solar-energy-santa-berta">
+              -- kWh
+            </strong>
+          </div>
+
+          <div>
+            <span>Inversores</span>
+            <strong id="solar-inverters-santa-berta">
+              -- / --
+            </strong>
+          </div>
+
+        </div>
+
+        <div class="solar-weather">
+
+          <div>
+            <span>Irradiancia GHI</span>
+            <strong id="solar-irradiance-santa-berta">
+              -- W/m&sup2;
+            </strong>
+          </div>
+
+          <div>
+            <span>Temperatura</span>
+            <strong id="solar-temperature-santa-berta">
+              -- &deg;C
+            </strong>
+          </div>
+
+          <div>
+            <span>Nubosidad</span>
+            <strong id="solar-clouds-santa-berta">
+              -- %
+            </strong>
+          </div>
+
+        </div>
+
+        <div
+          class="solar-update"
+          id="solar-update-santa-berta"
+        >
+          &Uacute;ltima actualizaci&oacute;n: --
+        </div>
+
+
+        <div class="solar-open-map"><a href="index.html?lat=-37.067635&amp;lng=-71.930048&amp;zoom=18" style="color:inherit;text-decoration:none" title="Centro del poligono PFV segun KML">Ver ubicaci&oacute;n en GridVision &rarr;</a></div>
+
+
+      </article>
+<article class="solar-card" id="solar-resumen-pfv">
+  <div class="solar-head"><div><small>PECKET ENERGY &middot; CONSOLIDADO</small><h3>Resumen operacional PFV</h3><div class="solar-nominal">Potencia nominal AC: <strong>765 kW</strong> &middot; 5 centrales</div></div><span class="solar-status estado-espera" id="gv-res-estado">0 / 5 OK</span></div>
+  <div class="solar-values solar-values-electricos">
+    <div><span>Potencia total actual</span><strong id="gv-res-pot">-- kW</strong></div>
+    <div><span>Energ&iacute;a hoy total</span><strong id="gv-res-energia">-- kWh</strong></div>
+    <div><span>Inversores informados</span><strong id="gv-res-inv">-- / 14</strong></div>
+  </div>
+  <div class="gv-res-lista"><div class="gv-res-leyenda">Potencia por central <span>Actual / nominal</span></div>
+<div class="gv-res-fila"><span>Lo Aguirre</span><div class="gv-res-pista"><i id="gv-res-bar-lo-aguirre"></i></div><strong id="gv-res-p-lo-aguirre">-- kW</strong><small>150 kW</small></div>
+<div class="gv-res-fila"><span>VSE Techo</span><div class="gv-res-pista"><i id="gv-res-bar-techo"></i></div><strong id="gv-res-p-techo">-- kW</strong><small>125 kW</small></div>
+<div class="gv-res-fila"><span>VSE Paidahuen</span><div class="gv-res-pista"><i id="gv-res-bar-paidahuen"></i></div><strong id="gv-res-p-paidahuen">-- kW</strong><small>240 kW</small></div>
+<div class="gv-res-fila"><span>Santa Le&oacute;nides</span><div class="gv-res-pista"><i id="gv-res-bar-santa-leonides"></i></div><strong id="gv-res-p-santa-leonides">-- kW</strong><small>100 kW</small></div>
+<div class="gv-res-fila"><span>Santa Berta</span><div class="gv-res-pista"><i id="gv-res-bar-santa-berta"></i></div><strong id="gv-res-p-santa-berta">-- kW</strong><small>150 kW</small></div></div>
+  <div class="solar-update" id="gv-res-cobertura">Esperando lecturas...</div>
+  <div class="pfv-alerta-integrada"><span class="pfv-aviso-texto" id="gv-res-aviso">Datos pendientes de verificar.</span></div>
+</article>
+</section>
 
     <footer class="footer footer-pecket">
       <span></span>
@@ -717,11 +925,11 @@
 </svg>
 <script src="components/alertas/activos-meteorologicos.js"></script>
 <script src="portal-offline.js?v=gv-portal-eqm-offline-v1"></script>
-<script src="portal.js?v=gv-sitr-notificaciones-v4-20261126"></script>
+<script src="portal-meteo-v45.js?v=20261211-v49"></script>
   <script src="portal-solax-diagnostico-potencias.js?v=8-20261126"></script>
-<script src="portal-alertas-pfv.js?v=gv-sitr-click-v5"></script>
+<script src="portal-alertas-pfv-v49.js?v=20261211-v49"></script>
 <script src="components/alertas/estado-alertas.js"></script>
-  <script src="fusionsolar-detalle-v1.js?v=gv-portal-offline-v2153"></script>
+  <script src="fusionsolar-detalle-v461.js?v=20261211-v49"></script>
 <script id="gv-sidebar-v2-js">
 (() => {
   'use strict';
@@ -812,5 +1020,7 @@
   render();
 })();
 </script>
+<script src="portal-santa-v2.js?v=20261211-v49"></script>
+<script src="portal-resumen-pfv-v43.js?v=20261211-v49"></script>
 </body>
 </html>
