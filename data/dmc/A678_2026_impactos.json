@@ -1,0 +1,453 @@
+{
+  "codigo": "A678/2026",
+  "criterio": "intersección geográfica",
+  "advertencia": "Área del aviso: exposición potencial, no impacto confirmado.",
+  "totales": {
+    "activos": 23,
+    "lineas": 31,
+    "netbilling": 0
+  },
+  "elementos": {
+    "activos": [
+      {
+        "id": "GV-01660",
+        "nombre": "1620_S/E MARIQUINA",
+        "categoria": "Subestación",
+        "zonas": [
+          "10a_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01727",
+        "nombre": "1740_S/E CENTRAL PICOIQUEN",
+        "categoria": "Subestación",
+        "zonas": [
+          "09_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03387",
+        "nombre": "1760_PMGD TER DEUCO",
+        "categoria": "Central",
+        "zonas": [
+          "09_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03331",
+        "nombre": "185_TER CALLE CALLE",
+        "categoria": "Central",
+        "zonas": [
+          "10a_litoral"
+        ]
+      },
+      {
+        "id": "GV-01998",
+        "nombre": "2078_S/E EL LAUREL",
+        "categoria": "Subestación",
+        "zonas": [
+          "10a_litoral"
+        ]
+      },
+      {
+        "id": "GV-02019",
+        "nombre": "2103_S/E DEUCO",
+        "categoria": "Subestación",
+        "zonas": [
+          "09_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02031",
+        "nombre": "2123_S/E PARGUA",
+        "categoria": "Subestación",
+        "zonas": [
+          "10b_litoral"
+        ]
+      },
+      {
+        "id": "GV-02049",
+        "nombre": "2152_S/E CERROS DE HUICHAHUE",
+        "categoria": "Subestación",
+        "zonas": [
+          "10a_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01096",
+        "nombre": "215_S/E PLANTA VALDIVIA",
+        "categoria": "Subestación",
+        "zonas": [
+          "10a_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01099",
+        "nombre": "219_S/E CENTRAL ANTILHUE",
+        "categoria": "Subestación",
+        "zonas": [
+          "10a_litoral"
+        ]
+      },
+      {
+        "id": "GV-02169",
+        "nombre": "2312_S/E LASTARRIA",
+        "categoria": "Subestación",
+        "zonas": [
+          "09_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02562",
+        "nombre": "293_HP RIO PICOIQUEN",
+        "categoria": "Central",
+        "zonas": [
+          "09_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01184",
+        "nombre": "318_S/E CENTRAL CALLE CALLE",
+        "categoria": "Subestación",
+        "zonas": [
+          "10a_litoral"
+        ]
+      },
+      {
+        "id": "GV-03353",
+        "nombre": "431_PMGD TER REY",
+        "categoria": "Central",
+        "zonas": [
+          "10a_litoral"
+        ]
+      },
+      {
+        "id": "GV-01311",
+        "nombre": "502_S/E CORRAL",
+        "categoria": "Subestación",
+        "zonas": [
+          "10a_litoral"
+        ]
+      },
+      {
+        "id": "GV-01327",
+        "nombre": "518_S/E PICARTE",
+        "categoria": "Subestación",
+        "zonas": [
+          "10a_litoral"
+        ]
+      },
+      {
+        "id": "GV-01336",
+        "nombre": "530_S/E VALDIVIA (STS)",
+        "categoria": "Subestación",
+        "zonas": [
+          "10a_litoral"
+        ]
+      },
+      {
+        "id": "GV-01367",
+        "nombre": "592_S/E VALDIVIA",
+        "categoria": "Subestación",
+        "zonas": [
+          "10a_litoral"
+        ]
+      },
+      {
+        "id": "GV-01375",
+        "nombre": "614_S/E CIRUELOS",
+        "categoria": "Subestación",
+        "zonas": [
+          "10a_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03311",
+        "nombre": "78_TER ANTILHUE",
+        "categoria": "Central",
+        "zonas": [
+          "10a_litoral"
+        ]
+      },
+      {
+        "id": "GV-01548",
+        "nombre": "875_S/E CHUMPULLO",
+        "categoria": "Subestación",
+        "zonas": [
+          "10a_litoral"
+        ]
+      },
+      {
+        "id": "GV-03259",
+        "nombre": "88_TER VALDIVIA",
+        "categoria": "Central",
+        "zonas": [
+          "10a_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02369",
+        "nombre": "BT PICOIQUÉN",
+        "categoria": "Activo puntual",
+        "zonas": [
+          "09_cordillera_costa"
+        ]
+      }
+    ],
+    "lineas": [
+      {
+        "id": "GV-00933",
+        "nombre": "1343_ANGOL - DEUCO 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "09_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00934",
+        "nombre": "1344_DEUCO - PICOIQUEN 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "09_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00263",
+        "nombre": "1386_MELIPULLI - PARGUA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10b_litoral"
+        ]
+      },
+      {
+        "id": "GV-00942",
+        "nombre": "1390_LLOLLELHUE - LOS LAGOS 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00276",
+        "nombre": "1439_CIRUELOS - CERROS DE HUICHAHUE 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00277",
+        "nombre": "1440_CERROS DE HUICHAHUE - NUEVA PICHIRROPULLI 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00659",
+        "nombre": "1448_COLACO - EST. AT 15097 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10b_litoral"
+        ]
+      },
+      {
+        "id": "GV-00660",
+        "nombre": "1460_PARGUA - TAP PARGUA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10b_litoral"
+        ]
+      },
+      {
+        "id": "GV-00282",
+        "nombre": "1482_VALDIVIA - EL LAUREL 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_litoral"
+        ]
+      },
+      {
+        "id": "GV-00283",
+        "nombre": "1483_EL LAUREL - NUEVA PICHIRROPULLI 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_cordillera_costa",
+          "10a_litoral"
+        ]
+      },
+      {
+        "id": "GV-00333",
+        "nombre": "1581_PARGUA - NUEVA ANCUD 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10b_litoral"
+        ]
+      },
+      {
+        "id": "GV-00353",
+        "nombre": "1620_TINEO - NUEVA PICHIRROPULLI 220 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00988",
+        "nombre": "1677_LONCOCHE - LASTARRIA 66 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "09_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00989",
+        "nombre": "1677_LONCOCHE - LASTARRIA 66 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "09_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00990",
+        "nombre": "1678_LASTARRIA – PITRUFQUEN 66 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "09_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00991",
+        "nombre": "1678_LASTARRIA – PITRUFQUEN 66 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "09_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00369",
+        "nombre": "1679_SECCIONADORA RIO TOLTEN - LASTARRIA 220 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "09_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00370",
+        "nombre": "1680_LASTARRIA - CIRUELOS 220 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "09_cordillera_costa",
+          "10a_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01023",
+        "nombre": "2009_PANGUIPULLI – LOS LAGOS 66kV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00763",
+        "nombre": "205_PULLINQUE - LOS LAGOS 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00764",
+        "nombre": "205_PULLINQUE - LOS LAGOS 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00768",
+        "nombre": "237_PICARTE - CORRAL 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_litoral"
+        ]
+      },
+      {
+        "id": "GV-00769",
+        "nombre": "251_VALDIVIA - CHUMPULLO 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_litoral"
+        ]
+      },
+      {
+        "id": "GV-00770",
+        "nombre": "252_VALDIVIA - LOS LAGOS 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_cordillera_costa",
+          "10a_litoral"
+        ]
+      },
+      {
+        "id": "GV-00771",
+        "nombre": "253_VALDIVIA - PICARTE 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_litoral"
+        ]
+      },
+      {
+        "id": "GV-00808",
+        "nombre": "339_LONCOCHE - PULLINQUE 66KV L1",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "09_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00809",
+        "nombre": "340_LONCOCHE - PULLINQUE 66KV L2",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "09_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00147",
+        "nombre": "873_CIRUELOS - MARIQUINA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00879",
+        "nombre": "903_ANGOL - LOS SAUCES 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "09_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00153",
+        "nombre": "915_CIRUELOS - VALDIVIA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_cordillera_costa",
+          "10a_litoral"
+        ]
+      },
+      {
+        "id": "GV-00078",
+        "nombre": "92_PLANTA VALDIVIA - LOS CIRUELOS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "10a_cordillera_costa"
+        ]
+      }
+    ],
+    "netbilling": []
+  }
+}
