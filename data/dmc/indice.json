@@ -1,8 +1,8 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-11 14:08",
+  "catalogoActualizadoEn": "2026-12-12 10:33",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-11T23:29:11+00:00",
+  "ultimaConsultaExitosa": "2026-12-12T14:47:30+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
@@ -51,6 +51,36 @@
       "archivoDocumento": "data/dmc/A679_2026_documento.json"
     },
     {
+      "codigo": "A675-3/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas desde la región de Coquimbo a la región de Aysén",
+      "desdeTexto": "la mañana del sábado 12 de diciembre del 2026",
+      "hastaTexto": "la noche del domingo 13 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-12",
+      "fechaFinDia": "2026-12-13",
+      "fechaEmision": "2026-12-12T10:28:00-03:00",
+      "regiones": [
+        "Aysén",
+        "Biobío",
+        "Coquimbo",
+        "La Araucanía",
+        "Los Lagos",
+        "Los Ríos",
+        "Maule",
+        "Metropolitana",
+        "O’Higgins",
+        "Valparaíso",
+        "Ñuble"
+      ],
+      "numeroPoligonos": 51,
+      "archivoGeojson": "data/dmc/A675-3_2026.geojson",
+      "archivoCobertura": "data/dmc/A675-3_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A675-3_2026_impactos.json",
+      "observacion": "Probabilidad de granizos y fuertes rachas de vientos locales",
+      "archivoDocumento": "data/dmc/A675-3_2026_documento.json"
+    },
+    {
       "codigo": "A678-1/2026",
       "tipo": "Aviso",
       "fenomeno": "Viento",
@@ -71,35 +101,6 @@
       "archivoImpactos": "data/dmc/A678-1_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A678-1_2026_documento.json"
-    },
-    {
-      "codigo": "A675-2/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas desde la región de Coquimbo a la región de Los Lagos",
-      "desdeTexto": "la tarde del viernes 11 de diciembre del 2026",
-      "hastaTexto": "la noche del domingo 13 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-11",
-      "fechaFinDia": "2026-12-13",
-      "fechaEmision": "2026-12-11T11:25:00-03:00",
-      "regiones": [
-        "Biobío",
-        "Coquimbo",
-        "La Araucanía",
-        "Los Lagos",
-        "Los Ríos",
-        "Maule",
-        "Metropolitana",
-        "O’Higgins",
-        "Valparaíso",
-        "Ñuble"
-      ],
-      "numeroPoligonos": 42,
-      "archivoGeojson": "data/dmc/A675-2_2026.geojson",
-      "archivoCobertura": "data/dmc/A675-2_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A675-2_2026_impactos.json",
-      "observacion": "Probabilidad de granizos y fuertes rachas de vientos locales",
-      "archivoDocumento": "data/dmc/A675-2_2026_documento.json"
     },
     {
       "codigo": "A664-3/2026",
@@ -252,65 +253,7 @@
       "archivoImpactos": "data/dmc/A667_2026_impactos.json",
       "observacion": "Asociadas con Chubascos aislados",
       "archivoDocumento": "data/dmc/A667_2026_documento.json"
-    },
-    {
-      "codigo": "A673/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Viento",
-      "titulo": "Viento Normal a Moderado en Archipielago Juan Fernández",
-      "desdeTexto": "la mañana del viernes 11 de diciembre del 2026",
-      "hastaTexto": "la noche del viernes 11 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-11",
-      "fechaFinDia": "2026-12-11",
-      "fechaEmision": "2026-12-09T12:38:00-03:00",
-      "regiones": [
-        "Juan Fernández"
-      ],
-      "numeroPoligonos": 1,
-      "archivoGeojson": "data/dmc/A673_2026.geojson",
-      "archivoCobertura": "data/dmc/A673_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A673_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A673_2026_documento.json"
-    },
-    {
-      "codigo": "A672/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Precipitaciones",
-      "titulo": "Precipitaciones Normales a Moderadas en Archipielago Juan Fernández",
-      "desdeTexto": "la madrugada del viernes 11 de diciembre del 2026",
-      "hastaTexto": "la noche del viernes 11 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-11",
-      "fechaFinDia": "2026-12-11",
-      "fechaEmision": "2026-12-09T12:37:00-03:00",
-      "regiones": [
-        "Juan Fernández"
-      ],
-      "numeroPoligonos": 1,
-      "archivoGeojson": "data/dmc/A672_2026.geojson",
-      "archivoCobertura": "data/dmc/A672_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A672_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A672_2026_documento.json"
-    },
-    {
-      "codigo": "A669/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Precipitaciones",
-      "titulo": "Precipitaciones Normales a Moderadas en Isla de Pascua",
-      "desdeTexto": "la noche del jueves 10 de diciembre del 2026",
-      "hastaTexto": "la noche del viernes 11 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-10",
-      "fechaFinDia": "2026-12-11",
-      "fechaEmision": "2026-12-08T14:19:00-03:00",
-      "regiones": [],
-      "numeroPoligonos": 1,
-      "archivoGeojson": "data/dmc/A669_2026.geojson",
-      "archivoCobertura": "data/dmc/A669_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A669_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A669_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-11T20:29:10.203605-03:00"
+  "generadoEn": "2026-12-12T11:47:30.106568-03:00"
 }
