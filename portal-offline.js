@@ -9,6 +9,8 @@
 
     const recursos = [
         'portal.html',
+        'gv-offline-v50.js','sitr.html','sitr-tabla.js','sitr-tabla.css',
+        'portal-santa-v2.js','portal-resumen-pfv-v43.js','portal-meteo-v45.js','portal-alertas-pfv-v49.js','fusionsolar-detalle-v461.js',
         'portal.css',
         'portal.js',
         'portal-offline.js',

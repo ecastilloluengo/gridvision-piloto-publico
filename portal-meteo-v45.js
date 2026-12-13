@@ -3331,6 +3331,7 @@ if (botonMenuMovil && navegacionPortal) {
         return;
       }
 
+      window.GVOfflineV50?.saveSitr(datos,fuente);
       avisoSitrV4({ok:true,fuente,instalaciones:datos.instalaciones});
       pintar(
         String(incidencias),

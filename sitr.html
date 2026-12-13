@@ -1015,6 +1015,8 @@
 ></div>
 
 
+<style>body[data-gv-sitr-historico="1"] .sitr-t-bar button:not(:first-of-type){display:none}</style>
+<script src="gv-offline-v50.js?v=20261213-v50"></script>
 <script>
 
 const SITR_API_URL =
@@ -1895,12 +1897,19 @@ function renderHistorial(instalaciones, fechaFuente) {
    ======================================== */
 
 
+function pintarSitrMensualHistorico(){
+  const s=window.GVOfflineV50?.read('sitr-mensual');if(!s?.data?.centrales)return false;
+  for(const id of ['capullo','pulelfu']){const c=s.data.centrales[id];const v=document.getElementById('sitr-mes-'+id),info=document.getElementById('sitr-cob-'+id);if(!v||!info)continue;v.textContent=Number.isFinite(c?.disponibilidad_estimada_pct)?c.disponibilidad_estimada_pct.toFixed(2).replace('.',',')+' %':'Sin datos';info.textContent='HISTÓRICO · '+(s.data.mes||'')+' · '+(Number.isFinite(c?.cobertura_temporal_pct)?'Cobertura '+formatearPorcentaje(c.cobertura_temporal_pct):'Cobertura no informada')+' · Corte '+(s.data.corte||'sin informar');}return true;
+}
 async function cargarSitrMensual() {
   try {
+    if(!navigator.onLine)throw Error('offline');
     const url = 'https://raw.githubusercontent.com/ecastilloluengo/gridvision-piloto-publico/sitr-monitor-state/data/sitr_monitor/disponibilidad_mensual.json?t=' + Date.now();
     const respuesta = await fetch(url, {cache:'no-store'});
     if (!respuesta.ok) throw new Error('sin histórico mensual');
     const datos = await respuesta.json();
+    if(!navigator.onLine)throw Error('offline');
+    if(datos.mes&&datos.corte&&['capullo','pulelfu'].every(id=>Number.isFinite(datos.centrales?.[id]?.disponibilidad_estimada_pct)))window.GVOfflineV50?.save('sitr-mensual',datos,Date.now());
     for (const id of ['capullo','pulelfu']) {
       const elemento = document.getElementById('sitr-mes-'+id);
       const info = document.getElementById('sitr-cob-'+id);
@@ -1910,6 +1919,7 @@ async function cargarSitrMensual() {
       info.textContent = `${datos.mes || 'Mes sin identificar'} · ${Number.isFinite(c?.cobertura_temporal_pct) ? 'Cobertura ' + formatearPorcentaje(c.cobertura_temporal_pct) : 'Sin intervalos computados'} · Corte ${datos.corte || 'sin informar'}`;
     }
   } catch (err) {
+    if(pintarSitrMensualHistorico())return;
     for (const id of ['capullo','pulelfu']) {
       const info = document.getElementById('sitr-cob-'+id);
       document.getElementById('sitr-mes-'+id).textContent = 'Sin datos';
@@ -1918,7 +1928,28 @@ async function cargarSitrMensual() {
   }
 }
 
+function mostrarSitrHistorico(){
+  const s=window.GVOfflineV50?.readSitr();if(!s)return false;
+  const d=s.data, a=d.instalaciones;
+  for(const c of a)mostrarCentral(c);
+  renderEstadoGeneral(a);renderVariables(a);renderHistorial(a,d.actualizado_cen);
+  const set=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t;};
+  const warn=(id,t)=>{const e=document.getElementById(id);if(e){e.textContent=t;e.className='monitor-value estado-warning';}};
+  const estado=document.getElementById('monitor-estado');if(estado)estado.className='monitor-value estado-warning';
+  set('monitor-detalle','Última consulta registrada · NO es estado actual');
+  set('monitor-aclaracion','HISTÓRICO · Fuente CEN: '+d.actualizado_cen+' · Guardado: '+GVOfflineV50.date(s.saved)+'. Sin conexión o dato no verificable.');
+  set('actualizado-cen',d.actualizado_cen+' (HISTÓRICO)');set('ultima-consulta',GVOfflineV50.date(s.saved));
+  warn('frescura-cen','Histórico');set('frescura-cen-detalle','Vigencia actual no verificable');
+  for(const id of ['capullo','pulelfu']){const e=document.getElementById('sitr-'+id+'-status');if(e){e.textContent='Histórico · calidad actual no verificable';e.style.color='#a16207';}}
+  const v=document.getElementById('variables-resumen');if(v){v.textContent='HISTÓRICO · '+v.textContent.trim();}
+  const title=document.querySelector('#incidencias-contenedor .tabla-titulo');if(title)title.textContent='Incidencias registradas en la última consulta (histórico)';
+  document.body.dataset.gvSitrHistorico='1';document.getElementById('btn-compartir').disabled=true;
+  ultimoDatos=null;proximaConsulta=null;set('proxima-consulta','Sin conexión / pendiente');return true;
+}
+let gvSitrOcupado=false;
 async function cargarSitr() {
+  if(gvSitrOcupado){if(!navigator.onLine)mostrarSitrHistorico();return;}
+  gvSitrOcupado=true;
   cargarSitrMensual();
 
   const boton =
@@ -1939,6 +1970,7 @@ async function cargarSitr() {
 
   try {
 
+    if(!navigator.onLine)throw Error("Sin conexión");
     const respuesta =
       await fetch(
         SITR_API_URL,
@@ -1963,6 +1995,13 @@ async function cargarSitr() {
     if (!["capullo","pulelfu"].every(id =>
       datos.instalaciones?.filter(c => c.id === id && porcentajeSenales(c) !== null).length === 1
     )) throw new Error("Consulta incompleta por coordinado");
+    if(!navigator.onLine||datos.ok===false||datos.error)throw Error('Respuesta SITR no verificable');
+    const frescura = calcularFrescuraCen(datos);
+    if(frescura.estado!=='FRESCO')throw Error('Fuente CEN no vigente');
+    // La fuente usa hora Chile. La antigüedad ya se calcula en el monitor original.
+    window.GVOfflineV50?.saveSitr(datos, Date.now()-frescura.edadMinutos*60000);
+    delete document.body.dataset.gvSitrHistorico;
+    document.getElementById('btn-compartir').disabled=false;
     ultimoDatos = datos;
 
 
@@ -2039,7 +2078,8 @@ async function cargarSitr() {
 
 
   } catch (error) {
-
+    if(mostrarSitrHistorico())return;
+    document.getElementById('btn-compartir').disabled=true;
     ultimoDatos = null;
     for (const id of ["capullo","pulelfu"]) {
       for (const campo of ["total","recibidas","validas","faltantes"]) {
@@ -2134,7 +2174,7 @@ async function cargarSitr() {
     }
 
   } finally {
-
+    gvSitrOcupado=false;
     if (boton) {
 
       boton.disabled =
@@ -2583,6 +2623,8 @@ document
    INICIO
    ======================================== */
 
+window.addEventListener('offline',()=>{void cargarSitr();});
+window.addEventListener('online',()=>{void cargarSitr();});
 cargarSitr();
 
 

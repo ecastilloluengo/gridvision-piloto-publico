@@ -32,7 +32,23 @@
   if (typeof document === 'undefined') return;
   const base = ['localhost','127.0.0.1'].includes(location.hostname)?location.origin:'https://gridvision-piloto-publico.onrender.com';
   const ocupadas = new Set();
+  const respaldo = window.GVOfflineV50;
+  function historico(id) {
+    const s=respaldo?.readSanta(id);
+    if(!s)return sinConexion();
+    const d=s.data;
+    return {estado:'HISTORICO',clase:'estado-espera',historico:true,
+      power:fmt(d.potencia_instantanea_kw,'kW'),energy:fmt(d.energia_hoy_kwh,'kWh'),
+      inverters:`${d.inversores.length} / ${d.inversores.length}`,
+      detail:'Estado actual de equipos no verificable',
+      update:`Histórico: ${respaldo.date(s.source)} · Último estado: OK. Sin conexión o dato no vigente.`};
+  }
   function mostrar(id, v) {
+    const labels={power:v.historico?'Potencia registrada':'Potencia actual',energy:v.historico?'Energía registrada':'Energía hoy',inverters:v.historico?'Último conteo':'Inversores'};
+    for(const [k,label] of Object.entries(labels)) {
+      const e=document.getElementById(`solar-${k}-${id}`)?.previousElementSibling;
+      if(e)e.textContent=label;
+    }
     for(const [campo,valor] of Object.entries({status:v.estado,power:v.power,energy:v.energy,inverters:v.inverters,detail:v.detail,update:v.update})) {
       const el=document.getElementById(`solar-${campo}-${id}`);
       if (!el) continue;
@@ -51,8 +67,12 @@
       if(!navigator.onLine || !['http:','https:'].includes(location.protocol))throw Error('offline');
       const r=await fetch(`${base}/api/fusionsolar/${id}`,{cache:'no-store',signal:ctrl.signal});
       if(!r.ok)throw Error('HTTP');
-      mostrar(id,interpretar(await r.json(),plantas[id]));
-    }catch(_){mostrar(id,sinConexion());}
+      const datos=await r.json();
+      if(!navigator.onLine)throw Error('offline');
+      const vista=interpretar(datos,plantas[id]);
+      if(vista.estado==='OK')respaldo?.saveSanta(id,datos);
+      mostrar(id,vista.estado==='Sin conexión'?historico(id):vista);
+    }catch(_){mostrar(id,historico(id));}
     finally{clearTimeout(timer);ocupadas.delete(id);if(boton)boton.disabled=false;}
   }
   function iniciar(){
@@ -61,7 +81,7 @@
     const renovar=()=>Object.keys(plantas).forEach(cargar);
     renovar();setInterval(renovar,intervalo);
     window.addEventListener('online',renovar);
-    window.addEventListener('offline',()=>Object.keys(plantas).forEach(id=>mostrar(id,sinConexion())));
+    window.addEventListener('offline',()=>Object.keys(plantas).forEach(id=>mostrar(id,historico(id))));
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});else iniciar();
 })();

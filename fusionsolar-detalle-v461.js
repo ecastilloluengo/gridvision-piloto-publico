@@ -74,16 +74,16 @@
     parent.append(d);
   }
 
-  function pintarMedidor(body, datos, id) {
+  function pintarMedidor(body, datos, id, historico=false) {
     if (!['santa-leonides','santa-berta'].includes(id)) return;
     const m = datos.medidor;
     body.append(el('h3','gv-fusion-subtitulo','Medidor el\u00e9ctrico'));
     if (!m) { body.append(el('p','gv-fusion-aviso','Medidor pendiente de consulta.')); return; }
     const age = m.edad_segundos;
-    const valid = navigator.onLine && m.verificado === true && Number.isFinite(age) && age >= 0 && age < 1200 &&
+    const valid = historico ? m.verificado === true && Number.isFinite(m.consulta_ms) : navigator.onLine && m.verificado === true && Number.isFinite(age) && age >= 0 && age < 1200 &&
       Number.isFinite(m.consulta_ms) && Date.now() - m.consulta_ms >= -120000 && Date.now() - m.consulta_ms < 1200000;
     body.append(el('p','gv-fusion-nota',`ID: ${m.devId} \u00b7 Tipo API: ${m.devTypeId}. ` +
-      (valid ? `Consulta: ${fechaLocal(m.consulta_ms)} (hace ${Math.floor(age/60)} min).` : 'Lectura no verificada. ' + (m.error || 'Consulta pendiente o dato antiguo.'))));
+      (valid ? (historico ? `HISTÓRICO · Consulta registrada: ${fechaLocal(m.consulta_ms)}.` : `Consulta: ${fechaLocal(m.consulta_ms)} (hace ${Math.floor(age/60)} min).`) : 'Lectura no verificada. ' + (m.error || 'Consulta pendiente o dato antiguo.'))));
     if (!valid) { body.append(el('p','gv-fusion-aviso','No se muestran valores antiguos como vigentes. Vuelva a abrir el diagn\u00f3stico tras la siguiente consulta.')); return; }
     const v = m.valores || {};
     const fmt = (k,u) => typeof v[k] === 'number' && Number.isFinite(v[k]) ? `${v[k].toLocaleString('es-CL', {maximumFractionDigits:k === 'factor_potencia' || k === 'potencia_activa_kw' || k === 'potencia_reactiva_kvar' ? 3 : 2})}${u ? ' '+u : ''}` : 'No informado';
@@ -133,32 +133,33 @@
     body.append(el('p','gv-fusion-explicacion','Signos P, Q y FP seg\u00fan la API. Sentido importaci\u00f3n/exportaci\u00f3n y unidades de contadores pendientes de contrastar. Hora de consulta, no hora de medici\u00f3n del equipo.'));
   }
 
-  function pintar(datos, id) {
+  function pintar(datos, id, historico=false) {
     const body = document.getElementById('gv-fusion-cuerpo');
     body.replaceChildren();
     const inversores = Array.isArray(datos.inversores) ? datos.inversores : [];
     const edad = valido(datos.edad_dato_segundos) ? Number(datos.edad_dato_segundos) : null;
-    const vigente = edad !== null && edad >= 0 && edad <= LIMITE_EDAD;
+    const vigente = !historico && navigator.onLine && datos.datos_desactualizados!==true && edad !== null && edad >= 0 && edad <= LIMITE_EDAD && Date.now()-Date.parse(datos.actualizado_en)>=-120000 && Date.now()-Date.parse(datos.actualizado_en)<=LIMITE_EDAD*1000;
+    const mostrarLectura = vigente || historico;
     const conTelemetria = inversores.filter(i => i && i.telemetria === true && valido(i.potencia_kw));
-    const completo = vigente && inversores.length > 0 && conTelemetria.length === inversores.length;
+    const completo = mostrarLectura && inversores.length > 0 && conTelemetria.length === inversores.length;
     const potencia = completo ? conTelemetria.reduce((s, i) => s + Number(i.potencia_kw), 0) : null;
     const nota = el('p', 'gv-fusion-nota',
       `Estado planta informado por FusionSolar: ${datos.estado || 'Sin información'}. ` +
       `Actualización: ${fechaLocal(datos.actualizado_en)}. ` +
-      (vigente ? `Dato vigente (hace ${Math.floor(edad / 60)} min).` : 'Dato desactualizado o sin hora verificable.'));
+      (historico ? 'HISTÓRICO — no representa el estado actual de los equipos.' : vigente ? `Dato vigente (hace ${Math.floor(edad / 60)} min).` : 'Dato desactualizado o sin hora verificable.'));
     body.append(nota);
     const indicadores = el('div', 'gv-fusion-indicadores');
-    agregarDato(indicadores, 'POTENCIA INSTANTANEA TOTAL', potencia === null ? 'No verificable' : `${fNum(potencia)} kW`, potencia === null ? 'precaucion' : 'potencia');
+    agregarDato(indicadores, historico?'POTENCIA REGISTRADA TOTAL':'POTENCIA INSTANTANEA TOTAL', potencia === null ? 'No verificable' : `${fNum(potencia)} kW`, potencia === null || historico ? 'precaucion' : 'potencia');
     agregarDato(indicadores, 'EQUIPOS CON TELEMETRIA', `${conTelemetria.length}/${inversores.length}`);
-    agregarDato(indicadores, 'ESTADO DE DATOS', vigente ? 'Vigente' : 'Desactualizado', vigente ? 'ok' : 'precaucion');
+    agregarDato(indicadores, 'ESTADO DE DATOS', historico?'HISTÓRICO':vigente?'Vigente':'Desactualizado', vigente?'ok':'precaucion');
     body.append(indicadores);
     body.append(el('p', 'gv-fusion-explicacion',
-      'El contador de telemetría no representa disponibilidad operacional. La potencia total se confirma solo si todas las lecturas son válidas y están vigentes.'));
+      historico?'Última consulta guardada en este dispositivo; no confirma disponibilidad actual.':'El contador de telemetría no representa disponibilidad operacional. La potencia total se confirma solo si todas las lecturas son válidas y están vigentes.'));
     const titulo = el('h3', 'gv-fusion-subtitulo', 'Detalle por inversor');
     body.append(titulo);
     if (!inversores.length) {
       body.append(el('p', 'gv-fusion-aviso', 'La API no entregó inversores.'));
-      pintarMedidor(body, datos, id);
+      pintarMedidor(body, datos, id, historico);
       return;
     }
     const lista = el('div', 'gv-fusion-lista');
@@ -169,21 +170,21 @@
         el('small', '', `ID: ${i.devId ?? 'No disponible'}${i.sn ? ' · SN: ' + i.sn : ''}`),
         el('small', '', `Estado operativo API: ${i.estado_operacion ?? 'No informado'}`));
       const valores = el('div', 'gv-fusion-valores');
-      const datoEquipoValido = vigente && i.telemetria === true && valido(i.potencia_kw);
-      valores.append(el('strong', datoEquipoValido ? 'gv-fusion-pot-ok' : '',
+      const datoEquipoValido = mostrarLectura && i.telemetria === true && valido(i.potencia_kw);
+      valores.append(el('strong', datoEquipoValido && !historico ? 'gv-fusion-pot-ok' : '',
         datoEquipoValido ? `${fNum(i.potencia_kw)} kW` : 'Potencia no verificable'));
-      valores.append(el('small', '', valido(i.energia_hoy_kwh) && vigente
-        ? `Energía hoy: ${fNum(i.energia_hoy_kwh)} kWh` : 'Energía de hoy no verificable'));
-      if (valido(i.temperatura_c) && vigente) {
+      valores.append(el('small', '', valido(i.energia_hoy_kwh) && mostrarLectura
+        ? `${historico?"Energía registrada":"Energía hoy"}: ${fNum(i.energia_hoy_kwh)} kWh` : 'Energía de hoy no verificable'));
+      if (valido(i.temperatura_c) && mostrarLectura) {
         valores.append(el('small', '', `Temperatura: ${fNum(i.temperatura_c)} °C`));
       }
-      valores.append(el('span', datoEquipoValido ? 'gv-fusion-vigente' : 'gv-fusion-antiguo',
-        datoEquipoValido ? 'Telemetría vigente' : 'No verificable'));
+      valores.append(el('span', datoEquipoValido && !historico ? 'gv-fusion-vigente' : 'gv-fusion-antiguo',
+        historico?'Lectura histórica':datoEquipoValido?'Telemetría vigente':'No verificable'));
       fila.append(info, valores);
       lista.append(fila);
     });
     body.append(lista);
-    pintarMedidor(body, datos, id);
+    pintarMedidor(body, datos, id, historico);
   }
 
   async function abrir(id, boton) {
@@ -204,9 +205,12 @@
       if (!navigator.onLine || datos.error) {
         throw Error('Respuesta no verificable');
       }
+      window.GVOfflineV50?.saveSanta(id,datos);
       if (consulta === secuencia && d.open) pintar(datos, id);
     } catch (e) {
       if (consulta === secuencia && d.open) {
+        const s=window.GVOfflineV50?.readSanta(id);
+        if(s){pintar(s.data,id,true);return;}
         body.replaceChildren(el('p', 'gv-fusion-aviso',
           'No fue posible consultar FusionSolar desde GridVision. Verificar la conexión con el backend.'));
       }
@@ -214,6 +218,7 @@
     }
   }
 
+  window.addEventListener('offline',()=>{if(dialogo?.open)dialogo.close();});
   function instalar() {
     for (const [id, config] of Object.entries(PLANTAS)) {
       const tarjeta = document.getElementById(config.card);

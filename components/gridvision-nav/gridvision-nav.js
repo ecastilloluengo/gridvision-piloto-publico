@@ -3,7 +3,7 @@
   'use strict';
   const scriptURL = document.currentScript?.src || location.href;
   function iniciarNavegacion() {
-  const VERSION = 'gv-nav-v22-persistencia-20261118'; // GV_PERSISTENCIA_OFFLINE_V2
+  const VERSION = 'gv-nav-v50-offline-20261213'; // GV_PERSISTENCIA_OFFLINE_V2
   const CACHE = 'gridvision-nav-offline-v1';
   const METADATA = '__gv-nav-offline-ready-v1.json';
   const ROOT = new URL('../../', scriptURL);
@@ -215,7 +215,7 @@
     ]);
     for (const page of pages) {
       let r=await cache.match(absolute(page));
-      if(!r?.ok && !cachedOnly) r=await fetch(absolute(page),{cache:'no-store'});
+      if(!cachedOnly){try{const fresh=await fetch(absolute(page),{cache:'no-store'});if(fresh.ok){await cache.put(absolute(page),fresh.clone());r=fresh;}}catch(_){}}
       if(!r?.ok){if(cachedOnly)continue;throw new Error('No fue posible cargar '+page);}
       const doc=new DOMParser().parseFromString(await r.text(),'text/html');
       for (const el of doc.querySelectorAll('script[src],link[rel="stylesheet"][href],link[rel="icon"][href]')) {
@@ -252,7 +252,7 @@
           if(valid && name==='data/offline/base-chile-v2.geojson'){
             try{const d=await response.clone().json();valid=d.type==='FeatureCollection'&&d.metadata?.schema==='gv-base-chile-v2'&&Array.isArray(d.features)&&['pais','region','lago','rio','camino','localidad'].every(x=>d.features.some(f=>f.properties?.capa===x));}catch(_){valid=false;}
           }
-          if(valid){complete++;reused++;status('Verificando SEN offline: '+(complete+failed.length)+'/'+files.length+' archivos…');continue;}
+          if(valid && name!=='data/processed/pfv_netbilling.geojson' && !/\.(js|css)$/i.test(name)){complete++;reused++;status('Verificando SEN offline: '+(complete+failed.length)+'/'+files.length+' archivos…');continue;}
           response=await fetch(url,{cache:'no-store'});
           if (!response.ok) throw new Error('HTTP '+response.status);
           if(name==='data/offline/base-chile-v2.geojson'){
