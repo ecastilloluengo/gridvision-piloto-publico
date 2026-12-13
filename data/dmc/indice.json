@@ -1,11 +1,117 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-12 10:33",
+  "catalogoActualizadoEn": "2026-12-13 00:51",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-12T14:47:30+00:00",
+  "ultimaConsultaExitosa": "2026-12-13T05:57:28+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
+    {
+      "codigo": "A684-1/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Altas Temperaturas en zonas desde la región de Tarapacá a la región de Valparaíso",
+      "desdeTexto": "la tarde del lunes 14 de diciembre del 2026",
+      "hastaTexto": "la tarde del jueves 17 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-14",
+      "fechaFinDia": "2026-12-17",
+      "fechaEmision": "2026-12-12T16:45:00-03:00",
+      "regiones": [
+        "Antofagasta",
+        "Atacama",
+        "Coquimbo",
+        "Tarapacá",
+        "Valparaíso"
+      ],
+      "numeroPoligonos": 9,
+      "archivoGeojson": "data/dmc/A684-1_2026.geojson",
+      "archivoCobertura": "data/dmc/A684-1_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A684-1_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A684-1_2026_documento.json"
+    },
+    {
+      "codigo": "A683/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Precipitaciones",
+      "titulo": "Precipitaciones Normales a Moderadas en zonas de la región de Magallanes",
+      "desdeTexto": "la mañana del lunes 14 de diciembre del 2026",
+      "hastaTexto": "la mañana del miércoles 16 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-14",
+      "fechaFinDia": "2026-12-16",
+      "fechaEmision": "2026-12-12T15:25:00-03:00",
+      "regiones": [
+        "Magallanes"
+      ],
+      "numeroPoligonos": 5,
+      "archivoGeojson": "data/dmc/A683_2026.geojson",
+      "archivoCobertura": "data/dmc/A683_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A683_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A683_2026_documento.json"
+    },
+    {
+      "codigo": "A685/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de la región de Atacama",
+      "desdeTexto": "la mañana del lunes 14 de diciembre del 2026",
+      "hastaTexto": "la noche del lunes 14 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-14",
+      "fechaFinDia": "2026-12-14",
+      "fechaEmision": "2026-12-12T19:17:00-03:00",
+      "regiones": [
+        "Atacama"
+      ],
+      "numeroPoligonos": 2,
+      "archivoGeojson": "data/dmc/A685_2026.geojson",
+      "archivoCobertura": "data/dmc/A685_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A685_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A685_2026_documento.json"
+    },
+    {
+      "codigo": "A671-1/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Viento",
+      "titulo": "Viento Normal a Moderado en zonas de las regiones de Tarapacá, Antofagasta y Atacama",
+      "desdeTexto": "la tarde del sábado 12 de diciembre del 2026",
+      "hastaTexto": "la noche del lunes 14 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-12",
+      "fechaFinDia": "2026-12-14",
+      "fechaEmision": "2026-12-12T12:54:00-03:00",
+      "regiones": [
+        "Antofagasta",
+        "Atacama",
+        "Tarapacá"
+      ],
+      "numeroPoligonos": 4,
+      "archivoGeojson": "data/dmc/A671-1_2026.geojson",
+      "archivoCobertura": "data/dmc/A671-1_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A671-1_2026_impactos.json",
+      "observacion": "Probabilidad de ventisca",
+      "archivoDocumento": "data/dmc/A671-1_2026_documento.json"
+    },
+    {
+      "codigo": "A681/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en Tramo sur de Región de Antofagasta",
+      "desdeTexto": "la mañana del lunes 14 de diciembre del 2026",
+      "hastaTexto": "la noche del lunes 14 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-14",
+      "fechaFinDia": "2026-12-14",
+      "fechaEmision": "2026-12-12T11:49:00-03:00",
+      "regiones": [
+        "Antofagasta"
+      ],
+      "numeroPoligonos": 1,
+      "archivoGeojson": "data/dmc/A681_2026.geojson",
+      "archivoCobertura": "data/dmc/A681_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A681_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A681_2026_documento.json"
+    },
     {
       "codigo": "A674-2/2026",
       "tipo": "Aviso",
@@ -51,7 +157,7 @@
       "archivoDocumento": "data/dmc/A679_2026_documento.json"
     },
     {
-      "codigo": "A675-3/2026",
+      "codigo": "A675-4/2026",
       "tipo": "Aviso",
       "fenomeno": "Tormentas Eléctricas",
       "titulo": "Probables Tormentas Eléctricas en zonas desde la región de Coquimbo a la región de Aysén",
@@ -59,7 +165,7 @@
       "hastaTexto": "la noche del domingo 13 de diciembre del 2026",
       "fechaInicioDia": "2026-12-12",
       "fechaFinDia": "2026-12-13",
-      "fechaEmision": "2026-12-12T10:28:00-03:00",
+      "fechaEmision": "2026-12-12T11:54:00-03:00",
       "regiones": [
         "Aysén",
         "Biobío",
@@ -74,11 +180,11 @@
         "Ñuble"
       ],
       "numeroPoligonos": 51,
-      "archivoGeojson": "data/dmc/A675-3_2026.geojson",
-      "archivoCobertura": "data/dmc/A675-3_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A675-3_2026_impactos.json",
+      "archivoGeojson": "data/dmc/A675-4_2026.geojson",
+      "archivoCobertura": "data/dmc/A675-4_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A675-4_2026_impactos.json",
       "observacion": "Probabilidad de granizos y fuertes rachas de vientos locales",
-      "archivoDocumento": "data/dmc/A675-3_2026_documento.json"
+      "archivoDocumento": "data/dmc/A675-4_2026_documento.json"
     },
     {
       "codigo": "A678-1/2026",
@@ -101,159 +207,7 @@
       "archivoImpactos": "data/dmc/A678-1_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A678-1_2026_documento.json"
-    },
-    {
-      "codigo": "A664-3/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas de la región de Magallanes",
-      "desdeTexto": "la mañana del viernes 11 de diciembre del 2026",
-      "hastaTexto": "la tarde del sábado 12 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-11",
-      "fechaFinDia": "2026-12-12",
-      "fechaEmision": "2026-12-11T10:08:00-03:00",
-      "regiones": [
-        "Magallanes"
-      ],
-      "numeroPoligonos": 3,
-      "archivoGeojson": "data/dmc/A664-3_2026.geojson",
-      "archivoCobertura": "data/dmc/A664-3_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A664-3_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A664-3_2026_documento.json"
-    },
-    {
-      "codigo": "AA208-1/2026",
-      "tipo": "Alerta",
-      "fenomeno": "Viento",
-      "titulo": "Viento Moderado a Fuerte en zonas desde la región de O'Higgins a la región del Biobío",
-      "desdeTexto": "la noche del viernes 11 de diciembre del 2026",
-      "hastaTexto": "la tarde del sábado 12 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-11",
-      "fechaFinDia": "2026-12-12",
-      "fechaEmision": "2026-12-11T07:17:00-03:00",
-      "regiones": [
-        "Biobío",
-        "Maule",
-        "O’Higgins",
-        "Ñuble"
-      ],
-      "numeroPoligonos": 7,
-      "archivoGeojson": "data/dmc/AA208-1_2026.geojson",
-      "archivoCobertura": "data/dmc/AA208-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/AA208-1_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/AA208-1_2026_documento.json"
-    },
-    {
-      "codigo": "A680/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Nubes Convectivas Tornádicas",
-      "titulo": "Probable desarrollo de Nubes Convectivas con características tornádicas en zonas desde la región de Ñuble a la región de Los Lagos",
-      "desdeTexto": "la mañana del sábado 12 de diciembre del 2026",
-      "hastaTexto": "la noche del sábado 12 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-12",
-      "fechaFinDia": "2026-12-12",
-      "fechaEmision": "2026-12-10T17:50:00-03:00",
-      "regiones": [
-        "Biobío",
-        "La Araucanía",
-        "Los Lagos",
-        "Los Ríos",
-        "Ñuble"
-      ],
-      "numeroPoligonos": 10,
-      "archivoGeojson": "data/dmc/A680_2026.geojson",
-      "archivoCobertura": "data/dmc/A680_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A680_2026_impactos.json",
-      "observacion": "Probabilidad de intensos vientos locales arrachados y tornádicos",
-      "archivoDocumento": "data/dmc/A680_2026_documento.json"
-    },
-    {
-      "codigo": "A676-1/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Precipitaciones",
-      "titulo": "Precipitaciones Normales a Moderadas en zonas desde la región Metropolitana a la región del Biobío",
-      "desdeTexto": "la madrugada del sábado 12 de diciembre del 2026",
-      "hastaTexto": "la noche del sábado 12 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-12",
-      "fechaFinDia": "2026-12-12",
-      "fechaEmision": "2026-12-10T09:51:00-03:00",
-      "regiones": [
-        "Biobío",
-        "Maule",
-        "Metropolitana",
-        "O’Higgins",
-        "Ñuble"
-      ],
-      "numeroPoligonos": 8,
-      "archivoGeojson": "data/dmc/A676-1_2026.geojson",
-      "archivoCobertura": "data/dmc/A676-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A676-1_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A676-1_2026_documento.json"
-    },
-    {
-      "codigo": "A671/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Viento",
-      "titulo": "Viento Normal a Moderado en zonas de las regiones de Antofagasta y Atacama",
-      "desdeTexto": "la tarde del miércoles 09 de diciembre del 2026",
-      "hastaTexto": "la noche del sábado 12 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-09",
-      "fechaFinDia": "2026-12-12",
-      "fechaEmision": "2026-12-09T11:53:00-03:00",
-      "regiones": [
-        "Antofagasta",
-        "Atacama"
-      ],
-      "numeroPoligonos": 3,
-      "archivoGeojson": "data/dmc/A671_2026.geojson",
-      "archivoCobertura": "data/dmc/A671_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A671_2026_impactos.json",
-      "observacion": "Probabilidad de ventisca",
-      "archivoDocumento": "data/dmc/A671_2026_documento.json"
-    },
-    {
-      "codigo": "A668/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Nevadas",
-      "titulo": "Nevadas Normales a Moderadas en cordillera de la región de Atacama",
-      "desdeTexto": "la mañana del viernes 11 de diciembre del 2026",
-      "hastaTexto": "la mañana del sábado 12 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-11",
-      "fechaFinDia": "2026-12-12",
-      "fechaEmision": "2026-12-08T13:03:00-03:00",
-      "regiones": [
-        "Atacama"
-      ],
-      "numeroPoligonos": 1,
-      "archivoGeojson": "data/dmc/A668_2026.geojson",
-      "archivoCobertura": "data/dmc/A668_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A668_2026_impactos.json",
-      "observacion": "Probabilidad de ventisca",
-      "archivoDocumento": "data/dmc/A668_2026_documento.json"
-    },
-    {
-      "codigo": "A667/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas de la región de Atacama",
-      "desdeTexto": "la tarde del jueves 10 de diciembre del 2026",
-      "hastaTexto": "la noche del sábado 12 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-10",
-      "fechaFinDia": "2026-12-12",
-      "fechaEmision": "2026-12-08T12:54:00-03:00",
-      "regiones": [
-        "Atacama"
-      ],
-      "numeroPoligonos": 2,
-      "archivoGeojson": "data/dmc/A667_2026.geojson",
-      "archivoCobertura": "data/dmc/A667_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A667_2026_impactos.json",
-      "observacion": "Asociadas con Chubascos aislados",
-      "archivoDocumento": "data/dmc/A667_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-12T11:47:30.106568-03:00"
+  "generadoEn": "2026-12-13T02:57:28.216974-03:00"
 }

@@ -1,0 +1,39 @@
+{
+  "codigo": "A681/2026",
+  "tipo": "Aviso",
+  "titulo": "Probables Tormentas Eléctricas en Tramo sur de Región de Antofagasta",
+  "fenomeno": "Tormentas Eléctricas",
+  "emisionTexto": "Sábado 12 de diciembre del 2026 a las 11:49 hrs.",
+  "condicionSinoptica": "Vaguada en altura",
+  "desde": "la mañana del lunes 14 de diciembre del 2026",
+  "hasta": "la noche del lunes 14 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Tramo sur de Región de Antofagasta",
+  "tablaTitulo": "Ocurrencia de Tormentas Eléctricas",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Área"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 14"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Tramo sur de Región de Antofagasta"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "SI"
+      }
+    ]
+  ]
+}

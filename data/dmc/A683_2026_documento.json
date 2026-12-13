@@ -1,0 +1,124 @@
+{
+  "codigo": "A683/2026",
+  "tipo": "Aviso",
+  "titulo": "Precipitaciones Normales a Moderadas en zonas de la región de Magallanes",
+  "fenomeno": "Precipitaciones",
+  "emisionTexto": "Sábado 12 de diciembre del 2026 a las 15:25 hrs.",
+  "condicionSinoptica": "Sistema frontal",
+  "desde": "la mañana del lunes 14 de diciembre del 2026",
+  "hasta": "la mañana del miércoles 16 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Magallanes (Cordillera Austral Norte, Cordillera Austral Sur, Insular Norte, Insular Central, Pampa Patagonica Norte)",
+  "tablaTitulo": "Montos estimados de precipitaciones en milímetros (mm)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 3,
+        "texto": "Región: Magallanes"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 14"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 15"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera Austral Norte"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "--"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25 - 40"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera Austral Sur"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "--"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "3 - 28"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Insular Norte"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "30 - 45"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "35 - 45"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Insular Central"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "30 - 45"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "--"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Pampa Patagonica Norte"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "--"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "3 - 22"
+      }
+    ]
+  ]
+}

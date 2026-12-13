@@ -1,0 +1,190 @@
+{
+  "codigo": "A671-1/2026",
+  "tipo": "Aviso",
+  "titulo": "Viento Normal a Moderado en zonas de las regiones de Tarapacá, Antofagasta y Atacama",
+  "fenomeno": "Viento",
+  "emisionTexto": "Sábado 12 de diciembre del 2026 a las 12:54 hrs.",
+  "condicionSinoptica": "Corriente en chorro",
+  "desde": "la tarde del sábado 12 de diciembre del 2026",
+  "hasta": "la noche del lunes 14 de diciembre del 2026",
+  "observacion": "Probabilidad de ventisca",
+  "textoZonaAfecta": "Tarapacá (Cordillera)\nAntofagasta (Cordillera Costa, Cordillera)\nAtacama (Cordillera)",
+  "tablaTitulo": "Intensidad estimada del Viento en Km/h",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 4,
+        "texto": "Región: Tarapacá"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "sábado 12"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 13"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 14"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "--"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "--"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "50-70"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 4,
+        "texto": "Región: Antofagasta"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "sábado 12"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 13"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 14"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera Costa"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "60-80"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "50-70"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "50-70"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "60-80"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "50-70"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "50-70"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 4,
+        "texto": "Región: Atacama"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "sábado 12"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 13"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 14"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "60-80"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "60-80"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "--"
+      }
+    ]
+  ]
+}

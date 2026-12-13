@@ -1,0 +1,185 @@
+{
+  "codigo": "A681/2026",
+  "criterio": "intersección geográfica",
+  "advertencia": "Área del aviso: exposición potencial, no impacto confirmado.",
+  "totales": {
+    "activos": 11,
+    "lineas": 10,
+    "netbilling": 0
+  },
+  "elementos": {
+    "activos": [
+      {
+        "id": "GV-01743",
+        "nombre": "1758_S/E CACHIYUYAL",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-01744",
+        "nombre": "1759_S/E CENTRAL PAMPA NORTE",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-01766",
+        "nombre": "1783_S/E CONEJO",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-01767",
+        "nombre": "1784_S/E SECCIONADORA FRANCISCO",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-01969",
+        "nombre": "2028_S/E GUANACO",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-02661",
+        "nombre": "332_PFV PAMPA SOLAR NORTE",
+        "categoria": "Central",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-02672",
+        "nombre": "356_PFV CONEJO SOLAR",
+        "categoria": "Central",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-01515",
+        "nombre": "836_S/E TALTAL (ELECDA)",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-01622",
+        "nombre": "964_S/E MINERA FRANKE",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-01624",
+        "nombre": "966_S/E LAS LUCES",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-01625",
+        "nombre": "967_S/E PLANTA OXIDO",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      }
+    ],
+    "lineas": [
+      {
+        "id": "GV-01056",
+        "nombre": "1168_PORTAL GCM – GUANACO 33KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00053",
+        "nombre": "1849_PARINAS – CUMBRE 500 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00102",
+        "nombre": "199_PAPOSO - FRANCISCO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00554",
+        "nombre": "682_DIEGO DE ALMAGRO - MINERA FRANKE 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00579",
+        "nombre": "849_PFV JAVIERA - TAL TAL 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00146",
+        "nombre": "869_CACHIYUYAL - PAMPA NORTE 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00150",
+        "nombre": "897_FRANCISCO - CONEJO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00154",
+        "nombre": "918_FRANCISCO - DIEGO DE ALMAGRO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00155",
+        "nombre": "919_PAPOSO - CACHIYUYAL 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00156",
+        "nombre": "920_CACHIYUYAL - DIEGO DE ALMAGRO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      }
+    ],
+    "netbilling": []
+  }
+}
