@@ -1,8 +1,8 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-13 12:27",
+  "catalogoActualizadoEn": "2026-12-14 10:47",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-13T21:33:54+00:00",
+  "ultimaConsultaExitosa": "2026-12-14T14:02:45+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
@@ -51,24 +51,24 @@
       "archivoDocumento": "data/dmc/A683_2026_documento.json"
     },
     {
-      "codigo": "A686/2026",
+      "codigo": "A686-1/2026",
       "tipo": "Aviso",
       "fenomeno": "Nevadas",
       "titulo": "Nevadas Normales a Moderadas en cordillera de la región de Atacama",
-      "desdeTexto": "la tarde del domingo 13 de diciembre del 2026",
-      "hastaTexto": "la mañana del lunes 14 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-13",
+      "desdeTexto": "la mañana del lunes 14 de diciembre del 2026",
+      "hastaTexto": "la noche del lunes 14 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-14",
       "fechaFinDia": "2026-12-14",
-      "fechaEmision": "2026-12-13T12:14:00-03:00",
+      "fechaEmision": "2026-12-14T10:31:00-03:00",
       "regiones": [
         "Atacama"
       ],
       "numeroPoligonos": 1,
-      "archivoGeojson": "data/dmc/A686_2026.geojson",
-      "archivoCobertura": "data/dmc/A686_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A686_2026_impactos.json",
+      "archivoGeojson": "data/dmc/A686-1_2026.geojson",
+      "archivoCobertura": "data/dmc/A686-1_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A686-1_2026_impactos.json",
       "observacion": "Probabilidad de ventisca",
-      "archivoDocumento": "data/dmc/A686_2026_documento.json"
+      "archivoDocumento": "data/dmc/A686-1_2026_documento.json"
     },
     {
       "codigo": "A685/2026",
@@ -133,32 +133,6 @@
       "archivoDocumento": "data/dmc/A681_2026_documento.json"
     },
     {
-      "codigo": "A674-2/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Viento",
-      "titulo": "Viento Normal a Moderado en zonas desde la región de Coquimbo a la región del Biobío",
-      "desdeTexto": "la madrugada del sábado 12 de diciembre del 2026",
-      "hastaTexto": "la mañana del lunes 14 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-12",
-      "fechaFinDia": "2026-12-14",
-      "fechaEmision": "2026-12-11T11:30:00-03:00",
-      "regiones": [
-        "Biobío",
-        "Coquimbo",
-        "Maule",
-        "Metropolitana",
-        "O’Higgins",
-        "Valparaíso",
-        "Ñuble"
-      ],
-      "numeroPoligonos": 25,
-      "archivoGeojson": "data/dmc/A674-2_2026.geojson",
-      "archivoCobertura": "data/dmc/A674-2_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A674-2_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A674-2_2026_documento.json"
-    },
-    {
       "codigo": "A679/2026",
       "tipo": "Aviso",
       "fenomeno": "Viento",
@@ -175,36 +149,7 @@
       "archivoImpactos": "data/dmc/A679_2026_impactos.json",
       "observacion": "Probabilidad de tormentas de arena",
       "archivoDocumento": "data/dmc/A679_2026_documento.json"
-    },
-    {
-      "codigo": "A675-6/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas desde la región de Coquimbo a la región de Los Lagos",
-      "desdeTexto": "la tarde del domingo 13 de diciembre del 2026",
-      "hastaTexto": "la noche del domingo 13 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-13",
-      "fechaFinDia": "2026-12-13",
-      "fechaEmision": "2026-12-13T12:16:00-03:00",
-      "regiones": [
-        "Biobío",
-        "Coquimbo",
-        "La Araucanía",
-        "Los Lagos",
-        "Los Ríos",
-        "Maule",
-        "Metropolitana",
-        "O’Higgins",
-        "Valparaíso",
-        "Ñuble"
-      ],
-      "numeroPoligonos": 22,
-      "archivoGeojson": "data/dmc/A675-6_2026.geojson",
-      "archivoCobertura": "data/dmc/A675-6_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A675-6_2026_impactos.json",
-      "observacion": "Probabilidad de granizos y fuertes rachas de vientos locales",
-      "archivoDocumento": "data/dmc/A675-6_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-13T18:33:54.725470-03:00"
+  "generadoEn": "2026-12-14T11:02:45.827370-03:00"
 }

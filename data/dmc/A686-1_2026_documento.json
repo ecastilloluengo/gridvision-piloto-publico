@@ -1,0 +1,58 @@
+{
+  "codigo": "A686-1/2026",
+  "tipo": "Aviso",
+  "titulo": "Nevadas Normales a Moderadas en cordillera de la región de Atacama",
+  "fenomeno": "Nevadas",
+  "emisionTexto": "Lunes 14 de diciembre del 2026 a las 10:31 hrs.",
+  "condicionSinoptica": "Vaguada en altura",
+  "desde": "la mañana del lunes 14 de diciembre del 2026",
+  "hasta": "la noche del lunes 14 de diciembre del 2026",
+  "observacion": "Probabilidad de ventisca",
+  "textoZonaAfecta": "Atacama (Cordillera)",
+  "tablaTitulo": "Montos estimados de nieve en centímetros (cm)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 2,
+        "texto": "Región: Atacama"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 14"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "10 -20"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Isoterma cero"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "4100-4500"
+      }
+    ]
+  ]
+}
