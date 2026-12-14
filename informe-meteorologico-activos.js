@@ -1614,7 +1614,8 @@ document
         "click",
         () => {
 
-            generarActivos();
+            const tarea = generarActivos();
+            window.GVMeteoOffline?.track("activos", tarea);
 
         }
     );

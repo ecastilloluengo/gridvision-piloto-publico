@@ -1330,7 +1330,7 @@ document
     )
     ?.addEventListener(
         "click",
-        generarLineas
+        () => { const tarea = generarLineas(); window.GVMeteoOffline?.track("lineas", tarea); }
     );
 
 })();
