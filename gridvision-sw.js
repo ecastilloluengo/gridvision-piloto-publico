@@ -115,3 +115,5 @@ self.addEventListener('fetch',event=>{
 // Portal indicadores PFV unificados V21555
 
 // GV_PERSISTENCIA_OFFLINE_V2: conservar cache existente durante actualizaciones.
+
+// GV V5.0.1 revision 3: actualizar scripts del consolidado sin eliminar respaldos.

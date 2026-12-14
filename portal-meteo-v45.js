@@ -833,7 +833,19 @@ window.GVPortalContadoresOffline = {
       });
     }, 30000);
 
+    function resumenEnergiaSolax(ahora = Date.now()) {
+      const dato = leerEnergiaSolax(ahora);
+      const equipos = Object.values(dato.equipos).filter(i =>
+        i && Number.isFinite(i.valor) && i.valor >= 0 &&
+        String(i.lectura).startsWith(dato.dia + 'T'));
+      if (!equipos.length || equipos.length > 3) return null;
+      return {dia: dato.dia, equipos: equipos.length,
+        kwh: equipos.reduce((suma, i) => suma + i.valor, 0)};
+    }
+
     return {
+      esNochePFV,
+      resumenEnergiaSolax,
       valido,
       guardar,
       restaurar,
@@ -848,7 +860,9 @@ window.GVPortalContadoresOffline = {
   })();
 
   window.GVPortalSolarOffline = {
-    resumen: solarOffline.resumen
+    resumen: solarOffline.resumen,
+    esNochePFV: solarOffline.esNochePFV,
+    resumenEnergiaSolax: solarOffline.resumenEnergiaSolax
   };
 
 
