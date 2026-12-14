@@ -4212,10 +4212,7 @@ botonGenerar?.addEventListener(
             && dias <= 7
         ){
             /* Da tiempo a que el panel #informe se muestre. */
-            setTimeout(
-                generarResumenDiario,
-                30
-            );
+            setTimeout(() => { const tarea = generarResumenDiario(); window.GVMeteoOffline?.track("diario", tarea); }, 30);
         }
         else{
             ocultarResumen();

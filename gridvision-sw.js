@@ -3,6 +3,7 @@
 'use strict';
 const CACHE='gridvision-nav-offline-v1';
 const CORE=['portal.html',
+  'informe-meteorologico.html','informe-meteorologico-activos.js','informe-meteorologico-lineas.js','informe-meteorologico-compartir.js','informe-meteorologico-exportar-v2.js','informe-meteorologico-resumen-diario.js','informe-meteorologico-offline-v51.js',
   'gv-offline-v50.js','sitr.html','sitr-tabla.js','sitr-tabla.css',
   'portal-alertas-pfv-v49.js',
   'portal-meteo-v45.js',
@@ -71,7 +72,7 @@ self.addEventListener('fetch',event=>{
   const relative=u.pathname.slice(root.pathname.length);
   if(!relative || relative.startsWith('api/') ||
      /^data\/(alertas_senapred\.json|dmc\/|sitr_)/i.test(relative)) return;
-  const appPage=['portal.html','sitr.html','buscador-activos.html','index.html','gridvision-fire.html','gridvision-vulcano.html',
+  const appPage=['portal.html','informe-meteorologico.html','sitr.html','buscador-activos.html','index.html','gridvision-fire.html','gridvision-vulcano.html',
 'components/localizador-fallas/localizador-fallas.html',
 'components/panel-operacional.html'].includes(relative);
   const appStatic=/\.(js|css|svg|png|webmanifest|ico|woff2?)$/i.test(relative);

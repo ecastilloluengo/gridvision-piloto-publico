@@ -1353,6 +1353,7 @@ function imprimir(){
    INICIO
    ========================================================= */
 
+window.GVMeteoActualizarFinal = actualizarFinal;
 instalarEstructuraFinal();
 
 observar();
