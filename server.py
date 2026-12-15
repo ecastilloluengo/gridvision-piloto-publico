@@ -1128,6 +1128,10 @@ class GridVisionHandler(SimpleHTTPRequestHandler):
         self.end_headers()
 
     def do_POST(self):
+        # R7C: solo vista previa local; produccion deshabilitada.
+        from solax_routes_v52 import handle as handle_solax_v52
+        if handle_solax_v52(self, 'POST'):
+            return
 
         ruta = urllib.parse.urlparse(self.path)
 
@@ -1225,6 +1229,10 @@ class GridVisionHandler(SimpleHTTPRequestHandler):
             "Ruta no encontrada"
         )
     def do_GET(self):
+        # R7C: solo vista previa local; produccion deshabilitada.
+        from solax_routes_v52 import handle as handle_solax_v52
+        if handle_solax_v52(self, 'GET'):
+            return
         ruta = urllib.parse.urlparse(self.path)
                 # ----------------------------------------------------
         # FUSIONSOLAR - VSE TECHO / VSE PAIDAHUEN
@@ -1984,7 +1992,7 @@ if __name__ == "__main__":
     os.chdir(CARPETA_PROYECTO)
 
     servidor = ThreadingHTTPServer(
-    ("0.0.0.0", PUERTO),
+    ("127.0.0.1" if os.environ.get("SOLAX_DEV_LOCAL_PREVIEW") == "1" else "0.0.0.0", PUERTO),
     GridVisionHandler
 )
 
