@@ -1108,6 +1108,9 @@ class GridVisionHandler(SimpleHTTPRequestHandler):
 
 
     def do_OPTIONS(self):
+        from solax_routes_v52 import handle as handle_solax_v52
+        if handle_solax_v52(self, 'OPTIONS'):
+            return
         self.send_response(204)
 
         self.send_header(

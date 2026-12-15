@@ -1,6 +1,4 @@
-"""R7C adapter for GridVisionHandler. Only explicitly enabled loopback preview.
-No public endpoints until authentication/access architecture is approved.
-"""
+"""R7H: explicit public opt-in; CORS is not authentication. Local preview retained."""
 import json
 import os
 import threading
@@ -9,28 +7,55 @@ from solax_service_v52 import Service, SolaxDeveloper, HistoryStore
 
 _lock=threading.Lock()
 _service=None
+PUBLIC_ORIGIN='https://ecastilloluengo.github.io'
+PUBLIC_HOST='gridvision-piloto-publico.onrender.com'
+
+def public_enabled():
+    return os.environ.get('SOLAX_DEV_PUBLIC_ENABLED')=='1' and os.environ.get('SOLAX_DEV_LOCAL_PREVIEW')!='1'
+
+def public_request(h):
+    return public_enabled() and h.headers.get('Host')==PUBLIC_HOST
+
+def cors(h):
+    if public_request(h) and h.headers.get('Origin')==PUBLIC_ORIGIN:
+        h.send_header('Access-Control-Allow-Origin',PUBLIC_ORIGIN)
+        h.send_header('Vary','Origin')
+        h.send_header('Access-Control-Expose-Headers','Content-Disposition')
+
 
 def service():
     global _service
     with _lock:
-        if _service is None:_service=Service(SolaxDeveloper(),HistoryStore())
+        if _service is None:_service=Service(SolaxDeveloper(),HistoryStore(),public=public_enabled())
         return _service
 
 def reply(h,status,body):
     raw=json.dumps(body,ensure_ascii=False,allow_nan=False).encode('utf-8')
-    h.send_response(status);h.send_header('Content-Type','application/json; charset=utf-8');h.send_header('Cache-Control','no-store');h.send_header('Content-Length',str(len(raw)));h.end_headers();h.wfile.write(raw)
+    h.send_response(status);cors(h);h.send_header('Content-Type','application/json; charset=utf-8');h.send_header('Cache-Control','no-store');h.send_header('Content-Length',str(len(raw)));h.end_headers();h.wfile.write(raw)
 
 def handle(h,method):
     path=urlsplit(h.path).path
     report=path.startswith('/r7e-respaldo/')
     if not report and path!='/api/solax/lo-aguirre/temperaturas' and not path.startswith('/api/lo-aguirre/historico/'):return False
-    # Fail closed, even if a reverse proxy connects from localhost.
     bound=h.server.server_address
-    if os.environ.get('SOLAX_DEV_LOCAL_PREVIEW')!='1' or bound[0]!='127.0.0.1' or h.client_address[0]!='127.0.0.1' or h.headers.get('Host')!=f'127.0.0.1:{bound[1]}' or h.headers.get('Origin') not in (None,f'http://127.0.0.1:{bound[1]}'):
+    local=(os.environ.get('SOLAX_DEV_LOCAL_PREVIEW')=='1' and bound[0]=='127.0.0.1' and h.client_address[0]=='127.0.0.1' and h.headers.get('Host')==f'127.0.0.1:{bound[1]}' and h.headers.get('Origin') in (None,f'http://127.0.0.1:{bound[1]}'))
+    public=public_request(h)
+    if not (local or public):
         reply(h,404,{'error':'Ruta no disponible'});return True
+    if public:
+        allowed_api={ '/api/solax/lo-aguirre/temperaturas':'GET', **{f'/api/lo-aguirre/historico/{d}/{a}':m for d in (1,7,30) for a,m in (('estado','GET'),('iniciar','POST'))}}
+        # Reports intentionally public. No raw JSON history endpoint in production.
+        if not report and path not in allowed_api:
+            reply(h,404,{'error':'Ruta no disponible'});return True
+        if h.headers.get('Origin') not in ((None,PUBLIC_ORIGIN) if report else (PUBLIC_ORIGIN,)):
+            reply(h,403,{'error':'Origen no permitido'});return True
+        if method=='OPTIONS':
+            if report or h.headers.get('Access-Control-Request-Method')!=allowed_api[path] or any(x.strip().lower()!='x-gv-history' for x in h.headers.get('Access-Control-Request-Headers','').split(',') if x.strip()):
+                reply(h,403,{'error':'Preflight no permitido'});return True
+            h.send_response(204);cors(h);h.send_header('Access-Control-Allow-Methods',allowed_api[path]);h.send_header('Access-Control-Allow-Headers','X-GV-History');h.send_header('Access-Control-Max-Age','300');h.send_header('Content-Length','0');h.end_headers();return True
     if report:
         # Local navigation/iframe and CSV download only; never serve from a public binding.
-        if h.headers.get('Sec-Fetch-Site') in ('cross-site','same-site'):
+        if local and h.headers.get('Sec-Fetch-Site') in ('cross-site','same-site'):
             reply(h,403,{'error':'Origen no permitido'});return True
         if method!='GET':reply(h,405,{'error':'Metodo no permitido'});return True
         allowed={f'/r7e-respaldo/{d}.{ext}':(d,ext) for d in (1,7,30) for ext in ('html','csv')}
@@ -41,7 +66,9 @@ def handle(h,method):
             if not snap:reply(h,404,{'error':'Sin respaldo'});return True
             doc,csv=make_outputs(snap['rows'],snap['start_ms'],snap['end_ms'],days,'Respaldo SQLite del ultimo historico exitoso. No es telemetria en vivo.')
             raw=doc if ext=='html' else csv
-            h.send_response(200);h.send_header('Content-Type','text/html; charset=utf-8' if ext=='html' else 'text/csv; charset=utf-8');h.send_header('Cache-Control','no-store');h.send_header('X-Content-Type-Options','nosniff');h.send_header('Content-Length',str(len(raw)));h.end_headers();h.wfile.write(raw)
+            h.send_response(200);cors(h);h.send_header('Content-Type','text/html; charset=utf-8' if ext=='html' else 'text/csv; charset=utf-8');h.send_header('Cache-Control','no-store');h.send_header('X-Content-Type-Options','nosniff')
+            if ext=='csv':h.send_header('Content-Disposition',f'attachment; filename="historico_{days}d.csv"')
+            h.send_header('Content-Length',str(len(raw)));h.end_headers();h.wfile.write(raw)
         except (BrokenPipeError,ConnectionResetError):pass
         except Exception:reply(h,503,{'error':'Informe no disponible'})
         return True

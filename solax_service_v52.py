@@ -56,10 +56,10 @@ def safe_error(e):
     return 'Consulta no disponible o datos no validos'
 
 class Service:
-    def __init__(self,client,store,clock=time.time,monotonic=time.monotonic,sleep=time.sleep):
+    def __init__(self,client,store,clock=time.time,monotonic=time.monotonic,sleep=time.sleep,public=False):
         self.client=client;self.store=store;self.clock=clock;self.mono=monotonic;self.sleep=sleep
         self.lock=threading.Lock();self.thermal_lock=threading.Lock()
-        self.active=None;self.states={};self.failed={};self.thermal=[];self.latest_labels=set();self.thermal_attempt=-float('inf');self.thermal_error=None
+        self.public=public;self.attempted={};self.active=None;self.states={};self.failed={};self.thermal=[];self.latest_labels=set();self.thermal_attempt=-float('inf');self.thermal_error=None
     def temperatures(self):
         with self.thermal_lock:
             now=int(self.clock()*1000)
@@ -97,16 +97,19 @@ class Service:
         if days not in RANGES: raise ValueError('Periodo invalido')
         snap=self.store.load(days)
         with self.lock: state=dict(self.states.get(days,{'state':'ready' if snap else 'idle'}))
-        state.update(query_enabled=bool(self.client.enabled),available=snap is not None,rows=len(snap['rows']) if snap else 0,completed_ms=snap['completed_ms'] if snap else None,end_ms=snap['end_ms'] if snap else None,interval_min=RANGES[days],fresh=self.store.fresh(days) if snap else False)
+        state.update(query_enabled=bool(self.client.enabled),available=snap is not None,rows=len(snap['rows']) if snap else 0,completed_ms=snap['completed_ms'] if snap else None,end_ms=snap['end_ms'] if snap else None,interval_min=RANGES[days],fresh=self.store.fresh(days,{1:3600,7:21600,30:86400}[days] if self.public else 900) if snap else False)
         return state
     def start(self,days):
         if days not in RANGES: raise ValueError('Periodo invalido')
         with self.lock:
             if not self.client.enabled:return {'state':'disabled','message':'Integracion deshabilitada'}
             if self.active is not None:return {'state':'busy','days':self.active}
-            if self.store.fresh(days):return {'state':'cached','message':'Ultima consulta exitosa vigente'}
+            ttl={1:3600,7:21600,30:86400}[days] if self.public else 900
+            if self.store.fresh(days,ttl):return {'state':'cached','message':'Ultima consulta exitosa vigente'}
+            if self.public and self.mono()-self.attempted.get(days,-float('inf'))<ttl:
+                return {'state':'error','message':'Consulta reciente; limite temporal de actualizacion'}
             if self.mono()-self.failed.get(days,-float('inf'))<60:return {'state':'error','message':'Consulta fallida; pausa de 60 segundos'}
-            self.active=days;self.states[days]={'state':'running','blocks':0,'total_blocks':days*2}
+            self.attempted[days]=self.mono();self.active=days;self.states[days]={'state':'running','blocks':0,'total_blocks':days*2}
         try: threading.Thread(target=self._run,args=(days,),daemon=True).start()
         except Exception:
             with self.lock:self.active=None;self.states[days]={'state':'error','message':'No se pudo iniciar'}

@@ -1,10 +1,13 @@
-/* V5.2 R7F.2: local opt-in only; no credentials or telemetry embedded. */
+/* V5.2 R7H: public portal and local opt-in; no credentials embedded. */
 (()=>{
-if(location.hostname!=='127.0.0.1'||new URLSearchParams(location.search).get('termico')!=='v52')return;
+const local=location.hostname==='127.0.0.1'&&new URLSearchParams(location.search).get('termico')==='v52';
+const published=location.origin==='https://ecastilloluengo.github.io'&&location.pathname==='/gridvision-piloto-publico/portal.html';
+if(!local&&!published)return;
+const backend=published?'https://gridvision-piloto-publico.onrender.com':'';
 /* V5.2 vista previa: termometria independiente de SolaX Developer. */
 (()=>{
 'use strict';
-const ids=[60,40,50], key='gv-v52-termico-r7f2', api='/api/solax/lo-aguirre/temperaturas';
+const ids=[60,40,50], key='gv-v52-termico-r7f2', api=backend+'/api/solax/lo-aguirre/temperaturas';
 let rows={}, onlineOK=false, busy=false, lastAttempt=0;
 const now=()=>Date.now();
 const valid=x=>x&&typeof x.c==='number'&&Number.isFinite(x.c)&&Number.isFinite(x.ms)&&x.ms<=now()+120000;
@@ -19,7 +22,7 @@ function paint(){
   if(!box){box=node('section','','gv-termico-v52');box.id='gv-termico-prueba-v52';const power=dlg.querySelector('#gv-solax-v7-potencias')||dlg.querySelector('#gv-solax-v5-indicadores');if(!power)return;power.insertAdjacentElement('afterend',box);}
   box.replaceChildren();
   const live=ids.filter(n=>navigator.onLine&&onlineOK&&rows[n]?.current===true&&fresh(rows[n]));
-  const head=node('div','','gv-termico-head');head.append(node('strong','MONITOREO TÉRMICO · SOLAX DEVELOPER R7F.2'),node('span',live.length===3?'3/3 VIGENTES':live.length?live.length+'/3 VIGENTES':'SIN LECTURAS VIGENTES'));box.append(head);
+  const head=node('div','','gv-termico-head');head.append(node('strong','MONITOREO TÉRMICO · SOLAX DEVELOPER R7H'),node('span',live.length===3?'3/3 VIGENTES':live.length?live.length+'/3 VIGENTES':'SIN LECTURAS VIGENTES'));box.append(head);
   const data=live.map(n=>rows[n].c);const max=data.length?Math.max(...data):null;
   box.append(node('div',max===null?'Temperatura máxima vigente: --':'Temperatura máxima '+(live.length<3?'parcial: ':': ')+fmt(max)+' °C','gv-termico-max'));
   const grid=node('div','','gv-termico-grid');
@@ -54,35 +57,35 @@ function paint(){
  const anchor=dlg.querySelector('#gv-solax-v5-filas');if(!anchor)return;
  const existing=document.getElementById(id);if(existing){if(anchor.nextElementSibling!==existing)anchor.after(existing);return;}
  const box=node('section','');box.id=id;
- const mode=node('small','Verificando modo de conexión…');box.append(node('strong','HISTÓRICO TÉRMICO Y ELÉCTRICO · V5.2 R7F.2'),mode);
+ const mode=node('small','Verificando modo de conexión…');box.append(node('strong','HISTÓRICO TÉRMICO Y ELÉCTRICO · V5.2 R7H'),mode);
  const controls=node('div','');controls.className='gv-r4-links';
  const sel=document.createElement('select');for(const [v,t] of [[1,'24 horas · 5 min'],[7,'7 días · 15 min'],[30,'30 días · 60 min']]){const o=node('option',t);o.value=v;sel.append(o)}
  const run=node('button','Verificando…');run.type='button';run.disabled=true;const status=node('small','Leyendo SQLite…');const out=node('div','');
  controls.append(sel,run);box.append(controls,status,out);let seq=0,live=false,available=false,known=false;
  const date=t=>new Intl.DateTimeFormat('es-CL',{timeZone:'America/Santiago',dateStyle:'short',timeStyle:'medium',hour12:false}).format(new Date(t));
  async function check(start=false){
-  const n=++seq,days=sel.value,base='/api/lo-aguirre/historico/'+days+'/';out.replaceChildren();run.disabled=true;known=false;available=false;status.textContent='Leyendo estado del histórico…';
+  const n=++seq,days=sel.value,base=backend+'/api/lo-aguirre/historico/'+days+'/';out.replaceChildren();run.disabled=true;known=false;available=false;status.textContent='Leyendo estado del histórico…';
   const headers={'X-GV-History':'R7C'};
   const get=async(path,method='GET')=>{const res=await fetch(base+path,{headers,method,cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);return res.json();};
   let notice='';
   try{
    let data=await get('estado');if(n!==seq)return;
    live=data.query_enabled===true;known=true;mode.textContent=live?'Consulta bajo demanda de SolaX. Se conserva el último respaldo exitoso.':'Modo respaldo SQLite. No solicita datos nuevos a SolaX.';run.textContent=live?'Consultar histórico':'Abrir respaldo guardado';
-   if(start&&live){const init=await get('iniciar','POST');if(n!==seq)return;notice=init.state==='busy'?'Otra consulta está en curso. ':init.state==='cached'?'Consulta reciente reutilizada. ':init.state==='error'||init.state==='disabled'?'No se inició la consulta. ':'';data=await get('estado');if(n!==seq)return;}
+   if(start&&live){const init=await get('iniciar','POST');if(n!==seq)return;notice=init.state==='busy'?'Otra consulta está en curso. ':init.state==='cached'?'Consulta reciente reutilizada. ':init.state==='error'||init.state==='disabled'?'No se inició la consulta. '+(init.message||'')+' ':'';data=await get('estado');if(n!==seq)return;}
    while(data.state==='running'){
     status.textContent=`Consultando ${days} día(s) · bloques ${data.blocks||0}/${data.total_blocks||Number(days)*2}`;
-    await new Promise(resolve=>setTimeout(resolve,2000));if(n!==seq||!box.isConnected)return;data=await get('estado');if(n!==seq)return;
+    await new Promise(resolve=>setTimeout(resolve,4000));if(n!==seq||!box.isConnected)return;data=await get('estado');if(n!==seq)return;
    }
    if(data.state==='error')notice='Consulta fallida. '+(data.message||'')+' ';
    available=data.available===true;if(!available){status.textContent=notice+'Sin respaldo SQLite para este período.';return;}
    status.textContent=notice+`Respaldo histórico · ${data.rows} registros · fin: ${date(data.end_ms)} · no es telemetría en vivo.`;
    const group=node('div','');group.className='gv-r4-links';
-   const a=node('a','Abrir informe histórico');a.href='/r7e-respaldo/'+days+'.html';a.target='_blank';a.rel='noopener noreferrer';
-   const d=node('a','Descargar CSV');d.href='/r7e-respaldo/'+days+'.csv';d.download='historico_'+days+'d.csv';group.append(a,d);out.append(group);
+   const a=node('a','Abrir informe histórico');a.href=backend+'/r7e-respaldo/'+days+'.html';a.target='_blank';a.rel='noopener noreferrer';
+   const d=node('a','Descargar CSV');d.href=backend+'/r7e-respaldo/'+days+'.csv';d.download='historico_'+days+'d.csv';group.append(a,d);out.append(group);
    const detail=node('details','');detail.append(node('summary','Ver gráficos dentro del portal'));detail.addEventListener('toggle',()=>{if(detail.open&&!detail.querySelector('iframe')){const f=document.createElement('iframe');f.src=a.href;f.title='Histórico SQLite';f.setAttribute('sandbox','');detail.append(f)}});out.append(detail);
-  }catch(_){if(n===seq){known=false;status.textContent='Servidor local no disponible. No se confirma una actualización.';}}finally{if(n===seq)run.disabled=!known||(!live&&!available);}
+  }catch(_){if(n===seq){known=false;status.textContent='Servidor no disponible. No se confirma una actualización.';}}finally{if(n===seq)run.disabled=!known||(!live&&!available);}
  }
- run.addEventListener('click',()=>{if(!known)return;if(live)check(true);else if(available)window.open('/r7e-respaldo/'+sel.value+'.html','_blank','noopener,noreferrer');});sel.addEventListener('change',()=>check());anchor.after(box);check();
+ run.addEventListener('click',()=>{if(!known)return;if(live)check(true);else if(available)window.open(backend+'/r7e-respaldo/'+sel.value+'.html','_blank','noopener,noreferrer');});sel.addEventListener('change',()=>check());anchor.after(box);check();
 }
 window.addEventListener('gv:solax:lo-aguirre-actualizado',()=>queueMicrotask(paint));
 document.addEventListener('click',e=>{if(e.target instanceof Element&&e.target.closest('.gv-solax-v5-abrir'))queueMicrotask(paint);},true);
