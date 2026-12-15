@@ -153,6 +153,7 @@
     agregarDato(indicadores, 'EQUIPOS CON TELEMETRIA', `${conTelemetria.length}/${inversores.length}`);
     agregarDato(indicadores, 'ESTADO DE DATOS', historico?'HISTÓRICO':vigente?'Vigente':'Desactualizado', vigente?'ok':'precaucion');
     body.append(indicadores);
+    window.GVFusionTermicoV53?.paint(body, datos, id, historico);
     body.append(el('p', 'gv-fusion-explicacion',
       historico?'Última consulta guardada en este dispositivo; no confirma disponibilidad actual.':'El contador de telemetría no representa disponibilidad operacional. La potencia total se confirma solo si todas las lecturas son válidas y están vigentes.'));
     const titulo = el('h3', 'gv-fusion-subtitulo', 'Detalle por inversor');
