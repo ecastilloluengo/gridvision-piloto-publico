@@ -2012,6 +2012,8 @@ if __name__ == "__main__":
     print("")
 
     try:
+        from fusionsolar_history_guard_v53 import start_pilot
+        start_pilot(globals())
         servidor.serve_forever()
 
     except KeyboardInterrupt:
