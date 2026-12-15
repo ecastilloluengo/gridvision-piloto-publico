@@ -1,4 +1,4 @@
-/* V5.2 R7H: public portal and local opt-in; no credentials embedded. */
+/* V5.2 R7I: public portal and local opt-in; no credentials embedded. */
 (()=>{
 const local=location.hostname==='127.0.0.1'&&new URLSearchParams(location.search).get('termico')==='v52';
 const published=location.origin==='https://ecastilloluengo.github.io'&&location.pathname==='/gridvision-piloto-publico/portal.html';
@@ -22,7 +22,7 @@ function paint(){
   if(!box){box=node('section','','gv-termico-v52');box.id='gv-termico-prueba-v52';const power=dlg.querySelector('#gv-solax-v7-potencias')||dlg.querySelector('#gv-solax-v5-indicadores');if(!power)return;power.insertAdjacentElement('afterend',box);}
   box.replaceChildren();
   const live=ids.filter(n=>navigator.onLine&&onlineOK&&rows[n]?.current===true&&fresh(rows[n]));
-  const head=node('div','','gv-termico-head');head.append(node('strong','MONITOREO TÉRMICO · SOLAX DEVELOPER R7H'),node('span',live.length===3?'3/3 VIGENTES':live.length?live.length+'/3 VIGENTES':'SIN LECTURAS VIGENTES'));box.append(head);
+  const head=node('div','','gv-termico-head');head.append(node('strong','MONITOREO TÉRMICO · SOLAX DEVELOPER R7I'),node('span',live.length===3?'3/3 VIGENTES':live.length?live.length+'/3 VIGENTES':'SIN LECTURAS VIGENTES'));box.append(head);
   const data=live.map(n=>rows[n].c);const max=data.length?Math.max(...data):null;
   box.append(node('div',max===null?'Temperatura máxima vigente: --':'Temperatura máxima '+(live.length<3?'parcial: ':': ')+fmt(max)+' °C','gv-termico-max'));
   const grid=node('div','','gv-termico-grid');
@@ -57,7 +57,7 @@ function paint(){
  const anchor=dlg.querySelector('#gv-solax-v5-filas');if(!anchor)return;
  const existing=document.getElementById(id);if(existing){if(anchor.nextElementSibling!==existing)anchor.after(existing);return;}
  const box=node('section','');box.id=id;
- const mode=node('small','Verificando modo de conexión…');box.append(node('strong','HISTÓRICO TÉRMICO Y ELÉCTRICO · V5.2 R7H'),mode);
+ const mode=node('small','Verificando modo de conexión…');box.append(node('strong','HISTÓRICO TÉRMICO Y ELÉCTRICO · V5.2 R7I'),mode);
  const controls=node('div','');controls.className='gv-r4-links';
  const sel=document.createElement('select');for(const [v,t] of [[1,'24 horas · 5 min'],[7,'7 días · 15 min'],[30,'30 días · 60 min']]){const o=node('option',t);o.value=v;sel.append(o)}
  const run=node('button','Verificando…');run.type='button';run.disabled=true;const status=node('small','Leyendo SQLite…');const out=node('div','');
@@ -81,7 +81,7 @@ function paint(){
    status.textContent=notice+`Respaldo histórico · ${data.rows} registros · fin: ${date(data.end_ms)} · no es telemetría en vivo.`;
    const group=node('div','');group.className='gv-r4-links';
    const a=node('a','Abrir informe histórico');a.href=backend+'/r7e-respaldo/'+days+'.html';a.target='_blank';a.rel='noopener noreferrer';
-   const d=node('a','Descargar CSV');d.href=backend+'/r7e-respaldo/'+days+'.csv';d.download='historico_'+days+'d.csv';group.append(a,d);out.append(group);
+   const d=node('a','Descargar CSV');d.href=backend+'/r7e-respaldo/'+days+'.csv';d.download='historico_'+days+'d.csv';const x=node('a','Descargar Excel');x.href=backend+'/r7e-respaldo/'+days+'.xlsx';x.download='historico_'+days+'d.xlsx';group.append(a,d,x);out.append(group);
    const detail=node('details','');detail.append(node('summary','Ver gráficos dentro del portal'));detail.addEventListener('toggle',()=>{if(detail.open&&!detail.querySelector('iframe')){const f=document.createElement('iframe');f.src=a.href;f.title='Histórico SQLite';f.setAttribute('sandbox','');detail.append(f)}});out.append(detail);
   }catch(_){if(n===seq){known=false;status.textContent='Servidor no disponible. No se confirma una actualización.';}}finally{if(n===seq)run.disabled=!known||(!live&&!available);}
  }

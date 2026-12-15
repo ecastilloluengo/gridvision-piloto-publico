@@ -58,16 +58,22 @@ def handle(h,method):
         if local and h.headers.get('Sec-Fetch-Site') in ('cross-site','same-site'):
             reply(h,403,{'error':'Origen no permitido'});return True
         if method!='GET':reply(h,405,{'error':'Metodo no permitido'});return True
-        allowed={f'/r7e-respaldo/{d}.{ext}':(d,ext) for d in (1,7,30) for ext in ('html','csv')}
+        allowed={f'/r7e-respaldo/{d}.{ext}':(d,ext) for d in (1,7,30) for ext in ('html','csv','xlsx')}
         if path not in allowed:reply(h,404,{'error':'Ruta no disponible'});return True
         try:
             from solax_report_v52 import make_outputs
             days,ext=allowed[path];snap=service().store.load(days)
             if not snap:reply(h,404,{'error':'Sin respaldo'});return True
-            doc,csv=make_outputs(snap['rows'],snap['start_ms'],snap['end_ms'],days,'Respaldo SQLite del ultimo historico exitoso. No es telemetria en vivo.')
-            raw=doc if ext=='html' else csv
-            h.send_response(200);cors(h);h.send_header('Content-Type','text/html; charset=utf-8' if ext=='html' else 'text/csv; charset=utf-8');h.send_header('Cache-Control','no-store');h.send_header('X-Content-Type-Options','nosniff')
-            if ext=='csv':h.send_header('Content-Disposition',f'attachment; filename="historico_{days}d.csv"')
+            if ext=='xlsx':
+                from solax_excel_v52 import make_excel, ExcelBusy
+                try:raw=make_excel(snap,days)
+                except ExcelBusy:
+                    reply(h,503,{'error':'Exportacion en curso; reintente'});return True
+            else:
+                doc,csv=make_outputs(snap['rows'],snap['start_ms'],snap['end_ms'],days,'Respaldo SQLite del ultimo historico exitoso. No es telemetria en vivo.')
+                raw=doc if ext=='html' else csv
+            h.send_response(200);cors(h);h.send_header('Content-Type',{'html':'text/html; charset=utf-8','csv':'text/csv; charset=utf-8','xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}[ext]);h.send_header('Cache-Control','no-store');h.send_header('X-Content-Type-Options','nosniff')
+            if ext in ('csv','xlsx'):h.send_header('Content-Disposition',f'attachment; filename="historico_{days}d.{ext}"')
             h.send_header('Content-Length',str(len(raw)));h.end_headers();h.wfile.write(raw)
         except (BrokenPipeError,ConnectionResetError):pass
         except Exception:reply(h,503,{'error':'Informe no disponible'})

@@ -3,3 +3,4 @@ botocore
 requests
 websocket-client
 tzdata
+XlsxWriter==3.2.9
