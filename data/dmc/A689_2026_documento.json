@@ -1,0 +1,59 @@
+{
+  "codigo": "A689/2026",
+  "tipo": "Aviso",
+  "titulo": "Viento Normal a Moderado en Litoral de la Provincia del Huasco",
+  "fenomeno": "Viento",
+  "emisionTexto": "Martes 15 de diciembre del 2026 a las 15:07 hrs.",
+  "condicionSinoptica": "Jet costero",
+  "desde": "la tarde del viernes 18 de diciembre del 2026",
+  "hasta": "la noche del domingo 20 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Litoral de la Provincia del Huasco",
+  "tablaTitulo": "Intensidad estimada del Viento en Km/h",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Área"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "viernes 18"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "sábado 19"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 20"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Litoral de la Provincia del Huasco"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "40 - 60"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "40 - 60"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "40 - 60"
+      }
+    ]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "codigo": "A688-1/2026",
+  "tipo": "Aviso",
+  "titulo": "Probables Tormentas Eléctricas en zonas de la región de Aysén",
+  "fenomeno": "Tormentas Eléctricas",
+  "emisionTexto": "Martes 15 de diciembre del 2026 a las 15:35 hrs.",
+  "condicionSinoptica": "Inestabilidad atmosférica",
+  "desde": "la tarde del miércoles 16 de diciembre del 2026",
+  "hasta": "la noche del miércoles 16 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Aysén (Insular Norte, Litoral Interior Norte, Cordillera Austral Norte, Insular Sur, Cordillera Austral Sur)",
+  "tablaTitulo": "",
+  "tablaFilas": []
+}

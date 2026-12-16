@@ -1,0 +1,14 @@
+{
+  "codigo": "A687/2026",
+  "tipo": "Aviso",
+  "titulo": "Probables Tormentas Eléctricas en zonas de la región de Magallanes",
+  "fenomeno": "Tormentas Eléctricas",
+  "emisionTexto": "Martes 15 de diciembre del 2026 a las 10:42 hrs.",
+  "condicionSinoptica": "Inestabilidad atmosférica",
+  "desde": "la mañana del miércoles 16 de diciembre del 2026",
+  "hasta": "la noche del miércoles 16 de diciembre del 2026",
+  "observacion": "Probabilidad de precipitaciones fuertes en un corto período de tiempo",
+  "textoZonaAfecta": "Magallanes (Cordillera Austral Norte, Insular Norte, Pampa Patagonica Norte)",
+  "tablaTitulo": "",
+  "tablaFilas": []
+}
