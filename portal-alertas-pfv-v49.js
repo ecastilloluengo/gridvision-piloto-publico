@@ -111,6 +111,8 @@
     if (PLANTAS[id].tipo === 'santa') return santaVigencia(datos, ahora);
 
     if (id === 'lo-aguirre') {
+      const alarmas = window.GVSolaxAlarmas?.leer(datos, ahora);
+      if (alarmas?.cantidad > 0) return alarmas.vence;
 
       const equipos = Array.isArray(datos?.inversores)
         ? datos.inversores : [];
@@ -142,9 +144,9 @@
         return Math.min(...fallas.map(e => e.vence));
       }
 
-      if (!lecturas.every(e => e.valida)) return 0;
+      if (!alarmas || !lecturas.every(e => e.valida)) return 0;
 
-      return Math.min(...lecturas.map(e => e.vence));
+      return Math.min(alarmas.vence, ...lecturas.map(e => e.vence));
     }
 
     const fecha = Date.parse(datos?.actualizado_en);
@@ -171,6 +173,10 @@
   function evaluar(id, datos) {
     const planta = PLANTAS[id];
     if (planta.tipo === 'santa') return santaCondicion(datos);
+    if (planta.tipo === 'solax') {
+      const alarmas = window.GVSolaxAlarmas?.leer(datos);
+      if (alarmas?.cantidad > 0) return {firma:alarmas.firma, texto:alarmas.texto, nivel:'aviso'};
+    }
     const equipos = Array.isArray(datos?.inversores) ? datos.inversores : [];
     if (equipos.length < planta.cantidad) {
       return { firma: 'lista-incompleta', texto: 'Datos incompletos de los inversores. Revisar en fabricante.' };
@@ -257,6 +263,9 @@
         });
         const fallas = vigentes.filter(e => e.nivel === 'falla');
         if (fallas.length) return resultado('falla', `${fallas.length} inversor(es) con falla vigente. Revisar SolaX.`);
+        const alarmas = window.GVSolaxAlarmas?.leer(datos, ahora);
+        if (!alarmas) return resultado('sin-datos', 'Alarmas SolaX no verificadas. Revisar fabricante.');
+        if (alarmas.cantidad > 0) return {...resultado('aviso', alarmas.texto), firma:alarmas.firma};
         cantidad = vigentes.filter(e => numero(e.potencia_ac) !== null && String(e.potencia_ac).trim() !== '').length;
       } else {
         if (vigenciaAlarma(id, datos, ahora) <= ahora) return resultado('sin-datos', mensajeConexion);
@@ -423,13 +432,14 @@
     // La misma maquina de estados sirve para lecturas reales y simuladas.
     function confirmar(candidatosLocal, id, estado, leerEstado, guardarEstado, emitir) {
       const anterior = candidatosLocal[id];
-      const veces = anterior?.tipo === estado.tipo ? anterior.veces+1 : 1;
-      candidatosLocal[id] = {tipo:estado.tipo, veces};
-      if (veces < 2) return;
+      const identidad = estado.firma || estado.tipo;
+      const veces = anterior?.tipo === identidad ? anterior.veces+1 : 1;
+      candidatosLocal[id] = {tipo:identidad, veces};
+      if (veces < (estado.firma ? 1 : 2)) return;
       const clave = 'estado:'+id;
       const previo = leerEstado(clave);
-      if (previo === estado.tipo) return;
-      guardarEstado(clave,estado.tipo);
+      if (previo === identidad) return;
+      guardarEstado(clave,identidad);
       if (estado.tipo !== 'normal' || previo !== null) emitir(id,estado);
     }
     function recibir(id, estado) {
@@ -594,6 +604,19 @@
     return {clasificar,recibir,montar:montarAvisos,conexion:()=>resultado('sin-datos',mensajeConexion)};
   })();
 
+  function confirmarCierreRealSolax(id, datos) {
+    if (id !== 'lo-aguirre') return;
+    const alarma = window.GVSolaxAlarmas?.leer(datos);
+    const e = estados[id];
+    if (!alarma || alarma.cantidad !== 0 || !e.activa.startsWith('solax-real:')) return;
+    // Cierre informado por el fabricante: no conservar una alarma como activa.
+    e.activa = '';
+    e.mensaje = '';
+    e.candidato = '';
+    e.repetidas = 0;
+    limpiarReconocimiento(id);
+  }
+
   function actualizarCondicion(id, condicion) {
     const e = estados[id];
     if (condicion) {
@@ -601,7 +624,8 @@
       if (e.candidato === condicion.firma) e.repetidas += 1;
       else { e.candidato = condicion.firma; e.repetidas = 1; }
       // Doble comprobación para no activar alarmas por transitorios.
-      if (e.repetidas >= 2) {
+      if (e.repetidas >= 2 || condicion.nivel === 'aviso') {
+        e.nivel = condicion.nivel || 'alarma';
         if (e.activa !== condicion.firma) {
           e.activa = condicion.firma;
           e.reconocidaSesion = null;
@@ -629,15 +653,20 @@
     const boton = contenedor.querySelector('.pfv-silenciar');
     // Una interrupcion del backend suspende el sonido, pero conserva visible
     // la ultima alarma como dato NO verificado hasta recuperar telemetria.
-    if (e.sinConexion || (PLANTAS[id].tipo === 'santa' && e.datoRecibido && !(e.vigenteHasta > Date.now()))) {
+    if (e.sinConexion || (['santa','solax'].includes(PLANTAS[id].tipo) && e.datoRecibido && !(e.vigenteHasta > Date.now()))) {
       contenedor.dataset.nivel = 'sin-conexion';
-      texto.textContent = e.activa
-        ? (PLANTAS[id].tipo === 'santa' ? 'Alarmas no verificadas. Última alerta NO verificada: ' : '⚠ Sin conexión. Revisar directamente la página del fabricante. Última alerta NO verificada: ') + e.mensaje
-        : (PLANTAS[id].tipo === 'santa' ? 'Alarmas no verificadas. Revisar FusionSolar.' : '⚠ Sin conexión. Revisar directamente la página del fabricante.');
+      if (PLANTAS[id].tipo === 'solax') {
+        const sinDatos = 'Alarmas o telemetría SolaX no verificables. Revisar SolaX Cloud.';
+        texto.textContent = e.activa ? sinDatos + ' Última alerta NO verificada: ' + e.mensaje : sinDatos;
+      } else {
+        texto.textContent = e.activa
+          ? (PLANTAS[id].tipo === 'santa' ? 'Alarmas no verificadas. Última alerta NO verificada: ' : '⚠ Sin conexión. Revisar directamente la página del fabricante. Última alerta NO verificada: ') + e.mensaje
+          : (PLANTAS[id].tipo === 'santa' ? 'Alarmas no verificadas. Revisar FusionSolar.' : '⚠ Sin conexión. Revisar directamente la página del fabricante.');
+      }
       boton.hidden = true;
     } else if (e.activa) {
       const silenciada = reconocida(id);
-      contenedor.dataset.nivel = silenciada ? 'reconocida' : 'alarma';
+      contenedor.dataset.nivel = silenciada ? 'reconocida' : (e.nivel === 'aviso' ? 'aviso' : 'alarma');
       texto.textContent = (silenciada ? '✓ Reconocida en este PC. ' : '🔔 ') + e.mensaje;
       boton.hidden = silenciada;
     } else {
@@ -686,6 +715,7 @@
 
       estado.sinConexion = 0;
       estado.datoRecibido = true;
+      confirmarCierreRealSolax(id, datos);
       actualizarCondicion(id, evaluar(id, datos));
     } catch (error) {
       if (epoca !== epocaConexion) return;
@@ -725,7 +755,7 @@
     }
   }
   function comprobarSonido() {
-    for (const id of ['santa-leonides','santa-berta']) pintar(id);
+    for (const id of ['santa-leonides','santa-berta','lo-aguirre']) pintar(id);
     if (!navigator.onLine) return;
     if (Object.keys(PLANTAS).some(id =>
       estados[id].activa &&
@@ -792,6 +822,9 @@
     .solar-section-title .pfv-audio-toggle.activado{border-color:#9be000;color:#baf466}
     .pfv-alerta-integrada{margin-top:10px;border-radius:8px;border:1px solid #314f5c;background:rgba(12,43,56,.7);padding:8px 10px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between}
     .pfv-alerta-integrada[data-nivel="alarma"]{border-color:#ff6565;background:rgba(153,35,47,.24);box-shadow:inset 3px 0 #ff5d65}
+    .pfv-alerta-integrada[data-nivel="aviso"]{border-color:#f5b948;background:rgba(148,99,21,.19);box-shadow:inset 3px 0 #f5b948}
+    .pfv-alerta-integrada[data-nivel="aviso"] .pfv-aviso-texto{color:#ffe1a3}
+    .solar-card:has(.pfv-alerta-integrada[data-nivel="aviso"]){border-color:#f5b948}
     .pfv-alerta-integrada[data-nivel="reconocida"]{border-color:#f5b948;background:rgba(148,99,21,.13)}
     .pfv-alerta-integrada[data-nivel="sin-conexion"]{border-color:#f5b948;background:rgba(148,99,21,.13)}
     .pfv-aviso-texto{color:#bad0dc;font:600 11px/1.45 system-ui;flex:1 1 190px}
@@ -817,7 +850,7 @@
       const estado = estados[id];
 
       estado.sinConexion = 1;
-      if (PLANTAS[id].tipo !== 'santa') estado.activa = '';
+      if (!['santa','solax'].includes(PLANTAS[id].tipo)) estado.activa = '';
       estado.vigenteHasta = 0;
       estado.candidato = '';
       estado.repetidas = 0;

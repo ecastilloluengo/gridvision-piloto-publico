@@ -11,7 +11,8 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 BASE = 'https://openapi-eu.solaxcloud.com'
 TOKEN_PATH = '/openapi/auth/oauth/token'
-DATA_PATHS = frozenset(('/openapi/v2/device/realtime_data', '/openapi/v2/device/history_data'))
+ALARM_PATH = '/openapi/v2/alarm/page_alarm_info'
+DATA_PATHS = frozenset(('/openapi/v2/device/realtime_data', '/openapi/v2/device/history_data', ALARM_PATH))
 
 class SolaxError(Exception):
     def __init__(self, code):
@@ -104,5 +105,6 @@ class SolaxDeveloper:
                 raise SolaxError(10402)  # no automatic retry of this call
             if code != 10000:
                 raise SolaxError(code if type(code) is int else 'respuesta rechazada')
-            if not isinstance(doc.get('result'), list): raise SolaxError('formato de datos inesperado')
+            expected = dict if path == ALARM_PATH else list
+            if not isinstance(doc.get('result'), expected): raise SolaxError('formato de datos inesperado')
             return doc

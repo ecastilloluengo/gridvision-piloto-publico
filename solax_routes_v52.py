@@ -7,6 +7,8 @@ from solax_service_v52 import Service, SolaxDeveloper, HistoryStore
 
 _lock=threading.Lock()
 _service=None
+_developer=None
+_developer_lock=threading.Lock()
 PUBLIC_ORIGIN='https://ecastilloluengo.github.io'
 PUBLIC_HOST='gridvision-piloto-publico.onrender.com'
 
@@ -23,10 +25,18 @@ def cors(h):
         h.send_header('Access-Control-Expose-Headers','Content-Disposition')
 
 
+def developer():
+    # Autenticacion compartida, sin inicializar el almacen de historicos.
+    global _developer
+    with _developer_lock:
+        if _developer is None: _developer=SolaxDeveloper()
+        return _developer
+
+
 def service():
     global _service
     with _lock:
-        if _service is None:_service=Service(SolaxDeveloper(),HistoryStore(),public=public_enabled())
+        if _service is None:_service=Service(developer(),HistoryStore(),public=public_enabled())
         return _service
 
 def reply(h,status,body):

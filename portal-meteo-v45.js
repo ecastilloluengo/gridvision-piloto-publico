@@ -2113,6 +2113,12 @@ async function cargarClima(id, zona) {
             + ' | Energía según lecturas disponibles';
         }
       }
+      // La etiqueta tecnica no cambia potencia, energia, conteo ni captura offline.
+      const alarmasFabricante = window.GVSolaxAlarmas?.leer(datos);
+      if (estado === "OK") {
+        if (!alarmasFabricante) actualizarEstadoSolar(id, "ALARMAS N/V", "estado-espera");
+        else if (alarmasFabricante.cantidad > 0) actualizarEstadoSolar(id, "AVISO", "estado-espera");
+      }
 
     } catch (error) {
 

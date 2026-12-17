@@ -1860,6 +1860,13 @@ class GridVisionHandler(SimpleHTTPRequestHandler):
                 "inversores": inversores
             }
 
+            # Alarmas del fabricante, independientes de la telemetria.
+            # Cache RAM asincrona; no bloquear ni sustituir la generacion.
+            from solax_alarmas_v1 import alarmas_activas, unavailable
+            try:
+                respuesta["alarmas"] = alarmas_activas()
+            except Exception:
+                respuesta["alarmas"] = unavailable()
 
             self.send_response(200)
 

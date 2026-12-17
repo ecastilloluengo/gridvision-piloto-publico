@@ -1,0 +1,47 @@
+const assert = require('node:assert/strict');
+const {GVSolaxAlarmas: g} = require('../portal-solax-alarmas-v1.js');
+const now=1797524800000;
+const warning={nombre:'PBUS_FSW_OVP',codigo:'112',equipo:'INV 60 kW',inicio:'2026-12-17 12:51:30'};
+const datos=(muestra, cantidad=muestra.length, consulta_ms=now)=>({alarmas:{verificadas:true,muestra,cantidad,consulta_ms,muestra_completa:cantidad===muestra.length}});
+assert.equal(g.leer(datos([]),now).cantidad,0);
+assert.equal(g.leer(datos([warning]),now).cantidad,1);
+assert.match(g.leer(datos([warning]),now).texto,/PBUS_FSW_OVP \(112\)/);
+assert.match(g.leer(datos([warning],12),now).texto,/12 alarma/);
+assert.equal(g.leer(datos([],1),now),null);
+assert.equal(g.leer(datos([],0,now-180000),now),null);
+assert.equal(g.leer({alarmas:{verificadas:false}},now),null);
+assert.notEqual(g.leer(datos([warning]),now).firma,g.leer(datos([{...warning,inicio:'2026-12-17 15:00:00'}]),now).firma);
+console.log('8 comprobaciones JS correctas');
+
+// Ejecutar las funciones reales del controlador de avisos, sin iniciar red ni UI.
+const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path');
+let source = fs.readFileSync(path.join(__dirname,'../portal-alertas-pfv-v49.js'),'utf8');
+const anchor = "  const css = document.createElement('style');\n  css.textContent =";
+assert.equal(source.split(anchor).length,2);
+source = source.replace(anchor, "  globalThis.testAPI = {evaluar,vigenciaAlarma,clasificar:avisoPFV.clasificar,actualizarCondicion,confirmarCierreRealSolax,estados,pintar}; return;\n" + anchor);
+class FakeDate extends Date { static now(){return now;} }
+const strip={dataset:{},texto:{},boton:{},querySelector(k){return k==='.pfv-aviso-texto'?this.texto:this.boton;}};
+const sandbox={URL,location:{href:'http://localhost/portal.html',hostname:'localhost',origin:'http://localhost'},window:{addEventListener(){},GVSolaxAlarmas:{leer:(d,t=now)=>g.leer(d,t)}},Date:FakeDate,navigator:{onLine:true},document:{getElementById(){return strip;}},localStorage:{getItem(){return null;},removeItem(){},setItem(){}},console};
+vm.runInNewContext(source,sandbox,{filename:'portal-alertas-pfv-v49.js'});
+const t=sandbox.testAPI;
+const online={inversores:[1,2,3].map(n=>({nombre:'inv'+n,ultimo_dato:new Date(now).toISOString(),nivel:'ok',potencia_ac:29000,potencia_nominal_kw:60}))};
+const good={...online,...datos([])};
+const withAlarm={...online,...datos([warning])};
+assert.equal(t.clasificar('lo-aguirre',good,now).tipo,'normal');
+assert.equal(t.clasificar('lo-aguirre',withAlarm,now).tipo,'aviso');
+assert.equal(t.clasificar('lo-aguirre',online,now).tipo,'sin-datos');
+assert.equal(t.vigenciaAlarma('lo-aguirre',online,now),0);
+assert.equal(t.vigenciaAlarma('lo-aguirre',withAlarm,now),now+180000);
+assert.equal(t.clasificar('lo-aguirre',{...datos([warning]),inversores:[]},now).tipo,'aviso');
+const real=t.evaluar('lo-aguirre',withAlarm);
+const state=t.estados['lo-aguirre'];state.datoRecibido=true;state.vigenteHasta=now+180000;
+t.actualizarCondicion('lo-aguirre',real);
+assert.equal(strip.dataset.nivel,'aviso');
+assert.match(strip.texto.textContent,/PBUS_FSW_OVP/);
+t.confirmarCierreRealSolax('lo-aguirre',online);
+assert.ok(state.activa);
+t.confirmarCierreRealSolax('lo-aguirre',good);
+t.actualizarCondicion('lo-aguirre',t.evaluar('lo-aguirre',good));
+assert.equal(strip.dataset.nivel,'normal');
+assert.equal(t.evaluar('lo-aguirre',good),null);
+console.log('Integración: modo normal, aviso, cierre, fuente no verificable y vigencia correctos');
