@@ -1,8 +1,8 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-16 11:56",
+  "catalogoActualizadoEn": "2026-12-16 19:45",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-16T17:13:47+00:00",
+  "ultimaConsultaExitosa": "2026-12-17T00:03:48+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
@@ -25,26 +25,27 @@
       "archivoDocumento": "data/dmc/A689_2026_documento.json"
     },
     {
-      "codigo": "A691/2026",
+      "codigo": "A691-1/2026",
       "tipo": "Aviso",
       "fenomeno": "Precipitaciones",
-      "titulo": "Precipitaciones Normales a Moderadas en corto periodo de tiempo en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
+      "titulo": "Precipitaciones Normales a Moderadas en corto periodo de tiempo en zonas desde la región del Biobío a la región de Los Lagos",
       "desdeTexto": "la mañana del jueves 17 de diciembre del 2026",
       "hastaTexto": "la tarde del jueves 17 de diciembre del 2026",
       "fechaInicioDia": "2026-12-17",
       "fechaFinDia": "2026-12-17",
-      "fechaEmision": "2026-12-16T11:51:00-03:00",
+      "fechaEmision": "2026-12-16T18:46:00-03:00",
       "regiones": [
+        "Biobío",
         "La Araucanía",
         "Los Lagos",
         "Los Ríos"
       ],
-      "numeroPoligonos": 6,
-      "archivoGeojson": "data/dmc/A691_2026.geojson",
-      "archivoCobertura": "data/dmc/A691_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A691_2026_impactos.json",
+      "numeroPoligonos": 7,
+      "archivoGeojson": "data/dmc/A691-1_2026.geojson",
+      "archivoCobertura": "data/dmc/A691-1_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A691-1_2026_impactos.json",
       "observacion": "",
-      "archivoDocumento": "data/dmc/A691_2026_documento.json"
+      "archivoDocumento": "data/dmc/A691-1_2026_documento.json"
     },
     {
       "codigo": "A684-4/2026",
@@ -94,27 +95,6 @@
       "archivoDocumento": "data/dmc/A690_2026_documento.json"
     },
     {
-      "codigo": "AA209/2026",
-      "tipo": "Alerta",
-      "fenomeno": "Altas Temperaturas",
-      "titulo": "Evento de Altas Temperaturas Extremas en pampa de las regiones de Tarapacá y Antofagasta",
-      "desdeTexto": "la tarde del miércoles 16 de diciembre del 2026",
-      "hastaTexto": "la noche del miércoles 16 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-16",
-      "fechaFinDia": "2026-12-16",
-      "fechaEmision": "2026-12-16T11:49:00-03:00",
-      "regiones": [
-        "Antofagasta",
-        "Tarapacá"
-      ],
-      "numeroPoligonos": 2,
-      "archivoGeojson": "data/dmc/AA209_2026.geojson",
-      "archivoCobertura": "data/dmc/AA209_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/AA209_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/AA209_2026_documento.json"
-    },
-    {
       "codigo": "A688-1/2026",
       "tipo": "Aviso",
       "fenomeno": "Tormentas Eléctricas",
@@ -153,27 +133,7 @@
       "archivoImpactos": "data/dmc/A687_2026_impactos.json",
       "observacion": "Probabilidad de precipitaciones fuertes en un corto período de tiempo",
       "archivoDocumento": "data/dmc/A687_2026_documento.json"
-    },
-    {
-      "codigo": "A683/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Precipitaciones",
-      "titulo": "Precipitaciones Normales a Moderadas en zonas de la región de Magallanes",
-      "desdeTexto": "la mañana del lunes 14 de diciembre del 2026",
-      "hastaTexto": "la mañana del miércoles 16 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-14",
-      "fechaFinDia": "2026-12-16",
-      "fechaEmision": "2026-12-12T15:25:00-03:00",
-      "regiones": [
-        "Magallanes"
-      ],
-      "numeroPoligonos": 5,
-      "archivoGeojson": "data/dmc/A683_2026.geojson",
-      "archivoCobertura": "data/dmc/A683_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A683_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A683_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-16T14:13:47.572920-03:00"
+  "generadoEn": "2026-12-16T21:03:47.837311-03:00"
 }
