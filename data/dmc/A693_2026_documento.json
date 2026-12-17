@@ -1,0 +1,14 @@
+{
+  "codigo": "A693/2026",
+  "tipo": "Aviso",
+  "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de Ñuble y Biobío",
+  "fenomeno": "Tormentas Eléctricas",
+  "emisionTexto": "Jueves 17 de diciembre del 2026 a las 16:31 hrs.",
+  "condicionSinoptica": "Inestabilidad atmosférica",
+  "desde": "la tarde del jueves 17 de diciembre del 2026",
+  "hasta": "la noche del jueves 17 de diciembre del 2026",
+  "observacion": "Asociadas con Chubascos aislados",
+  "textoZonaAfecta": "Ñuble (Valle, Precordillera, Cordillera)\nBiobío (Valle, Precordillera, Cordillera)",
+  "tablaTitulo": "",
+  "tablaFilas": []
+}

@@ -1,11 +1,34 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-17 06:58",
+  "catalogoActualizadoEn": "2026-12-17 16:36",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-17T13:35:16+00:00",
+  "ultimaConsultaExitosa": "2026-12-17T19:47:08+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
+    {
+      "codigo": "A684-5/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Altas Temperaturas en zonas desde la región de Antofagasta a la región de Valparaíso",
+      "desdeTexto": "la tarde del jueves 17 de diciembre del 2026",
+      "hastaTexto": "la tarde del domingo 20 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-17",
+      "fechaFinDia": "2026-12-20",
+      "fechaEmision": "2026-12-17T14:22:00-03:00",
+      "regiones": [
+        "Antofagasta",
+        "Atacama",
+        "Coquimbo",
+        "Valparaíso"
+      ],
+      "numeroPoligonos": 10,
+      "archivoGeojson": "data/dmc/A684-5_2026.geojson",
+      "archivoCobertura": "data/dmc/A684-5_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A684-5_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A684-5_2026_documento.json"
+    },
     {
       "codigo": "A689/2026",
       "tipo": "Aviso",
@@ -23,6 +46,47 @@
       "archivoImpactos": "data/dmc/A689_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A689_2026_documento.json"
+    },
+    {
+      "codigo": "A692/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de la región de Magallanes",
+      "desdeTexto": "la tarde del viernes 18 de diciembre del 2026",
+      "hastaTexto": "la noche del viernes 18 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-18",
+      "fechaFinDia": "2026-12-18",
+      "fechaEmision": "2026-12-17T14:22:00-03:00",
+      "regiones": [
+        "Magallanes"
+      ],
+      "numeroPoligonos": 2,
+      "archivoGeojson": "data/dmc/A692_2026.geojson",
+      "archivoCobertura": "data/dmc/A692_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A692_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A692_2026_documento.json"
+    },
+    {
+      "codigo": "A693/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de Ñuble y Biobío",
+      "desdeTexto": "la tarde del jueves 17 de diciembre del 2026",
+      "hastaTexto": "la noche del jueves 17 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-17",
+      "fechaFinDia": "2026-12-17",
+      "fechaEmision": "2026-12-17T16:31:00-03:00",
+      "regiones": [
+        "Biobío",
+        "Ñuble"
+      ],
+      "numeroPoligonos": 6,
+      "archivoGeojson": "data/dmc/A693_2026.geojson",
+      "archivoCobertura": "data/dmc/A693_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A693_2026_impactos.json",
+      "observacion": "Asociadas con Chubascos aislados",
+      "archivoDocumento": "data/dmc/A693_2026_documento.json"
     },
     {
       "codigo": "A691-2/2026",
@@ -48,31 +112,6 @@
       "archivoDocumento": "data/dmc/A691-2_2026_documento.json"
     },
     {
-      "codigo": "A684-4/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Altas Temperaturas",
-      "titulo": "Altas Temperaturas en zonas desde la región de Antofagasta a la región de O'Higgins",
-      "desdeTexto": "la tarde del miércoles 16 de diciembre del 2026",
-      "hastaTexto": "la tarde del jueves 17 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-16",
-      "fechaFinDia": "2026-12-17",
-      "fechaEmision": "2026-12-16T11:50:00-03:00",
-      "regiones": [
-        "Antofagasta",
-        "Atacama",
-        "Coquimbo",
-        "Metropolitana",
-        "O’Higgins",
-        "Valparaíso"
-      ],
-      "numeroPoligonos": 11,
-      "archivoGeojson": "data/dmc/A684-4_2026.geojson",
-      "archivoCobertura": "data/dmc/A684-4_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A684-4_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A684-4_2026_documento.json"
-    },
-    {
       "codigo": "A690/2026",
       "tipo": "Aviso",
       "fenomeno": "Tormentas Eléctricas",
@@ -95,5 +134,5 @@
       "archivoDocumento": "data/dmc/A690_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-17T10:02:50.881196-03:00"
+  "generadoEn": "2026-12-17T16:47:08.077791-03:00"
 }
