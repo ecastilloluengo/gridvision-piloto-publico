@@ -7,8 +7,7 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
+  actions: write
 
 concurrency:
   group: gridvision-vulcano-eav
@@ -16,15 +15,15 @@ concurrency:
 
 jobs:
   actualizar:
+    if: github.ref == 'refs/heads/main'
     runs-on: windows-latest
     timeout-minutes: 15
-    outputs:
-      cambios: ${{ steps.commit.outputs.cambios }}
     steps:
       - name: Obtener rama principal
         uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -100,25 +99,11 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Vulcano: actualizar niveles EAV oficiales'
-          git push origin HEAD:main
+          bash scripts/push_datos_pages.sh data/vulcano/estados_oficiales.json
           echo 'cambios=true' >> "$GITHUB_OUTPUT"
 
-  publicar:
-    needs: actualizar
-    if: needs.actualizar.outputs.cambios == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: '.'
-      - name: Publicar GridVision completo en GitHub Pages
-        id: pages
-        uses: actions/deploy-pages@v4
+      - name: Solicitar publicacion central
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run gridvision-publicador-pages.yml --repo "${{ github.repository }}" --ref main
