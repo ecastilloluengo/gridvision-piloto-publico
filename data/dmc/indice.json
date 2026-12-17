@@ -1,8 +1,8 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-16 19:45",
+  "catalogoActualizadoEn": "2026-12-17 00:33",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-17T00:03:48+00:00",
+  "ultimaConsultaExitosa": "2026-12-17T05:51:19+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
@@ -93,47 +93,7 @@
       "archivoImpactos": "data/dmc/A690_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A690_2026_documento.json"
-    },
-    {
-      "codigo": "A688-1/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas de la región de Aysén",
-      "desdeTexto": "la tarde del miércoles 16 de diciembre del 2026",
-      "hastaTexto": "la noche del miércoles 16 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-16",
-      "fechaFinDia": "2026-12-16",
-      "fechaEmision": "2026-12-15T15:35:00-03:00",
-      "regiones": [
-        "Aysén"
-      ],
-      "numeroPoligonos": 5,
-      "archivoGeojson": "data/dmc/A688-1_2026.geojson",
-      "archivoCobertura": "data/dmc/A688-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A688-1_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A688-1_2026_documento.json"
-    },
-    {
-      "codigo": "A687/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas de la región de Magallanes",
-      "desdeTexto": "la mañana del miércoles 16 de diciembre del 2026",
-      "hastaTexto": "la noche del miércoles 16 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-16",
-      "fechaFinDia": "2026-12-16",
-      "fechaEmision": "2026-12-15T10:42:00-03:00",
-      "regiones": [
-        "Magallanes"
-      ],
-      "numeroPoligonos": 3,
-      "archivoGeojson": "data/dmc/A687_2026.geojson",
-      "archivoCobertura": "data/dmc/A687_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A687_2026_impactos.json",
-      "observacion": "Probabilidad de precipitaciones fuertes en un corto período de tiempo",
-      "archivoDocumento": "data/dmc/A687_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-16T21:03:47.837311-03:00"
+  "generadoEn": "2026-12-17T02:51:19.759109-03:00"
 }
