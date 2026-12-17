@@ -1,0 +1,55 @@
+name: GridVision - Publicador unico Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Respaldo si una solicitud de dispatch falla. No despliega si la revision ya esta visible.
+    - cron: '12,42 * * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: gridvision-publicador-unico
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Descargar ultima version confirmada de main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Configurar Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validar las tres fuentes y comparar con Pages
+        id: preflight
+        run: python scripts/control_publicacion_pages.py preparar
+      - name: Configurar GitHub Pages
+        if: steps.preflight.outputs.publicar == 'true'
+        uses: actions/configure-pages@v6
+      - name: Empaquetar una version consolidada
+        if: steps.preflight.outputs.publicar == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: '.'
+      - name: Publicar GridVision
+        if: steps.preflight.outputs.publicar == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v5
+      - name: Confirmar los tres archivos visibles y la revision
+        if: steps.preflight.outputs.publicar == 'true'
+        run: python scripts/control_publicacion_pages.py verificar

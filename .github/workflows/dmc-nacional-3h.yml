@@ -1,9 +1,6 @@
 name: DMC nacional - marcha blanca cada 3 horas
 
 on:
-  # Publicar Pages en cambios manuales a main, sin sincronizar innecesariamente DMC.
-  push:
-    branches: [main]
   # 00:17, 03:17, 06:17... UTC. GitHub puede demorar el inicio.
   schedule:
     - cron: '17 */3 * * *'
@@ -11,25 +8,22 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
+  actions: write
 
 concurrency:
-  group: gridvision-publicacion-pages-dmc
+  group: gridvision-dmc-data
   cancel-in-progress: false
 
 jobs:
   sincronizar:
-    # Los push manuales solo publican Pages; los horarios y manuales sincronizan DMC.
-    if: github.event_name != 'push'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 35
-    outputs:
-      cambios: ${{ steps.cambios.outputs.cambios }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -73,29 +67,9 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'DMC: sincronizacion nacional validada cada 3 horas'
-          git push origin HEAD:main
+          bash scripts/push_datos_pages.sh data/dmc/
 
-  desplegar:
-    needs: sincronizar
-    # Permite desplegar en la prueba manual aunque la DMC no tenga nuevos avisos.
-    # Si sincronizar falla, no se publica nada.
-    if: ${{ always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || needs.sincronizar.outputs.cambios == 'true') && (needs.sincronizar.result == 'success' || needs.sincronizar.result == 'skipped') }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    environment:
-      name: github-pages
-      url: ${{ steps.publicacion.outputs.page_url }}
-    steps:
-      - name: Obtener ultima version confirmada de main
-        uses: actions/checkout@v4
-        with:
-          ref: main
-      - name: Preparar el sitio estatico existente de GridVision
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: '.'
-      - name: Publicar el sitio completo en GitHub Pages
-        id: publicacion
-        uses: actions/deploy-pages@v4
-      - name: Comprobar fecha DMC visible en el portal
-        run: python scripts/control_dmc_automatico.py verificar-web --raiz .
+      - name: Solicitar publicacion central
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run gridvision-publicador-pages.yml --repo "${{ github.repository }}" --ref main
