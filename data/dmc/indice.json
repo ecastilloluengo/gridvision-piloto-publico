@@ -1,8 +1,8 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-17 00:33",
+  "catalogoActualizadoEn": "2026-12-17 06:58",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-17T05:51:19+00:00",
+  "ultimaConsultaExitosa": "2026-12-17T13:02:51+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
@@ -25,7 +25,7 @@
       "archivoDocumento": "data/dmc/A689_2026_documento.json"
     },
     {
-      "codigo": "A691-1/2026",
+      "codigo": "A691-2/2026",
       "tipo": "Aviso",
       "fenomeno": "Precipitaciones",
       "titulo": "Precipitaciones Normales a Moderadas en corto periodo de tiempo en zonas desde la región del Biobío a la región de Los Lagos",
@@ -33,7 +33,7 @@
       "hastaTexto": "la tarde del jueves 17 de diciembre del 2026",
       "fechaInicioDia": "2026-12-17",
       "fechaFinDia": "2026-12-17",
-      "fechaEmision": "2026-12-16T18:46:00-03:00",
+      "fechaEmision": "2026-12-17T06:53:00-03:00",
       "regiones": [
         "Biobío",
         "La Araucanía",
@@ -41,11 +41,11 @@
         "Los Ríos"
       ],
       "numeroPoligonos": 7,
-      "archivoGeojson": "data/dmc/A691-1_2026.geojson",
-      "archivoCobertura": "data/dmc/A691-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A691-1_2026_impactos.json",
+      "archivoGeojson": "data/dmc/A691-2_2026.geojson",
+      "archivoCobertura": "data/dmc/A691-2_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A691-2_2026_impactos.json",
       "observacion": "",
-      "archivoDocumento": "data/dmc/A691-1_2026_documento.json"
+      "archivoDocumento": "data/dmc/A691-2_2026_documento.json"
     },
     {
       "codigo": "A684-4/2026",
@@ -95,5 +95,5 @@
       "archivoDocumento": "data/dmc/A690_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-17T02:51:19.759109-03:00"
+  "generadoEn": "2026-12-17T10:02:50.881196-03:00"
 }
