@@ -80,12 +80,13 @@ function paint(){
    available=data.available===true;if(!available){status.textContent=notice+'Sin respaldo SQLite para este período.';return;}
    status.textContent=notice+`Respaldo histórico · ${data.rows} registros · fin: ${date(data.end_ms)} · no es telemetría en vivo.`;
    const group=node('div','');group.className='gv-r4-links';
-   const a=node('a','Abrir informe histórico');a.href=backend+'/r7e-respaldo/'+days+'.html';a.target='_blank';a.rel='noopener noreferrer';
-   const d=node('a','Descargar CSV');d.href=backend+'/r7e-respaldo/'+days+'.csv';d.download='historico_'+days+'d.csv';const x=node('a','Descargar Excel');x.href=backend+'/r7e-respaldo/'+days+'.xlsx';x.download='historico_'+days+'d.xlsx';group.append(a,d,x);out.append(group);
-   const detail=node('details','');detail.append(node('summary','Ver gráficos dentro del portal'));detail.addEventListener('toggle',()=>{if(detail.open&&!detail.querySelector('iframe')){const f=document.createElement('iframe');f.src=a.href;f.title='Histórico SQLite';f.setAttribute('sandbox','');detail.append(f)}});out.append(detail);
+   const a=node('a','Abrir dashboard interactivo');a.href=backend+'/r7e-respaldo/'+days+'-dashboard.html';a.target='_blank';a.rel='noopener noreferrer';
+   const classic=node('a','Informe clásico');classic.href=backend+'/r7e-respaldo/'+days+'.html';classic.target='_blank';classic.rel='noopener noreferrer';
+   const d=node('a','Descargar CSV');d.href=backend+'/r7e-respaldo/'+days+'.csv';d.download='historico_'+days+'d.csv';const x=node('a','Descargar Excel');x.href=backend+'/r7e-respaldo/'+days+'.xlsx';x.download='historico_'+days+'d.xlsx';group.append(a,classic,d,x);out.append(group);
+   const detail=node('details','');detail.append(node('summary','Ver gráficos dentro del portal'));detail.addEventListener('toggle',()=>{if(detail.open&&!detail.querySelector('iframe')){const f=document.createElement('iframe');f.src=classic.href;f.title='Histórico SQLite';f.setAttribute('sandbox','');detail.append(f)}});out.append(detail);
   }catch(_){if(n===seq){known=false;status.textContent='Servidor no disponible. No se confirma una actualización.';}}finally{if(n===seq)run.disabled=!known||(!live&&!available);}
  }
- run.addEventListener('click',()=>{if(!known)return;if(live)check(true);else if(available)window.open(backend+'/r7e-respaldo/'+sel.value+'.html','_blank','noopener,noreferrer');});sel.addEventListener('change',()=>check());anchor.after(box);check();
+ run.addEventListener('click',()=>{if(!known)return;if(live)check(true);else if(available)window.open(backend+'/r7e-respaldo/'+sel.value+'-dashboard.html','_blank','noopener,noreferrer');});sel.addEventListener('change',()=>check());anchor.after(box);check();
 }
 window.addEventListener('gv:solax:lo-aguirre-actualizado',()=>queueMicrotask(paint));
 document.addEventListener('click',e=>{if(e.target instanceof Element&&e.target.closest('.gv-solax-v5-abrir'))queueMicrotask(paint);},true);

@@ -69,12 +69,16 @@ def handle(h,method):
             reply(h,403,{'error':'Origen no permitido'});return True
         if method!='GET':reply(h,405,{'error':'Metodo no permitido'});return True
         allowed={f'/r7e-respaldo/{d}.{ext}':(d,ext) for d in (1,7,30) for ext in ('html','csv','xlsx')}
+        allowed.update({f'/r7e-respaldo/{d}-dashboard.html':(d,'dashboard') for d in (1,7,30)})
         if path not in allowed:reply(h,404,{'error':'Ruta no disponible'});return True
         try:
             from solax_report_v52 import make_outputs
             days,ext=allowed[path];snap=service().store.load(days)
             if not snap:reply(h,404,{'error':'Sin respaldo'});return True
-            if ext=='xlsx':
+            if ext=='dashboard':
+                from solax_dashboard_v2 import dashboard_html
+                raw=dashboard_html(snap,days)
+            elif ext=='xlsx':
                 from solax_excel_v52 import make_excel, ExcelBusy
                 try:raw=make_excel(snap,days)
                 except ExcelBusy:
@@ -82,7 +86,8 @@ def handle(h,method):
             else:
                 doc,csv=make_outputs(snap['rows'],snap['start_ms'],snap['end_ms'],days,'Respaldo SQLite del ultimo historico exitoso. No es telemetria en vivo.')
                 raw=doc if ext=='html' else csv
-            h.send_response(200);cors(h);h.send_header('Content-Type',{'html':'text/html; charset=utf-8','csv':'text/csv; charset=utf-8','xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}[ext]);h.send_header('Cache-Control','no-store');h.send_header('X-Content-Type-Options','nosniff')
+            h.send_response(200);cors(h);h.send_header('Content-Type',{'dashboard':'text/html; charset=utf-8','html':'text/html; charset=utf-8','csv':'text/csv; charset=utf-8','xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}[ext]);h.send_header('Cache-Control','no-store');h.send_header('X-Content-Type-Options','nosniff')
+            if ext=='dashboard':h.send_header('Content-Security-Policy',"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
             if ext in ('csv','xlsx'):h.send_header('Content-Disposition',f'attachment; filename="historico_{days}d.{ext}"')
             h.send_header('Content-Length',str(len(raw)));h.end_headers();h.wfile.write(raw)
         except (BrokenPipeError,ConnectionResetError):pass
