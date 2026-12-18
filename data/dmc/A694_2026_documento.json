@@ -1,0 +1,14 @@
+{
+  "codigo": "A694/2026",
+  "tipo": "Aviso",
+  "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de Los Ríos, Los Lagos y Aysén",
+  "fenomeno": "Tormentas Eléctricas",
+  "emisionTexto": "Viernes 18 de diciembre del 2026 a las 13:32 hrs.",
+  "condicionSinoptica": "Inestabilidad atmosférica",
+  "desde": "la tarde del viernes 18 de diciembre del 2026",
+  "hasta": "la noche del viernes 18 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Los Ríos (Precordillera)\nLos Lagos (Valle, Precordillera, Litoral Interior)\nAysén (Patagonia Subandina Norte, Insular Sur, Cordillera Austral Sur, Patagonia Subandina Sur)",
+  "tablaTitulo": "",
+  "tablaFilas": []
+}
