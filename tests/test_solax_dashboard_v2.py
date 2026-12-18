@@ -53,8 +53,13 @@ class DashboardTests(unittest.TestCase):
         for name in ('temp','power','metric','scatter'):
             self.assertIn(f'id="{name}-tools"',data)
             self.assertIn(f'id="{name}-scope"',data)
+            self.assertIn(f'id="{name}-article"',data)
+            self.assertIn(f'id="{name}-home"',data)
         self.assertIn('id="print-pdf"',data);self.assertIn('@media print',data)
         self.assertIn('beforeprint',data)
+        for name in ('visual-scale','chart-layout','compare-open','compare-dialog','compare-first','compare-second','compare-grid','compare-fullscreen'):
+            self.assertEqual(data.count(f'id="{name}"'),1)
+        self.assertIn('Dashboard histórico PFV V2.2',data)
         self.assertNotIn('@@',data)
 
     def test_routing_read_only_and_security(self):

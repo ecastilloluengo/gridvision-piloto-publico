@@ -23,7 +23,7 @@ const nullCtx=new Proxy({}, {get:(o,k)=>k in o?o[k]:(()=>{}),set:(o,k,v)=>(o[k]=
 class Element {
   constructor(tag='div',id=''){this.id=id;this.tag=tag;this.children=[];this.style={setProperty(k,v){this[k]=v;}};this.events={};this.checked=false;this.value='';this.hidden=false;this.canvas=tag==='canvas'&&canvasFactory?canvasFactory(1000,280):null;}
   set textContent(v){this._text=String(v);this.children=[];}get textContent(){return (this._text||'')+this.children.map(x=>x.textContent).join('');}
-  append(...els){this.children.push(...els);}replaceChildren(...els){this.children=els;this._text='';}setAttribute(k,v){this[k]=v;}addEventListener(k,f){(this.events[k]||=[]).push(f);}emit(k,e={}){for(const f of this.events[k]||[])f({target:this,preventDefault(){},...e});}
+  append(...els){for(const e of els){if(e.parentNode)e.parentNode.children=e.parentNode.children.filter(c=>c!==e);this.children.push(e);e.parentNode=this;}}replaceChildren(...els){for(const c of this.children)c.parentNode=null;this.children=[];this._text='';this.append(...els);}showModal(){this.open=true;}close(){this.open=false;this.emit('close');}focus(){this.focused=true;}setAttribute(k,v){this[k]=v;}addEventListener(k,f){(this.events[k]||=[]).push(f);}emit(k,e={}){for(const f of this.events[k]||[])f({target:this,preventDefault(){},...e});}
   getBoundingClientRect(){return {width:1000,height:280,left:0,top:0};}getContext(){return this.canvas?this.canvas.getContext('2d'):nullCtx;}set width(v){if(this.canvas)this.canvas.width=v;else this._w=v;}get width(){return this.canvas?.width||this._w;}set height(v){if(this.canvas)this.canvas.height=v;else this._h=v;}get height(){return this.canvas?.height||this._h;}setPointerCapture(){}
 }
 const template=fs.readFileSync(path.join(__dirname,'../solax_dashboard_v2.py'),'utf8');
@@ -31,7 +31,9 @@ const es=Object.fromEntries([...template.matchAll(/<([a-z]+)[^>]*\bid="([^"]+)"/
 const fixture=[];for(let i=0;i<3;i++)for(let j=0;j<48;j++)fixture.push({...row(j*5,30+j*.45+i,j+1),eq:i,acVoltage1:230+j*.01,acCurrent2:j/3});
 es['gv-dashboard-data'].textContent=JSON.stringify({start:t,end:t+86400000,interval:5,days:1,zone:'America/Santiago',completed:t+86400000,rows:fixture,counters:{sin_fecha:0,fuera_intervalo:0,duplicados_conflictivos:0}});
 es.metric.value='acVoltage1';es['scatter-mode'].value='relative';const checks=[0,1,2].map(n=>Object.assign(new Element('input'),{value:String(n),checked:true}));
-const document={getElementById:id=>es[id],querySelectorAll:()=>checks,createElement:tag=>new Element(tag)};let pending=[],prints=0;const handlers={};const window={document,devicePixelRatio:1,requestAnimationFrame:f=>pending.push(f),addEventListener(k,f){handlers[k]=f;},print(){prints++;handlers.beforeprint();handlers.afterprint();}};
+for(const id of ['temp','power','metric','scatter'])es[id+'-home'].append(es[id+'-article']);
+es['compare-first'].value='temp';es['compare-second'].value='power';
+const document={documentElement:new Element('html'),getElementById:id=>es[id],querySelectorAll:()=>checks,createElement:tag=>new Element(tag),addEventListener(){}};let pending=[],prints=0;const handlers={};const window={document,devicePixelRatio:1,requestAnimationFrame:f=>pending.push(f),addEventListener(k,f){handlers[k]=f;},print(){prints++;handlers.beforeprint();handlers.afterprint();}};
 function flush(){const draws=pending;pending=[];draws.forEach(f=>f());}
 vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../solax_dashboard_v2.js'),'utf8'),{window,Intl,console});flush();
 const control=(plot,index)=>es[plot+'-tools'].children[1].children[index+1];const localCheck=(plot,index)=>es[plot+'-tools'].children[0].children[index+1].children[0];
@@ -47,7 +49,34 @@ localCheck('scatter',2).checked=false;localCheck('scatter',2).emit('change');flu
 control('scatter',0).emit('click');flush();assert.match(es['scatter-scope'].textContent,/Ejes:/);control('scatter',2).emit('click');flush();assert.doesNotMatch(es['scatter-scope'].textContent,/Ejes:/);
 es['temp-chart'].emit('pointermove',{clientX:108,clientY:80});flush();assert.equal(es['temp-readout'].children[1].children.length,2);assert.match(es['power-readout'].textContent,/INV 60 kW/);
 es.metric.value='acCurrent2';es.metric.emit('change');flush();assert.match(es['metric-title'].textContent,/Corriente L2/);
+// V2.2: resizing and moving the chart nodes must not touch data ranges or selections.
+control('power',0).emit('click');flush();
+const localBefore=es['power-scope'].textContent, tempBefore=es['temp-scope'].textContent;
+es['visual-scale'].value='1.5';es['visual-scale'].emit('change');flush();
+assert.equal(document.documentElement.style['--chart-scale'],'1.5');
+assert.equal(es['compare-scale'].value,'1.5');assert.equal(es['window-label'].textContent,globalTime);
+assert.equal(es['power-scope'].textContent,localBefore);assert.equal(es['temp-scope'].textContent,tempBefore);
+es['chart-layout'].value='single';es['chart-layout'].emit('change');flush();assert.match(es['trend-grid'].className,/single/);
+es['compare-open'].emit('click');flush();
+assert.equal(es['compare-dialog'].open,true);assert.deepEqual(es['compare-grid'].children.map(e=>e.id),['temp-article','power-article']);
+assert.equal(es['temp-home'].children.length,0);
+es['compare-scale'].value='0.75';es['compare-scale'].emit('change');flush();
+assert.equal(es['visual-scale'].value,'0.75');assert.equal(es['power-scope'].textContent,localBefore);
+es['compare-second'].value='scatter';es['compare-second'].emit('change');flush();
+assert.deepEqual(es['compare-grid'].children.map(e=>e.id),['temp-article','scatter-article']);
+assert.equal(es['power-home'].children[0],es['power-article']);
+es['compare-second'].value='temp';es['compare-second'].emit('change');flush();
+assert.equal(new Set(es['compare-grid'].children.map(e=>e.id)).size,2);
+es['compare-close'].emit('click');flush();
+assert.equal(es['compare-dialog'].open,false);
+for(const id of ['temp','power','metric','scatter'])assert.equal(es[id+'-home'].children[0],es[id+'-article']);
+assert.equal(es['power-scope'].textContent,localBefore);assert.equal(es['temp-scope'].textContent,tempBefore);
+control('power',5).emit('click');flush();assert.equal(es['compare-grid'].children[0],es['power-article']);assert.equal(es['compare-grid'].children.length,1);
+es['compare-dialog'].emit('cancel');flush();assert.equal(es['power-home'].children[0],es['power-article']);
+es['compare-open'].emit('click');flush();handlers.beforeprint();assert.equal(es['compare-dialog'].open,false);assert.equal(es['temp-home'].children[0],es['temp-article']);handlers.afterprint();flush();
 const filterBeforePrint=es['temp-scope'].textContent;es['print-pdf'].emit('click');flush();assert.equal(prints,1);assert.equal(es['temp-scope'].textContent,filterBeforePrint);
 es['reset'].emit('click');flush();assert.match(es['temp-scope'].textContent,/INV 60 kW/);assert.equal(es['corr-body'].children.length,3);assert.equal(es['window-label'].textContent,globalTime);
 if(canvasFactory&&process.env.GV_CHART_PNG)fs.writeFileSync(process.env.GV_CHART_PNG,es['temp-chart'].canvas.toBuffer('image/png'));
 console.log('Dashboard V2.1: controles independientes, filtros generales, zoom local, tarjetas, correlación y eventos de impresión OK');
+
+console.log('Dashboard V2.2: escala visual independiente, vista dual, ampliación individual, restauración y PDF OK');
