@@ -1,0 +1,502 @@
+{
+  "codigo": "A684-7/2026",
+  "tipo": "Aviso",
+  "titulo": "Altas Temperaturas en zonas desde la región de Antofagasta a la región de Valparaíso",
+  "fenomeno": "Altas Temperaturas",
+  "emisionTexto": "Viernes 18 de diciembre del 2026 a las 18:45 hrs.",
+  "condicionSinoptica": "Dorsal en altura",
+  "desde": "la tarde del sábado 19 de diciembre del 2026",
+  "hasta": "la tarde del martes 22 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Antofagasta (Litoral, Pampa, Precordillera Occidental, Precordillera Salar)\nAtacama (Litoral, Cordillera Costa y sectores de valles, Pampa, Precordillera)\nCoquimbo (Litoral, Cordillera Costa, Precordillera y valles precordilleranos)\nValparaíso (Litoral, Cordillera Costa)",
+  "tablaTitulo": "Valores estimados de temperatura en grados Celsius (°C)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 5,
+        "texto": "Región: Antofagasta"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "sábado 19"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 20"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 21"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 22"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Litoral"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "27-29"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Pampa"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "34-36"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "34-36"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Precordillera Occidental"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Precordillera Salar"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "32-34"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "33-35"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "33-35"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "33-35"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 5,
+        "texto": "Región: Atacama"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "sábado 19"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 20"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 21"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 22"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Litoral"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "26-28"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera Costa y sectores de valles"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "30-32"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "30-32"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Pampa"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "31-33"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "31-33"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Precordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "33-35"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "33-35"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "33-35"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "33-35"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 5,
+        "texto": "Región: Coquimbo"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "sábado 19"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 20"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 21"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 22"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Litoral"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "22-24"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera Costa"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "29-31"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Precordillera y valles precordilleranos"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "31-33"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 5,
+        "texto": "Región: Valparaíso"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "sábado 19"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 20"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 21"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 22"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Litoral"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "23-25"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "23-25"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "23-25"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "23-25"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera Costa"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "32-34"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "32-34"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      }
+    ]
+  ]
+}

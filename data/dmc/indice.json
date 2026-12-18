@@ -1,33 +1,75 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-18 13:37",
+  "catalogoActualizadoEn": "2026-12-18 18:50",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-18T17:45:16+00:00",
+  "ultimaConsultaExitosa": "2026-12-18T22:05:50+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
     {
-      "codigo": "A684-5/2026",
+      "codigo": "A695/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de Arica y Parinacota, Tarapacá y Antofagasta",
+      "desdeTexto": "la tarde del domingo 20 de diciembre del 2026",
+      "hastaTexto": "la noche del miércoles 23 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-20",
+      "fechaFinDia": "2026-12-23",
+      "fechaEmision": "2026-12-18T14:56:00-03:00",
+      "regiones": [
+        "Antofagasta",
+        "Arica y Parinacota",
+        "Tarapacá"
+      ],
+      "numeroPoligonos": 5,
+      "archivoGeojson": "data/dmc/A695_2026.geojson",
+      "archivoCobertura": "data/dmc/A695_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A695_2026_impactos.json",
+      "observacion": "Preferentemente durante la tarde-noche, con precipitaciones aisladas",
+      "archivoDocumento": "data/dmc/A695_2026_documento.json"
+    },
+    {
+      "codigo": "A684-7/2026",
       "tipo": "Aviso",
       "fenomeno": "Altas Temperaturas",
       "titulo": "Altas Temperaturas en zonas desde la región de Antofagasta a la región de Valparaíso",
-      "desdeTexto": "la tarde del jueves 17 de diciembre del 2026",
-      "hastaTexto": "la tarde del domingo 20 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-17",
-      "fechaFinDia": "2026-12-20",
-      "fechaEmision": "2026-12-17T14:22:00-03:00",
+      "desdeTexto": "la tarde del sábado 19 de diciembre del 2026",
+      "hastaTexto": "la tarde del martes 22 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-19",
+      "fechaFinDia": "2026-12-22",
+      "fechaEmision": "2026-12-18T18:45:00-03:00",
       "regiones": [
         "Antofagasta",
         "Atacama",
         "Coquimbo",
         "Valparaíso"
       ],
-      "numeroPoligonos": 10,
-      "archivoGeojson": "data/dmc/A684-5_2026.geojson",
-      "archivoCobertura": "data/dmc/A684-5_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A684-5_2026_impactos.json",
+      "numeroPoligonos": 13,
+      "archivoGeojson": "data/dmc/A684-7_2026.geojson",
+      "archivoCobertura": "data/dmc/A684-7_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A684-7_2026_impactos.json",
       "observacion": "",
-      "archivoDocumento": "data/dmc/A684-5_2026_documento.json"
+      "archivoDocumento": "data/dmc/A684-7_2026_documento.json"
+    },
+    {
+      "codigo": "AA210/2026",
+      "tipo": "Alerta",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Evento de Altas Temperaturas Extremas en zonas de la región de Coquimbo",
+      "desdeTexto": "la tarde del sábado 19 de diciembre del 2026",
+      "hastaTexto": "la tarde del lunes 21 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-19",
+      "fechaFinDia": "2026-12-21",
+      "fechaEmision": "2026-12-18T14:41:00-03:00",
+      "regiones": [
+        "Coquimbo"
+      ],
+      "numeroPoligonos": 3,
+      "archivoGeojson": "data/dmc/AA210_2026.geojson",
+      "archivoCobertura": "data/dmc/AA210_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/AA210_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/AA210_2026_documento.json"
     },
     {
       "codigo": "A689/2026",
@@ -90,5 +132,5 @@
       "archivoDocumento": "data/dmc/A694_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-18T14:45:16.596056-03:00"
+  "generadoEn": "2026-12-18T19:05:49.943618-03:00"
 }
