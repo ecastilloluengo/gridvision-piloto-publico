@@ -1,0 +1,56 @@
+{
+  "codigo": "A698/2026",
+  "tipo": "Aviso",
+  "titulo": "Viento Normal a Moderado en litoral de la región de Atacama",
+  "fenomeno": "Viento",
+  "emisionTexto": "Sábado 19 de diciembre del 2026 a las 12:16 hrs.",
+  "condicionSinoptica": "Jet de bajo nivel",
+  "desde": "la mañana del domingo 20 de diciembre del 2026",
+  "hasta": "la tarde del lunes 21 de diciembre del 2026",
+  "observacion": "Probabilidad de tormentas de arena",
+  "textoZonaAfecta": "Atacama (Litoral)",
+  "tablaTitulo": "Intensidad estimada del Viento en Km/h",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 3,
+        "texto": "Región: Atacama"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 20"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 21"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Litoral"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "40-60"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25 -40 CON RÁFAGA DE 50"
+      }
+    ]
+  ]
+}

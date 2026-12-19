@@ -1,0 +1,289 @@
+{
+  "codigo": "A698/2026",
+  "criterio": "intersección geográfica",
+  "advertencia": "Área del aviso: exposición potencial, no impacto confirmado.",
+  "totales": {
+    "activos": 20,
+    "lineas": 14,
+    "netbilling": 0
+  },
+  "elementos": {
+    "activos": [
+      {
+        "id": "GV-03319",
+        "nombre": "122_TER HUASCO",
+        "categoria": "Central",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-01676",
+        "nombre": "1652_S/E TOTORALILLO (CAP CMP)",
+        "categoria": "Subestación",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-02437",
+        "nombre": "1658_PE CABO LEONES II",
+        "categoria": "Central",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-01701",
+        "nombre": "1699_S/E PLANTA DESALADORA Y BOMBEO N°1",
+        "categoria": "Subestación",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-01718",
+        "nombre": "1725_S/E CENTRAL CHAÑARES",
+        "categoria": "Subestación",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-01752",
+        "nombre": "1768_S/E NUEVA PELLETS",
+        "categoria": "Subestación",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-01773",
+        "nombre": "1792_S/E CENTRAL PARQUE EOLICO SAN JUAN",
+        "categoria": "Subestación",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-03042",
+        "nombre": "1975_PMGD PFV SANTA ELIZABETH",
+        "categoria": "Central",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-02455",
+        "nombre": "1995_PE ATACAMA",
+        "categoria": "Central",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-01982",
+        "nombre": "2055_S/E CENTRAL PARQUE EOLICO CABO LEONES I",
+        "categoria": "Subestación",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-02012",
+        "nombre": "2096_S/E SARCO",
+        "categoria": "Subestación",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-03203",
+        "nombre": "2219_PMGD PFV CE CALDERA",
+        "categoria": "Central",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-02101",
+        "nombre": "2228_S/E CABO LEONES II",
+        "categoria": "Subestación",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-02213",
+        "nombre": "2378_S/E IBERATACAMA",
+        "categoria": "Subestación",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-02419",
+        "nombre": "365_PE SAN JUAN",
+        "categoria": "Central",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-02425",
+        "nombre": "478_PE CABO LEONES",
+        "categoria": "Central",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-02427",
+        "nombre": "516_PE SARCO",
+        "categoria": "Central",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-01378",
+        "nombre": "617_S/E CALDERA",
+        "categoria": "Subestación",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-02436",
+        "nombre": "636_PE CABO LEONES III",
+        "categoria": "Central",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-01554",
+        "nombre": "882_S/E PELLETS",
+        "categoria": "Subestación",
+        "zonas": [
+          "03_litoral"
+        ]
+      }
+    ],
+    "lineas": [
+      {
+        "id": "GV-00230",
+        "nombre": "1279_MAITENCILLO - CENTRAL PARQUE EOLICO CABO LEONES I 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-00252",
+        "nombre": "1335_MAITENCILLO - SARCO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-00288",
+        "nombre": "1492_CERRO NEGRO - TOTORALILLO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-01027",
+        "nombre": "164_EL SALADO - CHANARAL 23KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-00404",
+        "nombre": "1836_CENTRAL CABO LEONES II – IBERATACAMA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-00405",
+        "nombre": "1837_IBERATACAMA - MAITENCILLO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-00072",
+        "nombre": "60_GUACOLDA - MAITENCILLO 220KV L1",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-00123",
+        "nombre": "701_GUACOLDA - MAITENCILLO 220KV L2",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-00561",
+        "nombre": "702_HUASCO - MAITENCILLO 110KV L1",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-00562",
+        "nombre": "703_HUASCO - MAITENCILLO 110KV L2",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-00572",
+        "nombre": "812_MANTO VERDE - PLANTA DESALADORA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-00584",
+        "nombre": "861_TRAVESIA - PUNTA PADRONES 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-00594",
+        "nombre": "882_GALLEGUILLOS - CALDERA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "03_litoral"
+        ]
+      },
+      {
+        "id": "GV-00151",
+        "nombre": "902_PUNTA COLORADA - PARQUE EOLICO SAN JUAN 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "03_litoral"
+        ]
+      }
+    ],
+    "netbilling": []
+  }
+}

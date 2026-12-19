@@ -1,0 +1,2779 @@
+{
+  "codigo": "AA210-1/2026",
+  "criterio": "intersección geográfica",
+  "advertencia": "Área del aviso: exposición potencial, no impacto confirmado.",
+  "totales": {
+    "activos": 240,
+    "lineas": 102,
+    "netbilling": 0
+  },
+  "elementos": {
+    "activos": [
+      {
+        "id": "GV-02251",
+        "nombre": "1098_TAP OFF ACHUPALLAS",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02253",
+        "nombre": "1106_TAP OFF QUINTAY",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02254",
+        "nombre": "1114_TAP OFF EL MANZANO (LITORAL)",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01648",
+        "nombre": "1122_S/E CODELCO VENTANAS 2",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01649",
+        "nombre": "1127_S/E SEAT EL SOL",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01650",
+        "nombre": "1128_S/E SER EL SALTO",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03275",
+        "nombre": "112_TER NUEVA VENTANAS",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01653",
+        "nombre": "1131_TAP OFF MAURO",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02400",
+        "nombre": "118_PE CANELA",
+        "categoria": "Central",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02512",
+        "nombre": "124_HP LOS MOLLES",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-03429",
+        "nombre": "126_TER QUINTERO",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03292",
+        "nombre": "12_TER PLACILLA",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03293",
+        "nombre": "13_TER QUINTAY",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03321",
+        "nombre": "140_TER EL PEÑON",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02257",
+        "nombre": "1552_TAP OFF CODELCO VENTANAS",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03327",
+        "nombre": "161_TER COLMITO",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03255",
+        "nombre": "1652_PMGD TER DOÑA JAVIERA",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01677",
+        "nombre": "1653_S/E CENTRAL SDGX01",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01689",
+        "nombre": "1673_S/E CENTRAL TALINAY ORIENTE",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02260",
+        "nombre": "1675_TAP OFF TALINAY",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03328",
+        "nombre": "167_TER LOS ESPINOS",
+        "categoria": "Central",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02832",
+        "nombre": "1687_PMGD PFV LAS ROJAS",
+        "categoria": "Central",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02833",
+        "nombre": "1688_PFV LA HUELLA",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01697",
+        "nombre": "1692_S/E BOSQUEMAR",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01699",
+        "nombre": "1697_S/E DON GOYO",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01700",
+        "nombre": "1698_S/E CENTRAL EL ARRAYAN",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-01702",
+        "nombre": "1700_S/E CENTRAL LA CEBADA",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02402",
+        "nombre": "170_PE TOTORAL",
+        "categoria": "Central",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02842",
+        "nombre": "1710_PMGD PFV LAS CHACRAS",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02846",
+        "nombre": "1718_PMGD PFV PULLALLI SOLAR",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01714",
+        "nombre": "1718_S/E CENTRAL PUNTA PALMERAS",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02849",
+        "nombre": "1721_PMGD PFV LLANOS DE POTROSO",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02854",
+        "nombre": "1727_PMGD PFV UTFSM VALPARAISO VALDES",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02855",
+        "nombre": "1728_PMGD PFV UTFSM VIÑA DEL MAR",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02866",
+        "nombre": "1739_PMGD PFV LA CHIMBA BIS",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01746",
+        "nombre": "1762_S/E MINERA DAYTON",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03388",
+        "nombre": "1767_PMGD TER EL FARO",
+        "categoria": "Central",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-01759",
+        "nombre": "1776_S/E CENTRAL LA SILLA",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02895",
+        "nombre": "1783_PMGD PFV COCINILLAS",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02896",
+        "nombre": "1784_PMGD PFV CANELILLO",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01776",
+        "nombre": "1795_S/E NUEVA PAN DE AZUCAR",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02903",
+        "nombre": "1797_PMGD PFV PITRA",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02917",
+        "nombre": "1816_PMGD PFV EL SALITRAL",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02919",
+        "nombre": "1818_PMGD PFV PARQUE SOLAR OVALLE NORTE",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02927",
+        "nombre": "1831_PMGD PFV LAS MAJADAS",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-03330",
+        "nombre": "183_TER OLIVOS",
+        "categoria": "Central",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02946",
+        "nombre": "1853_PFV CARACAS II",
+        "categoria": "Central",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02950",
+        "nombre": "1858_PMGD PFV PRETTY FIELD",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02990",
+        "nombre": "1912_PMGD PFV FLORENCIA SOLAR",
+        "categoria": "Central",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02994",
+        "nombre": "1916_PMGD PFV GRANATE",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02997",
+        "nombre": "1919_PMGD PFV RECOLETA",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03002",
+        "nombre": "1927_PMGD PFV SANTA FRANCISCA",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-03015",
+        "nombre": "1943_PMGD PFV ANAKENA",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03016",
+        "nombre": "1945_PMGD PFV PASTRAN",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03017",
+        "nombre": "1946_PMGD PFV SUNHUNTER",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03018",
+        "nombre": "1947_PMGD PFV HUAQUELON",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03019",
+        "nombre": "1949_PMGD PFV GABRIELA",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-03020",
+        "nombre": "1950_PMGD PFV DON ENRIQUE",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03028",
+        "nombre": "1960_PMGD PFV FARDELA NEGRA",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03406",
+        "nombre": "1961_PMGD TER CENTRAL DE RESPALDO EGIDO",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03047",
+        "nombre": "1981_PMGD PFV CENTRAL LLIU LLIU (FOSTER)",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01951",
+        "nombre": "2004_S/E EL PELICANO",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01083",
+        "nombre": "200_S/E CENTRAL LAGUNA VERDE",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03084",
+        "nombre": "2028_PMGD PFV LITORAL SUNLIGHT",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03092",
+        "nombre": "2039_PMGD PFV LAS PALMAS DEL VERANO SOLAR",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03100",
+        "nombre": "2048_PMGD PFV SAMO BAJO",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01979",
+        "nombre": "2050_S/E ACONCAGUA TG",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01088",
+        "nombre": "206_S/E TORQUEMADA",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03120",
+        "nombre": "2073_PMGD PFV MAIKONO",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01999",
+        "nombre": "2079_S/E PUNTA SIERRA",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-01089",
+        "nombre": "207_S/E VENTANAS",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03123",
+        "nombre": "2082_PMGD PFV CONCON",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03127",
+        "nombre": "2086_PMGD PFV QUEBRADA DE TALCA",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03131",
+        "nombre": "2095_PFV EMILIA SOLAR",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03132",
+        "nombre": "2096_PMGD PFV SANTA LUCIA",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03134",
+        "nombre": "2098_PFV LUCAS SOLAR",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03135",
+        "nombre": "2099_PFV CHERCAN SOLAR",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01091",
+        "nombre": "210_S/E CENTRAL PUNTA COLORADA",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03144",
+        "nombre": "2113_PMGD PFV ORQUIDEA SOLAR",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02285",
+        "nombre": "2118_TAP OFF TORRE 54",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03154",
+        "nombre": "2128_PMGD PFV MAIMALICAN",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03155",
+        "nombre": "2129_PMGD PFV OLIVIER",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-03157",
+        "nombre": "2131_PMGD PFV OLIVIA",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-03158",
+        "nombre": "2132_PMGD PFV LOS NOGALES",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02038",
+        "nombre": "2132_S/E CENTRAL TALINAY PONIENTE",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03159",
+        "nombre": "2133_PMGD PFV EL GAVIOTIN",
+        "categoria": "Central",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-03163",
+        "nombre": "2139_PMGD PFV RIMINI",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02044",
+        "nombre": "2145_S/E CENTRAL COMBARBALA",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02045",
+        "nombre": "2146_S/E CENTRAL CHAGUAL",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02047",
+        "nombre": "2149_S/E EL BATO",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03168",
+        "nombre": "2150_PMGD PFV SOFIA",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-03169",
+        "nombre": "2151_PMGD PFV SOY SOLAR",
+        "categoria": "Central",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-03172",
+        "nombre": "2159_PMGD PFV SIETE COLORES",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02058",
+        "nombre": "2163_S/E CENTRAL LOS MOLLES",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02062",
+        "nombre": "2168_S/E CENTRAL NUEVA VENTANAS",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03181",
+        "nombre": "2178_PMGD PFV AXEL SOLAR",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03182",
+        "nombre": "2179_PMGD PFV LONCURA",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03185",
+        "nombre": "2183_PMGD PFV EL RAYADOR",
+        "categoria": "Central",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02073",
+        "nombre": "2187_S/E CENTRAL CAMPICHE",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02078",
+        "nombre": "2195_S/E C.R. LLANOS BLANCOS",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02079",
+        "nombre": "2196_S/E TAP OFF LLANOS BLANCOS",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03195",
+        "nombre": "2206_PMGD PFV LAS TAGUAS",
+        "categoria": "Central",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-03210",
+        "nombre": "2232_PMGD PFV PLAZA SUNLIGHT",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02403",
+        "nombre": "223_PE PUNTA COLORADA",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03212",
+        "nombre": "2242_PMGD PFV SGT CATAPILCO",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02128",
+        "nombre": "2261_S/E CENTRAL LA HUELLA",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03229",
+        "nombre": "2287_PMGD PFV PESARO SOLAR",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02149",
+        "nombre": "2289_S/E LA POLVORA",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02150",
+        "nombre": "2290_S/E LITORAL CENTRAL",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03295",
+        "nombre": "22_PMGD TER MONTE PATRIA",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02175",
+        "nombre": "2320_S/E PUCHUNCAVI",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02182",
+        "nombre": "2332_S/E LA RUCA",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02185",
+        "nombre": "2335_S/E CARACAS II",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02190",
+        "nombre": "2341_S/E EL CHACAY",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02203",
+        "nombre": "2360_S/E CGE1 MOVIL",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03277",
+        "nombre": "236_TER CAMPICHE",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02209",
+        "nombre": "2372_S/E MOVIL QUINTA REGION",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02211",
+        "nombre": "2376_S/E DAMASCAL",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02404",
+        "nombre": "238_PE TALINAY ORIENTE",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02644",
+        "nombre": "239_PFV SDGX01",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03296",
+        "nombre": "23_PMGD TER PUNITAQUI",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01120",
+        "nombre": "240_S/E NUEVA VENTANAS",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01134",
+        "nombre": "254_S/E SECCIONADORA CANELA",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-01136",
+        "nombre": "256_S/E CENTRAL QUINTERO",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01137",
+        "nombre": "257_S/E CENTRAL ELEVADORA CANELA II",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-01144",
+        "nombre": "267_S/E CENTRAL LAS PIEDRAS",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01148",
+        "nombre": "272_S/E CENTRAL MONTE REDONDO",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02407",
+        "nombre": "276_PE EL ARRAYAN",
+        "categoria": "Central",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02409",
+        "nombre": "282_PE PUNTA PALMERAS",
+        "categoria": "Central",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02411",
+        "nombre": "289_PE TALINAY PONIENTE",
+        "categoria": "Central",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-01161",
+        "nombre": "291_S/E CENTRAL COLMITO",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01164",
+        "nombre": "294_S/E CENTRAL LOS ESPINOS",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-01165",
+        "nombre": "295_S/E CENTRAL TOTORAL 1",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-01166",
+        "nombre": "296_S/E TOTORAL 2",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02653",
+        "nombre": "306_PMGD PFV PAMA",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02654",
+        "nombre": "307_PMGD PFV LOMAS COLORADAS",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02656",
+        "nombre": "309_PMGD PFV TAMBO REAL",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01179",
+        "nombre": "313_S/E CENTRAL LOS OLIVOS",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02492",
+        "nombre": "32_PMGD HP LA PALOMA",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02662",
+        "nombre": "333_PMGD PFV LUNA DEL NORTE",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02664",
+        "nombre": "339_PMGD PFV SOL DEL NORTE",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02667",
+        "nombre": "348_PFV LA SILLA",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01190",
+        "nombre": "352_S/E GUAYACAN",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02669",
+        "nombre": "353_PMGD PFV LA CHAPEANA",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02670",
+        "nombre": "354_PMGD PFV LAS MOLLACAS",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01193",
+        "nombre": "355_S/E EL ESPINO",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01194",
+        "nombre": "356_S/E EL PEÑON",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02673",
+        "nombre": "357_PMGD PFV LAGUNILLA",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01195",
+        "nombre": "357_S/E EL SAUCE",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03250",
+        "nombre": "358_PMGD TER EL MOLLE",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02677",
+        "nombre": "367_PMGD PFV BELLAVISTA",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01205",
+        "nombre": "367_S/E ILLAPEL",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01209",
+        "nombre": "371_S/E LAS COMPAÑIAS",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-01215",
+        "nombre": "377_S/E ANDACOLLO",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02494",
+        "nombre": "37_PMGD HP PUCLARO",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01228",
+        "nombre": "390_S/E CHOAPA",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-01233",
+        "nombre": "396_S/E COMBARBALA",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01235",
+        "nombre": "398_S/E CASAS VIEJAS",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01238",
+        "nombre": "401_S/E QUINQUIMO",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01240",
+        "nombre": "403_S/E SALAMANCA",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01243",
+        "nombre": "406_S/E SAN JOAQUIN (CGE)",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02689",
+        "nombre": "412_PMGD PFV CHUCHIÑI",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02690",
+        "nombre": "415_PMGD PFV EL DIVISADERO",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01256",
+        "nombre": "419_S/E VICUÑA",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01258",
+        "nombre": "421_S/E OVALLE",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02693",
+        "nombre": "426_PFV EL PELICANO",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02695",
+        "nombre": "428_PMGD PFV ALTURAS DE OVALLE",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01267",
+        "nombre": "430_S/E MARQUESA",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01268",
+        "nombre": "431_S/E PUNITAQUI",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01269",
+        "nombre": "432_S/E MONTE PATRIA",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02707",
+        "nombre": "459_PMGD PFV CUZ CUZ",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01293",
+        "nombre": "475_S/E QUEREO",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-03448",
+        "nombre": "476_TER ACONCAGUA",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01297",
+        "nombre": "479_S/E MARGA MARGA",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01300",
+        "nombre": "487_S/E MARBELLA",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01303",
+        "nombre": "491_S/E SAN JUAN",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-03357",
+        "nombre": "507_PMGD TER LIPIGAS CONCON",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03359",
+        "nombre": "523_PMGD TER CONCHALI",
+        "categoria": "Central",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02428",
+        "nombre": "531_PE PUNTA SIERRA",
+        "categoria": "Central",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02739",
+        "nombre": "534_PMGD PFV AMPARO DEL SOL",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02747",
+        "nombre": "554_PMGD PFV TALHUEN",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03365",
+        "nombre": "561_PMGD TER RAMADILLA",
+        "categoria": "Central",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-03367",
+        "nombre": "567_TER COMBARBALA",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03368",
+        "nombre": "568_TER CHAGUAL",
+        "categoria": "Central",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-01354",
+        "nombre": "578_S/E LOS MOLLES",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01355",
+        "nombre": "579_S/E LOS VILOS",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-01357",
+        "nombre": "581_S/E PAN DE AZUCAR",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02228",
+        "nombre": "588_TAP OFF ROMERAL",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02768",
+        "nombre": "589_PMGD PFV PUNTA BAJA SOLAR",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02774",
+        "nombre": "598_PMGD PFV ARIZTIA",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01371",
+        "nombre": "606_S/E PUNTA COLORADA",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02783",
+        "nombre": "608_PMGD PFV SANTA CLARA",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01374",
+        "nombre": "611_S/E LAS PALMAS",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02791",
+        "nombre": "625_PMGD PFV NORTE CHICO",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03378",
+        "nombre": "628_TER LLANOS BLANCOS",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02793",
+        "nombre": "630_PMGD PFV CHALINGA SOLAR",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02795",
+        "nombre": "632_PMGD PFV ILLAPEL 5X",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02802",
+        "nombre": "641_PMGD PFV CANESA SOLAR",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01402",
+        "nombre": "643_S/E LEYDA",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02807",
+        "nombre": "646_PMGD PFV JAURURO SOLAR",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03310",
+        "nombre": "67_PMGD TER CURAUMA",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01477",
+        "nombre": "774_S/E AGUA SANTA",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01478",
+        "nombre": "775_S/E ALGARROBO NORTE",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01483",
+        "nombre": "780_S/E CONCON",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01489",
+        "nombre": "787_S/E LOS PLACERES",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01490",
+        "nombre": "788_S/E MIRAFLORES",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01492",
+        "nombre": "790_S/E PLACILLA (CHILQUINTA)",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01493",
+        "nombre": "791_S/E PLAYA ANCHA",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01494",
+        "nombre": "792_S/E QUILPUE",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01495",
+        "nombre": "793_S/E QUINTAY",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01496",
+        "nombre": "794_S/E QUINTERO",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01497",
+        "nombre": "795_S/E REÑACA",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01500",
+        "nombre": "798_S/E SAN ANTONIO",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01503",
+        "nombre": "802_S/E SAN SEBASTIAN",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01505",
+        "nombre": "804_S/E VALPARAISO",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03314",
+        "nombre": "81_TER PUNTA COLORADA",
+        "categoria": "Central",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-02399",
+        "nombre": "83_PE CANELA II",
+        "categoria": "Central",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-01522",
+        "nombre": "845_S/E EL TOTORAL",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01523",
+        "nombre": "846_S/E LAS BALANDRAS",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01524",
+        "nombre": "847_S/E LAS PINATAS",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01525",
+        "nombre": "848_S/E SAN JERONIMO",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01557",
+        "nombre": "886_S/E ROMERAL (CMP)",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-03288",
+        "nombre": "8_TER CONCON",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01579",
+        "nombre": "915_S/E CODELCO VENTANAS 1",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01610",
+        "nombre": "949_S/E MAUCO",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01616",
+        "nombre": "956_S/E GNL QUINTERO",
+        "categoria": "Subestación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01628",
+        "nombre": "974_S/E LOS PIUQUENES",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01629",
+        "nombre": "975_S/E MAURO",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01630",
+        "nombre": "977_S/E MINERA TECK CDA 110 KV",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01631",
+        "nombre": "978_S/E MINERA TECK CDA 220 KV",
+        "categoria": "Subestación",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-03289",
+        "nombre": "9_TER EL TOTORAL",
+        "categoria": "Central",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-03241",
+        "nombre": "EXT_003_PSF CASAS BLANCAS",
+        "categoria": "Central",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02297",
+        "nombre": "LDT_009_TAP MONTE REDONDO",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-02300",
+        "nombre": "LDT_012_TAP LAS PINATAS",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02352",
+        "nombre": "TAP_65_TAP PLACERES",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02353",
+        "nombre": "TAP_66_TAP PLAYA ANCHA",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02354",
+        "nombre": "TAP_67_TAP QUILPUÉ",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02355",
+        "nombre": "TAP_69_TAP REÑACA",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02361",
+        "nombre": "TAPESP1_73_TAP SAN SEBASTIÁN C1",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-02362",
+        "nombre": "TAPESP2_73_TAP SAN SEBASTIÁN C2",
+        "categoria": "Conexión en derivación",
+        "zonas": [
+          "05_litoral"
+        ]
+      }
+    ],
+    "lineas": [
+      {
+        "id": "GV-00480",
+        "nombre": "103_CENTRAL LOS OLIVOS - CHOAPA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00482",
+        "nombre": "105_CENTRAL LAS PIEDRAS - EL PEÑON 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00080",
+        "nombre": "108_LOS ESPINOS - LOS VILOS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00483",
+        "nombre": "109_CENTRAL COLMITO - TORQUEMADA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00082",
+        "nombre": "113_LAS PALMAS - TOTORAL 2 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00756",
+        "nombre": "114_TOTORAL 1 - TOTORAL 2 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00084",
+        "nombre": "116_ELEVADORA CANELA II - LAS PALMAS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00227",
+        "nombre": "1271_PAN DE AZUCAR - NUEVA PAN DE AZUCAR 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00245",
+        "nombre": "1311_LA CEBADA - PUNTA SIERRA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00246",
+        "nombre": "1312_PUNTA SIERRA - LAS PALMAS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00256",
+        "nombre": "1353_DON GOYO - LA CEBADA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00284",
+        "nombre": "1484_C.R. LLANOS BLANCOS - S/E TAP OFF LLANOS BLANCOS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00290",
+        "nombre": "1494_S/E TAP OFF LLANOS BLANCOS - TAP OFF LLANOS BLANCOS (ESTRUCTURA N°77) 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00293",
+        "nombre": "1511_PUNTA COLORADA - TRES QUEBRADAS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00675",
+        "nombre": "1621_AGUA SANTA – LA POLVORA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00676",
+        "nombre": "1622_LA POLVORA – LAGUNA VERDE 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00677",
+        "nombre": "1623_PLAYA ANCHA – LA POLVORA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00678",
+        "nombre": "1624_VALPARAISO – LA POLVORA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00974",
+        "nombre": "1627_LITORAL CENTRAL - SAN ANTONIO 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00975",
+        "nombre": "1628_LITORAL CENTRAL - SAN JERONIMO 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00976",
+        "nombre": "1629_CASABLANCA - LITORAL CENTRAL 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00977",
+        "nombre": "1631_SAN JERONIMO - LAS BALANDRAS 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00992",
+        "nombre": "1700_OVALLE - PUNITAQUI 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00993",
+        "nombre": "1701_PUNITAQUI - EL SAUCE 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00994",
+        "nombre": "1702_EL SAUCE - COMBARBALA 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00995",
+        "nombre": "1703_ILLAPEL - COMBARBALA 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00694",
+        "nombre": "1705_VENTANAS - PUCHUNCAVI 110 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00695",
+        "nombre": "1706_PUCHUNCAVI - TORQUEMADA 110 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00696",
+        "nombre": "1738_EL PEÑON - LA RUCA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00697",
+        "nombre": "1739_LA RUCA - OVALLE 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01070",
+        "nombre": "1743_CARACAS II - CENTRAL CHAGUAL 23 KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00389",
+        "nombre": "1754_QUILLOTA - EL CHACAY 220kV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00698",
+        "nombre": "1760_PAJONALES - TAP PAJONALES 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-01072",
+        "nombre": "1761_CENTRAL LA SILLA - PAJONALES 23KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00704",
+        "nombre": "1814_INCAHUASI - LAS COMPAÑÍAS 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00400",
+        "nombre": "1829_NUEVA PAN DE AZUCAR - PUNTA COLORADA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00401",
+        "nombre": "1830_NUEVA MAITENCILLO - PUNTA COLORADA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00762",
+        "nombre": "183_LOS MOLLES - OVALLE 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00098",
+        "nombre": "185_LOS VILOS - LAS PALMAS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00707",
+        "nombre": "1871_TAP PLACERES - PLACERES 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00708",
+        "nombre": "1906_TAP QUILPUE - QUILPUE 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00100",
+        "nombre": "190_NOGALES - LOS VILOS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_litoral",
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01009",
+        "nombre": "1913_TAP SAN SEBASTIAN - SAN SEBASTIAN 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01010",
+        "nombre": "1913_TAP SAN SEBASTIAN - SAN SEBASTIAN 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01014",
+        "nombre": "1931_TAP LAS PINATAS - LAS PINATAS 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01015",
+        "nombre": "1932_TAP ALGARROBO - CASABLANCA 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01016",
+        "nombre": "1933_TAP QUINTAY - QUINTAY 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00488",
+        "nombre": "194_PAN DE AZUCAR - LAS COMPAÑIAS 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00101",
+        "nombre": "195_PAN DE AZUCAR - PUNTA COLORADA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00412",
+        "nombre": "1977_TAP MAURO - MAURO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00492",
+        "nombre": "283_CHOAPA - QUEREO 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00493",
+        "nombre": "284_CHOAPA - QUINQUIMO 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_litoral",
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00795",
+        "nombre": "299_EL PENON - ANDACOLLO 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00496",
+        "nombre": "300_EL PEÑON - MINERA TECK CDA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00497",
+        "nombre": "327_ILLAPEL - CHOAPA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00498",
+        "nombre": "328_ILLAPEL - SALAMANCA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00499",
+        "nombre": "354_MIRAFLORES - MARGA MARGA 110KV L1",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00500",
+        "nombre": "355_MIRAFLORES - MARGA MARGA 110KV L2",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00501",
+        "nombre": "358_OVALLE - ILLAPEL 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00816",
+        "nombre": "361_PAN DE AZUCAR - GUAYACAN 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00817",
+        "nombre": "363_PAN DE AZUCAR - MARQUESA 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00502",
+        "nombre": "364_PAN DE AZUCAR - EL PEÑON 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00503",
+        "nombre": "366_PAN DE AZUCAR - VICUÑA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_litoral",
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00504",
+        "nombre": "367_PAN DE AZUCAR - SAN JOAQUIN 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00506",
+        "nombre": "382_QUINQUIMO - CABILDO 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00507",
+        "nombre": "383_QUINQUIMO - MARBELLA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00509",
+        "nombre": "395_SAN PEDRO - VENTANAS 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00070",
+        "nombre": "41_NUEVA VENTANAS - NOGALES 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00071",
+        "nombre": "43_SAN LUIS - AGUA SANTA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00114",
+        "nombre": "444_PAN DE AZUCAR - MINERA TECK CDA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00515",
+        "nombre": "445_VICUÑA - BAÑOS DEL TORO 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00470",
+        "nombre": "47_SAN PEDRO - MIRAFLORES 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00472",
+        "nombre": "53_TORQUEMADA - MIRAFLORES 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00473",
+        "nombre": "55_VENTANAS - GNL QUINTERO 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00530",
+        "nombre": "564_TAP ACHUPALLAS - CONCON 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00531",
+        "nombre": "567_AGUA SANTA - MIRAFLORES 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00532",
+        "nombre": "569_AGUA SANTA - PLACILLA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00474",
+        "nombre": "56_VENTANAS - QUINTERO 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00533",
+        "nombre": "570_ALTO MELIPILLA - LEYDA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00475",
+        "nombre": "57_VENTANAS - TORQUEMADA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00535",
+        "nombre": "583_LEYDA - SAN ANTONIO 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00538",
+        "nombre": "615_TORQUEMADA - CONCON 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00548",
+        "nombre": "642_TORQUEMADA - MAUCO 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00560",
+        "nombre": "695_TAP CODELCO VENTANAS - CODELCO VENTANAS 1 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01040",
+        "nombre": "706_SEAT EL SOL - SER ES 44KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01041",
+        "nombre": "707_SEAT EL SOL - SER VA 44KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-01045",
+        "nombre": "772_TAP SDGX01 - SDGX01 23KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00134",
+        "nombre": "790_TAP TALINAY - TALINAY 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00571",
+        "nombre": "806_CONCON - BOSQUEMAR 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00138",
+        "nombre": "811_EL ARRAYAN - DON GOYO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00077",
+        "nombre": "83_CENTRAL QUINTERO - SAN LUIS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00580",
+        "nombre": "851_ALTO MELIPILLA - SAN ANTONIO 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00588",
+        "nombre": "876_CODELCO VENTANAS 1 - CODELCO VENTANAS 2 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00149",
+        "nombre": "891_LAS PALMAS - PUNTA PALMERAS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00151",
+        "nombre": "902_PUNTA COLORADA - PARQUE EOLICO SAN JUAN 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00041",
+        "nombre": "905_NUEVA MAITENCILLO - NUEVA PAN DE AZUCAR 500KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00042",
+        "nombre": "906_NUEVA PAN DE AZUCAR - POLPAICO 500KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_litoral",
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00157",
+        "nombre": "922_PAN DE AZUCAR - DON GOYO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_litoral"
+        ]
+      },
+      {
+        "id": "GV-00603",
+        "nombre": "953_MARBELLA - QUILLOTA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      },
+      {
+        "id": "GV-00158",
+        "nombre": "973_PUNTA COLORADA - DON HECTOR 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa"
+        ]
+      },
+      {
+        "id": "GV-00159",
+        "nombre": "974_EL PELICANO - DON HECTOR 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "04_cordillera_costa",
+          "04_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00605",
+        "nombre": "983_PEÑABLANCA - MIRAFLORES 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "05_litoral"
+        ]
+      }
+    ],
+    "netbilling": []
+  }
+}
