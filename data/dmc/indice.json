@@ -1,11 +1,34 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-19 12:44",
+  "catalogoActualizadoEn": "2026-12-19 17:51",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-19T19:08:39+00:00",
+  "ultimaConsultaExitosa": "2026-12-19T23:54:58+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
+    {
+      "codigo": "A684-9/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Altas Temperaturas en zonas desde la región de Antofagasta a la región de Valparaíso",
+      "desdeTexto": "la tarde del domingo 20 de diciembre del 2026",
+      "hastaTexto": "la tarde del miércoles 23 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-20",
+      "fechaFinDia": "2026-12-23",
+      "fechaEmision": "2026-12-19T17:46:00-03:00",
+      "regiones": [
+        "Antofagasta",
+        "Atacama",
+        "Coquimbo",
+        "Valparaíso"
+      ],
+      "numeroPoligonos": 9,
+      "archivoGeojson": "data/dmc/A684-9_2026.geojson",
+      "archivoCobertura": "data/dmc/A684-9_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A684-9_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A684-9_2026_documento.json"
+    },
     {
       "codigo": "A695/2026",
       "tipo": "Aviso",
@@ -29,27 +52,25 @@
       "archivoDocumento": "data/dmc/A695_2026_documento.json"
     },
     {
-      "codigo": "A684-8/2026",
-      "tipo": "Aviso",
+      "codigo": "AA211/2026",
+      "tipo": "Alerta",
       "fenomeno": "Altas Temperaturas",
-      "titulo": "Altas Temperaturas en zonas desde la región de Antofagasta a la región de Valparaíso",
-      "desdeTexto": "la tarde del sábado 19 de diciembre del 2026",
-      "hastaTexto": "la tarde del martes 22 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-19",
+      "titulo": "Evento de Altas Temperaturas Extremas en zonas de las regiones de Antofagasta y Atacama",
+      "desdeTexto": "la mañana del domingo 20 de diciembre del 2026",
+      "hastaTexto": "la noche del martes 22 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-20",
       "fechaFinDia": "2026-12-22",
-      "fechaEmision": "2026-12-19T12:39:00-03:00",
+      "fechaEmision": "2026-12-19T17:46:00-03:00",
       "regiones": [
         "Antofagasta",
-        "Atacama",
-        "Coquimbo",
-        "Valparaíso"
+        "Atacama"
       ],
-      "numeroPoligonos": 13,
-      "archivoGeojson": "data/dmc/A684-8_2026.geojson",
-      "archivoCobertura": "data/dmc/A684-8_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A684-8_2026_impactos.json",
+      "numeroPoligonos": 4,
+      "archivoGeojson": "data/dmc/AA211_2026.geojson",
+      "archivoCobertura": "data/dmc/AA211_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/AA211_2026_impactos.json",
       "observacion": "",
-      "archivoDocumento": "data/dmc/A684-8_2026_documento.json"
+      "archivoDocumento": "data/dmc/AA211_2026_documento.json"
     },
     {
       "codigo": "AA210-1/2026",
@@ -201,5 +222,5 @@
       "archivoDocumento": "data/dmc/A692-1_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-19T16:08:39.749202-03:00"
+  "generadoEn": "2026-12-19T20:54:58.533533-03:00"
 }
