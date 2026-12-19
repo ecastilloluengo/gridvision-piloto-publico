@@ -1,8 +1,8 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-18 18:50",
+  "catalogoActualizadoEn": "2026-12-18 23:39",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-18T22:05:50+00:00",
+  "ultimaConsultaExitosa": "2026-12-19T05:22:08+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
@@ -90,6 +90,26 @@
       "archivoDocumento": "data/dmc/A689_2026_documento.json"
     },
     {
+      "codigo": "A694-1/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de la región de Aysén",
+      "desdeTexto": "la noche del viernes 18 de diciembre del 2026",
+      "hastaTexto": "la mañana del sábado 19 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-18",
+      "fechaFinDia": "2026-12-19",
+      "fechaEmision": "2026-12-18T23:34:00-03:00",
+      "regiones": [
+        "Aysén"
+      ],
+      "numeroPoligonos": 4,
+      "archivoGeojson": "data/dmc/A694-1_2026.geojson",
+      "archivoCobertura": "data/dmc/A694-1_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A694-1_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A694-1_2026_documento.json"
+    },
+    {
       "codigo": "A692-1/2026",
       "tipo": "Aviso",
       "fenomeno": "Tormentas Eléctricas",
@@ -108,29 +128,7 @@
       "archivoImpactos": "data/dmc/A692-1_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A692-1_2026_documento.json"
-    },
-    {
-      "codigo": "A694/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de Los Ríos, Los Lagos y Aysén",
-      "desdeTexto": "la tarde del viernes 18 de diciembre del 2026",
-      "hastaTexto": "la noche del viernes 18 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-18",
-      "fechaFinDia": "2026-12-18",
-      "fechaEmision": "2026-12-18T13:32:00-03:00",
-      "regiones": [
-        "Aysén",
-        "Los Lagos",
-        "Los Ríos"
-      ],
-      "numeroPoligonos": 8,
-      "archivoGeojson": "data/dmc/A694_2026.geojson",
-      "archivoCobertura": "data/dmc/A694_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A694_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A694_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-18T19:05:49.943618-03:00"
+  "generadoEn": "2026-12-19T02:22:08.209659-03:00"
 }
