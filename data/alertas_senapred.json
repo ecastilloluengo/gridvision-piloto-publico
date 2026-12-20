@@ -1,11 +1,34 @@
 {
   "fuente": "SENAPRED",
   "sistema": "GridVision Chile",
-  "generadoEn": "2026-12-19T20:26:13.113937-03:00",
+  "generadoEn": "2026-12-19T23:18:26.798700-03:00",
   "diasConsulta": 60,
-  "totalAlertasSenapred": 14,
+  "totalAlertasSenapred": 15,
   "totalAlertasRelevantes": 3,
   "alertas": [
+    {
+      "id": "bc6c0009-678a-464a-b534-3531013c8f42",
+      "titulo": "Monitoreo Alerta Roja para la comuna de Puerto Montt por tornado",
+      "contenido": "<p><span style=\"color: rgb(0, 0, 0);font-size: 14px\"><strong>De acuerdo con la información proporcionada por la Dirección Meteorológica de Chile (DMC)</strong>, mediante su informe técnico de categorización del tornado en la comuna de Puerto Montt, se indica que el fenómeno ocurrió alrededor de las 14:20 hora local, afectando principalmente a los sectores de Puerta Sur y Mirasol, y revela un patrón de daños estructurales y arbóreos altamente consistente, concentrados en viviendas unifamiliares de madera y albañilería, las cuales experimentaron el levantamiento parcial de sus cubiertas y la pérdida focalizada de revestimientos de techo de zinc, esta caracterización de daños materiales, muestra que se concentraron principalmente en las inmediaciones de la calle Puerto Almeyda.&nbsp;&nbsp;</span></p><p style=\"text-align:justify\"><br></p><p style=\"text-align:justify\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">Esta estimación de daños estructurales es respaldada de manera cruzada por el análisis de la vegetación, donde se registró la fractura de ramas gruesas y el volcamiento desde la raíz de un gran árbol de madera dura en una plaza pública, por lo que el evento <strong>se clasifica oficialmente como un tornado de categoría EF1 </strong>(vientos estimados entre 138 y 177 km/ h).</span></p><p style=\"text-align:justify\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">Adicionalmente, de acuerdo con la información entregada por la Dirección Regional del SENAPRED Los Lagos, se registraron 2 viviendas destruidas, 7 con daño mayor y 72 con daño menor, además de 3 personas lesionadas. </span></p><p style=\"text-align:justify\"><br></p><p style=\"text-align:justify\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">En consideración a estos antecedentes, la Dirección Regional del SENAPRED Los Lagos <strong>mantiene la Alerta Roja por tornado para la comuna de Puerto Montt</strong>, que se mantiene vigente desde el 17 de diciembre de 2026 y hasta que las condiciones del evento así lo ameriten.</span></p><p style=\"text-align: justify\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\"><br></span></p><p style=\"text-align:justify\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">Ante la declaración de la alerta roja derivada de este evento, que implica potencialmente un riesgo e impacto alto la población, sus bienes, modos de vida e infraestructura crítica y medioambiente; la comunidad debe mantener la calma, acatar estrictamente las instrucciones emanadas de las autoridades y los organismos de respuesta, ejecutando si corresponde, los procesos de evacuación, llevando su kit de emergencia e incorporando a sus mascotas. </span></p><p style=\"text-align: justify\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\"><br></span></p><p style=\"text-align:justify\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">Asimismo, el SINAPRED, a partir de esta declaración, moviliza y despliega las capacidades operativas de respuesta, extremando las coordinaciones territoriales para el resguardo de la vida y seguridad de las personas.</span></p><p style=\"text-align:justify\"><br></p><p style=\"text-align:justify\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">Durante el viernes 18 de diciembre fue realizada una Mesa Técnica con integrantes del COGRID Regional y autoridades comunales.</span></p><p style=\"text-align: justify\"><span style=\"color: rgb(0, 0, 0);font-size: 14px\"><br></span></p><p style=\"text-align:justify\"><span style=\"color: rgb(0, 0, 0);font-size: 14px\">Asimismo, se indican que los recursos desplegados por SENAPRED corresponden a: 81 kits de aseo domiciliario, 16 bobinas de polietileno, 100 planchas de zinc y 48 bolsas de clavos para techumbre.</span></p>",
+      "fechaHora": "2026-12-19T21:22:49.4949-03:00",
+      "isActive": true,
+      "isDeleted": false,
+      "isPrincipal": true,
+      "createdAt": "2026-12-20T00:24:19.148Z",
+      "updatedAt": "2026-12-20T00:24:19.148Z",
+      "parentId": "parent",
+      "urlAccess": "se-declara-alerta-roja-para-la-comuna-de-puerto-montt-por-tornado-2026-12-17-20-36-03",
+      "nivel": "Alerta Roja",
+      "codigoVisual": "ROJA",
+      "estadoRegistro": "PUBLICACION_ACTUAL",
+      "estadoVigencia": "VIGENTE",
+      "riesgo": "Tornado - Tromba marina",
+      "regiones": "Región de los Lagos",
+      "provincias": "",
+      "comunas": "",
+      "nivelSenapred": "Alerta Roja",
+      "codigoSenapred": "r"
+    },
     {
       "id": "3011e11c-d7fe-4212-b6b5-197b729aac2a",
       "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Los Lagos por evento meteorológico",
@@ -51,29 +74,6 @@
       "comunas": "",
       "nivelSenapred": "Alerta Verde",
       "codigoSenapred": "v"
-    },
-    {
-      "id": "fd568b7a-0996-400f-90a0-9c8f17be0f4f",
-      "titulo": "Monitoreo Alerta Roja para la comuna de Puerto Montt por tornado",
-      "contenido": "<p><span style=\"color: rgb(0, 0, 0);font-size: 14px\">De acuerdo con la información proporcionada por la Dirección Meteorológica de Chile (DMC), ha sido emitida una clasificación preliminar de tornado de acuerdo con el siguiente detalle:</span></p><p><span style=\"font-size: 14px;color: rgb(0, 0, 0)\"><br></span></p><div><table><tbody><tr><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\"><strong>Alertamiento</strong></span></p></td><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\"><strong>Detalles</strong></span></p></td><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\"><strong>Fecha</strong></span></p></td><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\"><strong>Hora</strong></span></p></td></tr><tr><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">TTT8/2026</span></p></td><td><p style=\"text-align:justify\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">Clasificación   preliminar de tornado EF-0 en sector Puerta Sur, comuna de Puerto Montt   (105-137 km/h).</span></p></td><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">17-12-2026</span></p></td><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">14:00</span></p></td></tr></tbody></table></div><p style=\"text-align: justify\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\"><br></span></p><p style=\"text-align:justify\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">Producto de este evento, al momento se reportan los siguientes daños a viviendas:</span></p><p style=\"text-align: justify\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\"><br></span></p><div><table><tbody><tr><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\"><strong>Sector</strong></span></p></td><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\"><strong>Destruidas</strong></span></p></td><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\"><strong>Daño Mayor</strong></span></p></td><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\"><strong>Daño Menor</strong></span></p></td></tr><tr><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">Puerta Sur</span></p></td><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">-</span></p></td><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">2</span></p></td><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">24</span></p></td></tr><tr><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">Mirasol</span></p></td><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">2</span></p></td><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">5</span></p></td><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">48</span></p></td></tr><tr><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\"><strong>Total</strong></span></p></td><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\"><strong>2</strong></span></p></td><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\"><strong>7</strong></span></p></td><td><p style=\"text-align:center\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\"><strong>72</strong></span></p></td></tr></tbody></table></div><p style=\"text-align: justify\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\"><br></span></p><p style=\"text-align:justify\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">Adicionalmente, se reportaron 3 personas lesionadas quienes fueron atendidas en el mismo lugar por personal de SAMU.</span></p><p style=\"text-align:justify\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">Respecto al suministro eléctrico, este se encuentra restablecido en su totalidad en los sectores afectados.</span></p><p style=\"text-align:justify\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">Por su parte, la Municipalidad de Puerto Montt habilitó como albergue el Liceo Comercial, ubicado en calle Buin N°381, al momento sin personas albergadas.</span></p><p style=\"text-align:justify\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">Además, personal de la SEREMI de Desarrollo Social y Familia se encuentran en terreno realizando la aplicación de la ficha FIBE.</span></p><p style=\"text-align:justify\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">En el marco de la respuesta a la emergencia, SENAPRED Los Lagos realizó la entrega de ayuda paliativa a las familias afectadas, consistente en kits de insumos básicos.</span></p><p style=\"text-align:justify\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">En consideración a estos antecedentes, la Dirección Regional del SENAPRED Los Lagos <strong>mantiene la Alerta Roja por tornado para la comuna de Puerto Montt</strong>, que se mantiene vigente desde el 17 de diciembre de 2026 y hasta que las condiciones del evento así lo ameriten.</span></p><p style=\"text-align:justify\"><span style=\"font-size: 14px;color: rgb(0, 0, 0)\">Ante la declaración de la alerta roja derivada de este evento, que implica potencialmente un riesgo e impacto alto la población, sus bienes, modos de vida e infraestructura crítica y medioambiente; la comunidad debe mantener la calma, acatar estrictamente las instrucciones emanadas de las autoridades y los organismos de respuesta, ejecutando si corresponde, los procesos de evacuación, llevando su kit de emergencia e incorporando a sus mascotas. </span></p><p style=\"text-align:justify\"><span style=\"color: rgb(0, 0, 0);font-size: 14px\">Asimismo, el SINAPRED, a partir de esta declaración, moviliza y despliega las capacidades operativas de respuesta, extremando las coordinaciones territoriales para el resguardo de la vida y seguridad de las personas.</span></p>",
-      "fechaHora": "2026-12-18T02:51:22.2222-03:00",
-      "isActive": true,
-      "isDeleted": false,
-      "isPrincipal": true,
-      "createdAt": "2026-12-18T05:52:29.985Z",
-      "updatedAt": "2026-12-18T05:52:29.985Z",
-      "parentId": "parent",
-      "urlAccess": "se-declara-alerta-roja-para-la-comuna-de-puerto-montt-por-tornado-2026-12-17-20-36-03",
-      "nivel": "Alerta Roja",
-      "codigoVisual": "ROJA",
-      "estadoRegistro": "PUBLICACION_ACTUAL",
-      "estadoVigencia": "VIGENTE",
-      "riesgo": "Tornado - Tromba marina",
-      "regiones": "Región de los Lagos",
-      "provincias": "",
-      "comunas": "",
-      "nivelSenapred": "Alerta Roja",
-      "codigoSenapred": "r"
     }
   ]
 }
