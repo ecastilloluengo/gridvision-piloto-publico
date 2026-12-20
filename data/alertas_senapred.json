@@ -1,11 +1,34 @@
 {
   "fuente": "SENAPRED",
   "sistema": "GridVision Chile",
-  "generadoEn": "2026-12-20T11:47:13.391996-03:00",
+  "generadoEn": "2026-12-20T15:55:01.484287-03:00",
   "diasConsulta": 60,
-  "totalAlertasSenapred": 14,
+  "totalAlertasSenapred": 15,
   "totalAlertasRelevantes": 2,
   "alertas": [
+    {
+      "id": "4c399f54-44b8-4784-b506-7d4758d337ef",
+      "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Los Lagos por evento meteorológico",
+      "contenido": "<p><strong><span style=\"color: black\">De acuerdo con la información proporcionada por la Dirección Meteorológica de Chile (DMC)</span></strong><span style=\"color: black\">, se encuentra vigente el siguiente alertamiento meteorológico para la Región de Los Lagos:</span></p><div><table><tbody><tr><td><p style=\"text-align:center\"><strong><span style=\"color:black\">Alertamiento</span></strong></p></td><td><p style=\"text-align:center\"><strong><span style=\"color:black\">Pronóstico</span></strong></p></td><td><p style=\"text-align:center\"><strong><span style=\"color:black\">Inicio</span></strong></p></td><td><p style=\"text-align:center\"><strong><span style=\"color:black\">Fin</span></strong></p></td><td><p style=\"text-align:center\"><strong><span style=\"color:black\">Enlace</span></strong></p></td></tr><tr><td><p style=\"text-align:center\">Aviso   A697</p></td><td><p style=\"text-align:justify\">Viento normal a   moderado en litoral, Chiloé y litoral interior de la región.</p></td><td><p style=\"text-align:center\">21-12</p></td><td><p style=\"text-align:center\">21-12</p></td><td><p style=\"text-align:center\"><a href=\"https://nam10.safelinks.protection.outlook.com/?url=https%3A%2F%2Farchivos.meteochile.gob.cl%2Fportaldmc%2FAAA%2Fdoc%2Fevento_A697_2026.php&amp;data=05%7C02%7Cperiodistadeturno%40senapred.gob.cl%7C7b0edce0c4ad4165296308df5ec14218%7Cc4c70e6abf1c4c55986259a5f3ac8257%7C0%7C0%7C639333856305668465%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;sdata=iu80Q3DXW3NqzAea%2B0s5R9l9uuMUCBA7XzO0LXus710%3D&amp;reserved=0\">Abrir   aquí</a></p></td></tr><tr><td><p style=\"text-align:center\">Aviso   A700</p></td><td><p style=\"text-align:justify\">Precipitaciones   normales a moderadas en precordillera Chiloé, litoral interior y cordillera   austral de la región.</p></td><td><p style=\"text-align:center\">21-12</p></td><td><p style=\"text-align:center\">24-12</p></td><td><p style=\"text-align:center\"><a href=\"https://nam10.safelinks.protection.outlook.com/?url=https%3A%2F%2Farchivos.meteochile.gob.cl%2Fportaldmc%2FAAA%2Fdoc%2Fevento_A700_2026.php&amp;data=05%7C02%7Cperiodistadeturno%40senapred.gob.cl%7C7b0edce0c4ad4165296308df5ec14218%7Cc4c70e6abf1c4c55986259a5f3ac8257%7C0%7C0%7C639333856305687125%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;sdata=lcwbCNpgNTGSR9fifR2OHjK0Zv%2FK8cjl64YE3WDhYxE%3D&amp;reserved=0\">Abrir   aquí</a></p></td></tr><tr><td><p style=\"text-align:center\">Aviso   A702</p></td><td><p style=\"text-align:justify\">Probables   tormentas eléctricas con probabilidad de granizos y fuertes rachas de vientos   locales en litoral, cordillera de la costa, valle, precordillera, cordillera,   Chiloé, litoral interior y cordillera austral de la región.</p></td><td><p style=\"text-align:center\">21-12</p></td><td><p style=\"text-align:center\">21-12</p></td><td><p style=\"text-align:center\"><a href=\"https://nam10.safelinks.protection.outlook.com/?url=https%3A%2F%2Farchivos.meteochile.gob.cl%2Fportaldmc%2FAAA%2Fdoc%2Fevento_A702_2026.php&amp;data=05%7C02%7Cperiodistadeturno%40senapred.gob.cl%7C7b0edce0c4ad4165296308df5ec14218%7Cc4c70e6abf1c4c55986259a5f3ac8257%7C0%7C0%7C639333856305697493%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;sdata=3CjNv%2BEzvDBhh3LpjFX71e7RlO1fkia3tbkNTVl7%2BDo%3D&amp;reserved=0\">Abrir   aquí</a></p></td></tr><tr><td><p style=\"text-align:center\">Aviso   A703</p></td><td><p style=\"text-align:justify\">Probable   desarrollo de nubes convectivas con características tornádicas en litoral,   valle, precordillera, Chiloé y litoral interiores de la región.</p></td><td><p style=\"text-align:center\">21-12</p></td><td><p style=\"text-align:center\">21-12</p></td><td><p style=\"text-align:center\"><a href=\"https://nam10.safelinks.protection.outlook.com/?url=https%3A%2F%2Farchivos.meteochile.gob.cl%2Fportaldmc%2FAAA%2Fdoc%2Fevento_A703_2026.php&amp;data=05%7C02%7Cperiodistadeturno%40senapred.gob.cl%7C7b0edce0c4ad4165296308df5ec14218%7Cc4c70e6abf1c4c55986259a5f3ac8257%7C0%7C0%7C639333856305707533%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;sdata=KoryZpdOXKGAY1fIAJfT75fp0Zn62pwUIzLhk4pEIog%3D&amp;reserved=0\">Abrir   aquí</a></p></td></tr></tbody></table></div><p style=\"text-align:justify\"><span style=\"color:black\">En consideración a estos antecedentes, la Dirección Regional del SENAPRED Los Lagos <strong>mantiene la Alerta Temprana Preventiva Regional por evento meteorológico</strong>, la cual se encuentra vigente desde el 16 de diciembre de 2026 y hasta que las condiciones así lo ameriten.</span></p><p style=\"text-align:justify\"><span style=\"color:black\">Con el monitoreo de esta alerta temprana preventiva, se llama a la comunidad a reforzar la prevención frente a esta amenaza, mantener la atención de su entorno, informarse por los canales de comunicación oficiales respecto a la evolución o cambios en las proyecciones de la amenaza y evitar conductas de riesgo. </span></p><p style=\"text-align:justify\"><span style=\"color:black\">De forma complementaria, el SINAPRED refuerza la vigilancia permanente, alistamiento de enlaces y capacidades para resguardar a la población y responder oportunamente ante eventuales emergencias.</span></p>",
+      "fechaHora": "2026-12-20T14:47:00.000-03:00",
+      "isActive": true,
+      "isDeleted": false,
+      "isPrincipal": true,
+      "createdAt": "2026-12-20T18:05:11.195Z",
+      "updatedAt": "2026-12-20T18:05:11.195Z",
+      "parentId": "parent",
+      "urlAccess": "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-evento-meteorologico-2026-12-16-15-38-18",
+      "nivel": "Alerta Temprana Preventiva",
+      "codigoVisual": "ATP",
+      "estadoRegistro": "PUBLICACION_ACTUAL",
+      "estadoVigencia": "VIGENTE",
+      "riesgo": "Evento meteorológico",
+      "regiones": "Región de los Lagos",
+      "provincias": "",
+      "comunas": "",
+      "nivelSenapred": "Alerta Verde",
+      "codigoSenapred": "v"
+    },
     {
       "id": "bc6c0009-678a-464a-b534-3531013c8f42",
       "titulo": "Monitoreo Alerta Roja para la comuna de Puerto Montt por tornado",
@@ -28,29 +51,6 @@
       "comunas": "",
       "nivelSenapred": "Alerta Roja",
       "codigoSenapred": "r"
-    },
-    {
-      "id": "3011e11c-d7fe-4212-b6b5-197b729aac2a",
-      "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Los Lagos por evento meteorológico",
-      "contenido": "<p><strong><span style=\"color: black\">De acuerdo con la información proporcionada por la Dirección Meteorológica de Chile (DMC),</span></strong><span style=\"color: black\"> se encuentra vigente el siguiente alertamiento meteorológico para la Región de Los Lagos:</span></p><div><table><tbody><tr><td><p style=\"text-align:center\"><strong><span style=\"color:black\">Alertamiento</span></strong></p></td><td><p style=\"text-align:center\"><strong><span style=\"color:black\">Pronóstico</span></strong></p></td><td><p style=\"text-align:center\"><strong><span style=\"color:black\">Inicio</span></strong></p></td><td><p style=\"text-align:center\"><strong><span style=\"color:black\">Fin</span></strong></p></td><td><p style=\"text-align:center\"><strong><span style=\"color:black\">Enlace</span></strong></p></td></tr><tr><td><p style=\"text-align:center\">Aviso A697</p></td><td><p style=\"text-align:justify\">Viento normal a moderado en litoral, Chiloé y   litoral interior de la región.</p></td><td><p style=\"text-align:center\">21-12</p></td><td><p style=\"text-align:center\">21-12</p></td><td><p style=\"text-align:center\"><a href=\"https://nam10.safelinks.protection.outlook.com/?url=https%3A%2F%2Farchivos.meteochile.gob.cl%2Fportaldmc%2FAAA%2Fdoc%2Fevento_A697_2026.php&amp;data=05%7C02%7Cperiodistadeturno%40senapred.gob.cl%7C9cd426df5d5241453f2008df5de0a47e%7Cc4c70e6abf1c4c55986259a5f3ac8257%7C0%7C0%7C639332891586051701%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;sdata=guWlDWro0V0VjZ7MIW3E4ZhyM5pCAOeqVAzTnpbEO7Y%3D&amp;reserved=0\">Abrir aquí</a></p></td></tr></tbody></table></div><p style=\"text-align:justify\">Adicionalmente, fue <strong>cancelado el Aviso A694-1</strong> que pronostico Probables tormentas eléctricas en zonas de valle, precordillera y litoral interior de la región, debido al debilitamiento de las condiciones meteorológicas que lo originaron.</p><p style=\"text-align:justify\">Por otra parte, conforme a lo indicado en el Informe de Amenaza Meteorológica de la DMC, las condiciones estimadas entre hoy sábado 19 y el lunes 21 de diciembre son las siguientes:</p><p style=\"margin-right:0cm;margin-left:53.25pt;text-align:justify\">•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Viento: </strong>entre 40 y 80 km/h.</p><p style=\"margin-right:0cm;margin-left:53.25pt;text-align:justify\">•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Precipitaciones:</strong> entre 2 y 40 mm.</p><p style=\"margin-right:0cm;margin-left:53.25pt;text-align:justify\">•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Isoterma 0:</strong> entre 1.400 y 2.000 m.s.n.m.</p><p style=\"text-align:justify\"><span style=\"color:black\">En consideración a estos antecedentes, la Dirección Regional del SENAPRED Los Lagos <strong>mantiene la Alerta Temprana Preventiva Regional por evento meteorológico</strong>, la cual se encuentra vigente desde el 16 de diciembre de 2026 y hasta que las condiciones así lo ameriten.</span></p><p style=\"text-align:justify\"><span style=\"color:black\">A partir de la declaración de la alerta temprana preventiva, se llama a la comunidad a reforzar la prevención frente a esta amenaza, mantener la atención de su entorno, informarse por los canales de comunicación oficiales respecto a la evolución o cambios en las proyecciones de la amenaza y evitar conductas de riesgo. </span></p><p style=\"text-align:justify\"><span style=\"color:black\">De forma complementaria, el SINAPRED refuerza la vigilancia permanente, alistamiento de enlaces y capacidades para resguardar a la población y responder oportunamente ante eventuales emergencias.</span></p>",
-      "fechaHora": "2026-12-19T11:59:00.000-03:00",
-      "isActive": true,
-      "isDeleted": false,
-      "isPrincipal": true,
-      "createdAt": "2026-12-19T15:01:34.893Z",
-      "updatedAt": "2026-12-19T15:01:34.893Z",
-      "parentId": "parent",
-      "urlAccess": "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-evento-meteorologico-2026-12-16-15-38-18",
-      "nivel": "Alerta Temprana Preventiva",
-      "codigoVisual": "ATP",
-      "estadoRegistro": "PUBLICACION_ACTUAL",
-      "estadoVigencia": "VIGENTE",
-      "riesgo": "Evento meteorológico",
-      "regiones": "Región de los Lagos",
-      "provincias": "",
-      "comunas": "",
-      "nivelSenapred": "Alerta Verde",
-      "codigoSenapred": "v"
     }
   ]
 }
