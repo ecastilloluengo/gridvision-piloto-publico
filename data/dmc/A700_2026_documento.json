@@ -1,0 +1,285 @@
+{
+  "codigo": "A700/2026",
+  "tipo": "Aviso",
+  "titulo": "Precipitaciones Normales a Moderadas en zonas desde la región de La Araucanía a la región de Aysén",
+  "fenomeno": "Precipitaciones",
+  "emisionTexto": "Domingo 20 de diciembre del 2026 a las 12:24 hrs.",
+  "condicionSinoptica": "Inestabilidad atmosférica",
+  "desde": "la madrugada del lunes 21 de diciembre del 2026",
+  "hasta": "la madrugada del jueves 24 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "La Araucanía (Precordillera)\nLos Ríos (Precordillera)\nLos Lagos (Precordillera, Chiloé, Litoral Interior, Cordillera Austral)\nAysén (Cordillera Austral Norte)",
+  "tablaTitulo": "Montos estimados de precipitaciones en milímetros (mm)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 4,
+        "texto": "Región: La Araucanía"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 21"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 22"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "miércoles 23"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Precordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "40-60"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 4,
+        "texto": "Región: Los Ríos"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 21"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 22"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "miércoles 23"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Precordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "40-60"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 4,
+        "texto": "Región: Los Lagos"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 21"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 22"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "miércoles 23"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Precordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "40-65"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Chiloé"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "30-65"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Litoral Interior"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "60-80"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "60-80"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera Austral"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "50-75"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "40-75"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 4,
+        "texto": "Región: Aysén"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 21"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 22"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "miércoles 23"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera Austral Norte"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "60-80"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "60-80"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      }
+    ]
+  ]
+}

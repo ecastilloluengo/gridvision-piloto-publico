@@ -1,0 +1,14 @@
+{
+  "codigo": "A702/2026",
+  "tipo": "Aviso",
+  "titulo": "Probables Tormentas Eléctricas en zonas desde la región de La Araucanía a la región de Aysén",
+  "fenomeno": "Tormentas Eléctricas",
+  "emisionTexto": "Domingo 20 de diciembre del 2026 a las 13:06 hrs.",
+  "condicionSinoptica": "Inestabilidad atmosférica",
+  "desde": "la mañana del lunes 21 de diciembre del 2026",
+  "hasta": "la noche del lunes 21 de diciembre del 2026",
+  "observacion": "Probabilidad de granizos y fuertes rachas de vientos locales",
+  "textoZonaAfecta": "La Araucanía (Precordillera)\nLos Ríos (Litoral, Cordillera Costa, Valle, Precordillera, Cordillera)\nLos Lagos (Litoral, Cordillera Costa, Valle, Precordillera, Cordillera, Chiloé, Litoral Interior, Cordillera Austral)\nAysén (Insular Norte)",
+  "tablaTitulo": "",
+  "tablaFilas": []
+}

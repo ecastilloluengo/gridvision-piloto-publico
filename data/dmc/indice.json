@@ -1,33 +1,101 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-19 22:26",
+  "catalogoActualizadoEn": "2026-12-20 16:00",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-20T12:28:08+00:00",
+  "ultimaConsultaExitosa": "2026-12-20T19:22:42+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
     {
-      "codigo": "A684-9/2026",
+      "codigo": "A684-10/2026",
       "tipo": "Aviso",
       "fenomeno": "Altas Temperaturas",
-      "titulo": "Altas Temperaturas en zonas desde la región de Antofagasta a la región de Valparaíso",
+      "titulo": "Altas Temperaturas en zonas desde la región de Arica y Parinacota a la región de Valparaíso",
       "desdeTexto": "la tarde del domingo 20 de diciembre del 2026",
-      "hastaTexto": "la tarde del miércoles 23 de diciembre del 2026",
+      "hastaTexto": "la tarde del jueves 24 de diciembre del 2026",
       "fechaInicioDia": "2026-12-20",
-      "fechaFinDia": "2026-12-23",
-      "fechaEmision": "2026-12-19T17:46:00-03:00",
+      "fechaFinDia": "2026-12-24",
+      "fechaEmision": "2026-12-20T15:55:00-03:00",
       "regiones": [
         "Antofagasta",
+        "Arica y Parinacota",
         "Atacama",
         "Coquimbo",
+        "Tarapacá",
         "Valparaíso"
       ],
-      "numeroPoligonos": 9,
-      "archivoGeojson": "data/dmc/A684-9_2026.geojson",
-      "archivoCobertura": "data/dmc/A684-9_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A684-9_2026_impactos.json",
+      "numeroPoligonos": 13,
+      "archivoGeojson": "data/dmc/A684-10_2026.geojson",
+      "archivoCobertura": "data/dmc/A684-10_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A684-10_2026_impactos.json",
       "observacion": "",
-      "archivoDocumento": "data/dmc/A684-9_2026_documento.json"
+      "archivoDocumento": "data/dmc/A684-10_2026_documento.json"
+    },
+    {
+      "codigo": "A701/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Viento",
+      "titulo": "Viento Normal a Moderado en Litoral de la Provincia del Huasco",
+      "desdeTexto": "la mañana del martes 22 de diciembre del 2026",
+      "hastaTexto": "la noche del jueves 24 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-22",
+      "fechaFinDia": "2026-12-24",
+      "fechaEmision": "2026-12-20T13:05:00-03:00",
+      "regiones": [],
+      "numeroPoligonos": 1,
+      "archivoGeojson": "data/dmc/A701_2026.geojson",
+      "archivoCobertura": "data/dmc/A701_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A701_2026_impactos.json",
+      "observacion": "Probabilidad de tormentas de arena",
+      "archivoDocumento": "data/dmc/A701_2026_documento.json"
+    },
+    {
+      "codigo": "A700/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Precipitaciones",
+      "titulo": "Precipitaciones Normales a Moderadas en zonas desde la región de La Araucanía a la región de Aysén",
+      "desdeTexto": "la madrugada del lunes 21 de diciembre del 2026",
+      "hastaTexto": "la madrugada del jueves 24 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-21",
+      "fechaFinDia": "2026-12-24",
+      "fechaEmision": "2026-12-20T12:24:00-03:00",
+      "regiones": [
+        "Aysén",
+        "La Araucanía",
+        "Los Lagos",
+        "Los Ríos"
+      ],
+      "numeroPoligonos": 7,
+      "archivoGeojson": "data/dmc/A700_2026.geojson",
+      "archivoCobertura": "data/dmc/A700_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A700_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A700_2026_documento.json"
+    },
+    {
+      "codigo": "A699-1/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Viento",
+      "titulo": "Viento Normal a Moderado en cordillera desde la región de Valparaíso a la región del Biobío",
+      "desdeTexto": "la tarde del domingo 20 de diciembre del 2026",
+      "hastaTexto": "la noche del miércoles 23 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-20",
+      "fechaFinDia": "2026-12-23",
+      "fechaEmision": "2026-12-20T12:21:00-03:00",
+      "regiones": [
+        "Biobío",
+        "Maule",
+        "Metropolitana",
+        "O’Higgins",
+        "Valparaíso",
+        "Ñuble"
+      ],
+      "numeroPoligonos": 6,
+      "archivoGeojson": "data/dmc/A699-1_2026.geojson",
+      "archivoCobertura": "data/dmc/A699-1_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A699-1_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A699-1_2026_documento.json"
     },
     {
       "codigo": "A695/2026",
@@ -73,6 +141,52 @@
       "archivoDocumento": "data/dmc/AA211_2026_documento.json"
     },
     {
+      "codigo": "A703/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Nubes Convectivas Tornádicas",
+      "titulo": "Probable desarrollo de Nubes Convectivas con características tornádicas en zonas desde la región de La Araucanía a la región de Aysén",
+      "desdeTexto": "la mañana del lunes 21 de diciembre del 2026",
+      "hastaTexto": "la tarde del lunes 21 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-21",
+      "fechaFinDia": "2026-12-21",
+      "fechaEmision": "2026-12-20T13:07:00-03:00",
+      "regiones": [
+        "Aysén",
+        "La Araucanía",
+        "Los Lagos",
+        "Los Ríos"
+      ],
+      "numeroPoligonos": 14,
+      "archivoGeojson": "data/dmc/A703_2026.geojson",
+      "archivoCobertura": "data/dmc/A703_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A703_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A703_2026_documento.json"
+    },
+    {
+      "codigo": "A702/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas desde la región de La Araucanía a la región de Aysén",
+      "desdeTexto": "la mañana del lunes 21 de diciembre del 2026",
+      "hastaTexto": "la noche del lunes 21 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-21",
+      "fechaFinDia": "2026-12-21",
+      "fechaEmision": "2026-12-20T13:06:00-03:00",
+      "regiones": [
+        "Aysén",
+        "La Araucanía",
+        "Los Lagos",
+        "Los Ríos"
+      ],
+      "numeroPoligonos": 15,
+      "archivoGeojson": "data/dmc/A702_2026.geojson",
+      "archivoCobertura": "data/dmc/A702_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A702_2026_impactos.json",
+      "observacion": "Probabilidad de granizos y fuertes rachas de vientos locales",
+      "archivoDocumento": "data/dmc/A702_2026_documento.json"
+    },
+    {
       "codigo": "AA210-1/2026",
       "tipo": "Alerta",
       "fenomeno": "Altas Temperaturas",
@@ -92,30 +206,6 @@
       "archivoImpactos": "data/dmc/AA210-1_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/AA210-1_2026_documento.json"
-    },
-    {
-      "codigo": "A699/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Viento",
-      "titulo": "Viento Normal a Moderado en cordillera desde la región Metropolitana a la región del Biobío",
-      "desdeTexto": "la tarde del domingo 20 de diciembre del 2026",
-      "hastaTexto": "la tarde del lunes 21 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-20",
-      "fechaFinDia": "2026-12-21",
-      "fechaEmision": "2026-12-19T12:19:00-03:00",
-      "regiones": [
-        "Biobío",
-        "Maule",
-        "Metropolitana",
-        "O’Higgins",
-        "Ñuble"
-      ],
-      "numeroPoligonos": 5,
-      "archivoGeojson": "data/dmc/A699_2026.geojson",
-      "archivoCobertura": "data/dmc/A699_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A699_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A699_2026_documento.json"
     },
     {
       "codigo": "A698/2026",
@@ -161,5 +251,5 @@
       "archivoDocumento": "data/dmc/A697_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-20T02:11:53.480026-03:00"
+  "generadoEn": "2026-12-20T16:22:41.916325-03:00"
 }
