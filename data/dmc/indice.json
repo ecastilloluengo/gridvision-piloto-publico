@@ -1,8 +1,8 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-19 17:51",
+  "catalogoActualizadoEn": "2026-12-19 22:26",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-19T23:54:58+00:00",
+  "ultimaConsultaExitosa": "2026-12-20T05:11:53+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
@@ -159,68 +159,7 @@
       "archivoImpactos": "data/dmc/A697_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A697_2026_documento.json"
-    },
-    {
-      "codigo": "A689-1/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Viento",
-      "titulo": "Viento Normal a Moderado en Litoral de la Provincia del Huasco",
-      "desdeTexto": "la tarde del sábado 19 de diciembre del 2026",
-      "hastaTexto": "la noche del sábado 19 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-19",
-      "fechaFinDia": "2026-12-19",
-      "fechaEmision": "2026-12-19T12:16:00-03:00",
-      "regiones": [],
-      "numeroPoligonos": 1,
-      "archivoGeojson": "data/dmc/A689-1_2026.geojson",
-      "archivoCobertura": "data/dmc/A689-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A689-1_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A689-1_2026_documento.json"
-    },
-    {
-      "codigo": "A696/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en cordillera desde la región de Coquimbo a la región de O'Higgins",
-      "desdeTexto": "la tarde del sábado 19 de diciembre del 2026",
-      "hastaTexto": "la noche del sábado 19 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-19",
-      "fechaFinDia": "2026-12-19",
-      "fechaEmision": "2026-12-19T08:03:00-03:00",
-      "regiones": [
-        "Coquimbo",
-        "Metropolitana",
-        "O’Higgins",
-        "Valparaíso"
-      ],
-      "numeroPoligonos": 4,
-      "archivoGeojson": "data/dmc/A696_2026.geojson",
-      "archivoCobertura": "data/dmc/A696_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A696_2026_impactos.json",
-      "observacion": "Asociadas con Chubascos aislados",
-      "archivoDocumento": "data/dmc/A696_2026_documento.json"
-    },
-    {
-      "codigo": "A692-1/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas de la región de Magallanes",
-      "desdeTexto": "la tarde del viernes 18 de diciembre del 2026",
-      "hastaTexto": "la noche del sábado 19 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-18",
-      "fechaFinDia": "2026-12-19",
-      "fechaEmision": "2026-12-18T12:33:00-03:00",
-      "regiones": [
-        "Magallanes"
-      ],
-      "numeroPoligonos": 4,
-      "archivoGeojson": "data/dmc/A692-1_2026.geojson",
-      "archivoCobertura": "data/dmc/A692-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A692-1_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A692-1_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-19T20:54:58.533533-03:00"
+  "generadoEn": "2026-12-20T02:11:53.480026-03:00"
 }
