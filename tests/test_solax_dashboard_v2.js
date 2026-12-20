@@ -80,3 +80,55 @@ if(canvasFactory&&process.env.GV_CHART_PNG)fs.writeFileSync(process.env.GV_CHART
 console.log('Dashboard V2.1: controles independientes, filtros generales, zoom local, tarjetas, correlación y eventos de impresión OK');
 
 console.log('Dashboard V2.2: escala visual independiente, vista dual, ampliación individual, restauración y PDF OK');
+
+// V2.3: touch holds the reading across pointerleave, horizontal scrub and native scroll.
+const touch=(id,x,y)=>({pointerType:'touch',pointerId:id,isPrimary:true,clientX:x,clientY:y,button:0});
+const temp=es['temp-chart'];
+es['mobile-filters-toggle'].emit('click');
+assert.equal(es['mobile-filters-toggle']['aria-expanded'],'true');
+assert.doesNotMatch(es['global-filter-grid'].className,/mobile-collapsed/);
+es['mobile-filters-toggle'].emit('click');
+assert.match(es['global-filter-grid'].className,/mobile-collapsed/);
+assert.match(es['mobile-selection'].textContent,/INV 60 kW/);
+const mobileTime=es['window-label'].textContent, mobileScope=es['temp-scope'].textContent;
+temp.emit('pointerdown',touch(1,110,80));temp.emit('pointerup',touch(1,110,80));
+temp.emit('pointerleave',touch(1,110,80));flush();
+assert.match(es['temp-readout'].textContent,/Lectura de referencia/);
+assert.equal(es['temp-readout']['data-idle'],'false');
+assert.match(es['power-readout'].textContent,/Lectura de referencia/);
+const pinned=es['temp-readout'].textContent;
+temp.emit('pointerdown',touch(2,110,80));temp.emit('pointermove',touch(2,111,165));temp.emit('pointercancel',touch(2,111,165));flush();
+assert.equal(es['temp-readout'].textContent,pinned);
+temp.emit('pointerdown',touch(3,110,80));temp.emit('pointermove',touch(3,155,81));temp.emit('pointermove',touch(3,175,81));
+assert.equal(pending.length,1);
+temp.emit('pointerup',touch(3,175,81));flush();
+assert.notEqual(es['temp-readout'].textContent,pinned);
+assert.equal(es['window-label'].textContent,mobileTime);
+assert.equal(es['temp-scope'].textContent,mobileScope);
+control('temp',6).emit('click');flush();assert.doesNotMatch(es['temp-readout'].textContent,/Lectura de referencia/);
+assert.equal(es['temp-readout']['data-idle'],'true');
+// Touch the exact geometry of a fixture point in the scatter plot.
+const scale=.75, point=fixture[20], load=point.potencia_kw/60*100;
+const [xl,xh]=m.bounds(fixture.map(r=>r.potencia_kw/m.DEVICES[r.eq].nominal*100),'load');
+const [yl,yh]=m.bounds(fixture.map(r=>r.inverterTemperature),'inverterTemperature');
+const px=66*scale+(load-xl)/(xh-xl)*(1000-15*scale-66*scale);
+const py=280-45*scale-(point.inverterTemperature-yl)/(yh-yl)*(280-45*scale-17*scale);
+const scat=es['scatter-chart'];
+scat.emit('pointerdown',touch(4,px,py));scat.emit('pointerup',touch(4,px,py));scat.emit('pointerleave',touch(4,px,py));flush();
+assert.match(es['scatter-readout'].textContent,/Muestra válida/);
+
+es['compare-open'].emit('click');flush();
+assert.doesNotMatch(es['compare-grid'].className,/show-details/);
+es['compare-details'].emit('click');flush();
+assert.match(es['compare-grid'].className,/show-details/);
+assert.equal(es['compare-details']['aria-pressed'],'true');
+es['compare-details'].emit('click');flush();
+assert.doesNotMatch(es['compare-grid'].className,/show-details/);
+es['compare-close'].emit('click');flush();
+assert.equal(es['window-label'].textContent,mobileTime);
+assert.equal(es['temp-scope'].textContent,mobileScope);
+// With a narrow screen and high DPR, cap backing canvas resolution for touch.
+window.matchMedia=()=>({matches:true});window.devicePixelRatio=3;
+window.requestAnimationFrame=f=>pending.push(f);handlers.resize();flush();
+assert.equal(es['temp-chart'].width,1500);assert.equal(es['temp-chart'].height,420);
+console.log('Dashboard V2.3: filtros móviles, lectura táctil, desplazamiento vertical, comparación compacta y DPR OK');

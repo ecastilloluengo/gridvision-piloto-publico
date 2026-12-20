@@ -59,7 +59,11 @@ class DashboardTests(unittest.TestCase):
         self.assertIn('beforeprint',data)
         for name in ('visual-scale','chart-layout','compare-open','compare-dialog','compare-first','compare-second','compare-grid','compare-fullscreen'):
             self.assertEqual(data.count(f'id="{name}"'),1)
-        self.assertIn('Dashboard histórico PFV V2.2',data)
+        self.assertIn('Dashboard histórico PFV V2.3',data)
+        for name in ('mobile-filters-toggle','global-filter-grid','mobile-selection','compare-details'):
+            self.assertEqual(data.count(f'id="{name}"'),1)
+        self.assertIn('orientation:landscape',data)
+        self.assertIn('touch-action:pan-y pinch-zoom',data)
         self.assertNotIn('@@',data)
 
     def test_routing_read_only_and_security(self):
