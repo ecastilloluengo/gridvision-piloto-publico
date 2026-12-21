@@ -1,0 +1,14 @@
+{
+  "codigo": "A704/2026",
+  "tipo": "Aviso",
+  "titulo": "Probables Tormentas Eléctricas en zonas de las regiones del Maule, Ñuble y Biobío",
+  "fenomeno": "Tormentas Eléctricas",
+  "emisionTexto": "Lunes 21 de diciembre del 2026 a las 12:18 hrs.",
+  "condicionSinoptica": "Inestabilidad atmosférica",
+  "desde": "la mañana del miércoles 23 de diciembre del 2026",
+  "hasta": "la noche del miércoles 23 de diciembre del 2026",
+  "observacion": "Probabilidad de granizos y fuertes rachas de vientos locales",
+  "textoZonaAfecta": "Maule (Cordillera)\nÑuble (Precordillera, Cordillera)\nBiobío (Litoral, Cordillera Costa, Valle, Precordillera, Cordillera)",
+  "tablaTitulo": "",
+  "tablaFilas": []
+}

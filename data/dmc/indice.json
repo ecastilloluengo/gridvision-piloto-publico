@@ -1,11 +1,57 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-20 19:19",
+  "catalogoActualizadoEn": "2026-12-21 16:53",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-21T10:44:26+00:00",
+  "ultimaConsultaExitosa": "2026-12-21T21:07:41+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
+    {
+      "codigo": "A695-1/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de Arica y Parinacota, Tarapacá y Antofagasta",
+      "desdeTexto": "la tarde del lunes 21 de diciembre del 2026",
+      "hastaTexto": "la noche del domingo 27 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-21",
+      "fechaFinDia": "2026-12-27",
+      "fechaEmision": "2026-12-21T16:48:00-03:00",
+      "regiones": [
+        "Antofagasta",
+        "Arica y Parinacota",
+        "Tarapacá"
+      ],
+      "numeroPoligonos": 5,
+      "archivoGeojson": "data/dmc/A695-1_2026.geojson",
+      "archivoCobertura": "data/dmc/A695-1_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A695-1_2026_impactos.json",
+      "observacion": "Preferentemente durante la tarde-noche, con precipitaciones aisladas",
+      "archivoDocumento": "data/dmc/A695-1_2026_documento.json"
+    },
+    {
+      "codigo": "A700-1/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Precipitaciones",
+      "titulo": "Precipitaciones Normales a Moderadas en zonas desde la región del Biobío a la región de Aysén",
+      "desdeTexto": "la mañana del lunes 21 de diciembre del 2026",
+      "hastaTexto": "la madrugada del jueves 24 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-21",
+      "fechaFinDia": "2026-12-24",
+      "fechaEmision": "2026-12-21T13:03:00-03:00",
+      "regiones": [
+        "Aysén",
+        "Biobío",
+        "La Araucanía",
+        "Los Lagos",
+        "Los Ríos"
+      ],
+      "numeroPoligonos": 12,
+      "archivoGeojson": "data/dmc/A700-1_2026.geojson",
+      "archivoCobertura": "data/dmc/A700-1_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A700-1_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A700-1_2026_documento.json"
+    },
     {
       "codigo": "A684-10/2026",
       "tipo": "Aviso",
@@ -50,27 +96,26 @@
       "archivoDocumento": "data/dmc/A701_2026_documento.json"
     },
     {
-      "codigo": "A700/2026",
+      "codigo": "A704/2026",
       "tipo": "Aviso",
-      "fenomeno": "Precipitaciones",
-      "titulo": "Precipitaciones Normales a Moderadas en zonas desde la región de La Araucanía a la región de Aysén",
-      "desdeTexto": "la madrugada del lunes 21 de diciembre del 2026",
-      "hastaTexto": "la madrugada del jueves 24 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-21",
-      "fechaFinDia": "2026-12-24",
-      "fechaEmision": "2026-12-20T12:24:00-03:00",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones del Maule, Ñuble y Biobío",
+      "desdeTexto": "la mañana del miércoles 23 de diciembre del 2026",
+      "hastaTexto": "la noche del miércoles 23 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-23",
+      "fechaFinDia": "2026-12-23",
+      "fechaEmision": "2026-12-21T12:18:00-03:00",
       "regiones": [
-        "Aysén",
-        "La Araucanía",
-        "Los Lagos",
-        "Los Ríos"
+        "Biobío",
+        "Maule",
+        "Ñuble"
       ],
-      "numeroPoligonos": 7,
-      "archivoGeojson": "data/dmc/A700_2026.geojson",
-      "archivoCobertura": "data/dmc/A700_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A700_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A700_2026_documento.json"
+      "numeroPoligonos": 8,
+      "archivoGeojson": "data/dmc/A704_2026.geojson",
+      "archivoCobertura": "data/dmc/A704_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A704_2026_impactos.json",
+      "observacion": "Probabilidad de granizos y fuertes rachas de vientos locales",
+      "archivoDocumento": "data/dmc/A704_2026_documento.json"
     },
     {
       "codigo": "A699-1/2026",
@@ -98,26 +143,50 @@
       "archivoDocumento": "data/dmc/A699-1_2026_documento.json"
     },
     {
-      "codigo": "A695/2026",
+      "codigo": "A706/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Nubes Convectivas Tornádicas",
+      "titulo": "Probable desarrollo de Nubes Convectivas con características tornádicas en zonas desde la región de La Araucanía a la región de Aysén",
+      "desdeTexto": "la mañana del martes 22 de diciembre del 2026",
+      "hastaTexto": "la tarde del martes 22 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-22",
+      "fechaFinDia": "2026-12-22",
+      "fechaEmision": "2026-12-21T15:49:00-03:00",
+      "regiones": [
+        "Aysén",
+        "La Araucanía",
+        "Los Lagos",
+        "Los Ríos"
+      ],
+      "numeroPoligonos": 11,
+      "archivoGeojson": "data/dmc/A706_2026.geojson",
+      "archivoCobertura": "data/dmc/A706_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A706_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A706_2026_documento.json"
+    },
+    {
+      "codigo": "A705/2026",
       "tipo": "Aviso",
       "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de Arica y Parinacota, Tarapacá y Antofagasta",
-      "desdeTexto": "la tarde del domingo 20 de diciembre del 2026",
-      "hastaTexto": "la noche del miércoles 23 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-20",
-      "fechaFinDia": "2026-12-23",
-      "fechaEmision": "2026-12-18T14:56:00-03:00",
+      "titulo": "Probables Tormentas Eléctricas en zonas desde la región de La Araucanía a la región de Aysén",
+      "desdeTexto": "la madrugada del martes 22 de diciembre del 2026",
+      "hastaTexto": "la tarde del martes 22 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-22",
+      "fechaFinDia": "2026-12-22",
+      "fechaEmision": "2026-12-21T15:48:00-03:00",
       "regiones": [
-        "Antofagasta",
-        "Arica y Parinacota",
-        "Tarapacá"
+        "Aysén",
+        "La Araucanía",
+        "Los Lagos",
+        "Los Ríos"
       ],
-      "numeroPoligonos": 5,
-      "archivoGeojson": "data/dmc/A695_2026.geojson",
-      "archivoCobertura": "data/dmc/A695_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A695_2026_impactos.json",
-      "observacion": "Preferentemente durante la tarde-noche, con precipitaciones aisladas",
-      "archivoDocumento": "data/dmc/A695_2026_documento.json"
+      "numeroPoligonos": 12,
+      "archivoGeojson": "data/dmc/A705_2026.geojson",
+      "archivoCobertura": "data/dmc/A705_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A705_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A705_2026_documento.json"
     },
     {
       "codigo": "AA211-1/2026",
@@ -252,5 +321,5 @@
       "archivoDocumento": "data/dmc/A697_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-21T07:44:25.873172-03:00"
+  "generadoEn": "2026-12-21T18:07:40.991496-03:00"
 }
