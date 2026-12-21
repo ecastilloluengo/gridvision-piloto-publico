@@ -1,0 +1,138 @@
+{
+  "codigo": "AA211-1/2026",
+  "tipo": "Alerta",
+  "titulo": "Evento de Altas Temperaturas Extremas en zonas de las regiones de Tarapacá, Antofagasta y Atacama",
+  "fenomeno": "Altas Temperaturas",
+  "emisionTexto": "Domingo 20 de diciembre del 2026 a las 19:14 hrs.",
+  "condicionSinoptica": "Dorsal en altura",
+  "desde": "la tarde del lunes 21 de diciembre del 2026",
+  "hasta": "la noche del martes 22 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Tarapacá (Pampa)\nAntofagasta (Precordillera Salar)\nAtacama (Precordillera)",
+  "tablaTitulo": "Valores estimados de temperatura en grados Celsius (°C)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 3,
+        "texto": "Región: Tarapacá"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 21"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 22"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Pampa"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "35-37"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "35-37"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 3,
+        "texto": "Región: Antofagasta"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 21"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 22"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Precordillera Salar"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "35-37"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "35-37"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 3,
+        "texto": "Región: Atacama"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 21"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 22"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Precordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "35-37"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "35-37"
+      }
+    ]
+  ]
+}

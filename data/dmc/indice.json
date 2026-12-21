@@ -1,8 +1,8 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-20 16:00",
+  "catalogoActualizadoEn": "2026-12-20 19:19",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-20T19:22:42+00:00",
+  "ultimaConsultaExitosa": "2026-12-21T10:44:26+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
@@ -120,25 +120,26 @@
       "archivoDocumento": "data/dmc/A695_2026_documento.json"
     },
     {
-      "codigo": "AA211/2026",
+      "codigo": "AA211-1/2026",
       "tipo": "Alerta",
       "fenomeno": "Altas Temperaturas",
-      "titulo": "Evento de Altas Temperaturas Extremas en zonas de las regiones de Antofagasta y Atacama",
-      "desdeTexto": "la mañana del domingo 20 de diciembre del 2026",
+      "titulo": "Evento de Altas Temperaturas Extremas en zonas de las regiones de Tarapacá, Antofagasta y Atacama",
+      "desdeTexto": "la tarde del lunes 21 de diciembre del 2026",
       "hastaTexto": "la noche del martes 22 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-20",
+      "fechaInicioDia": "2026-12-21",
       "fechaFinDia": "2026-12-22",
-      "fechaEmision": "2026-12-19T17:46:00-03:00",
+      "fechaEmision": "2026-12-20T19:14:00-03:00",
       "regiones": [
         "Antofagasta",
-        "Atacama"
+        "Atacama",
+        "Tarapacá"
       ],
-      "numeroPoligonos": 4,
-      "archivoGeojson": "data/dmc/AA211_2026.geojson",
-      "archivoCobertura": "data/dmc/AA211_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/AA211_2026_impactos.json",
+      "numeroPoligonos": 3,
+      "archivoGeojson": "data/dmc/AA211-1_2026.geojson",
+      "archivoCobertura": "data/dmc/AA211-1_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/AA211-1_2026_impactos.json",
       "observacion": "",
-      "archivoDocumento": "data/dmc/AA211_2026_documento.json"
+      "archivoDocumento": "data/dmc/AA211-1_2026_documento.json"
     },
     {
       "codigo": "A703/2026",
@@ -251,5 +252,5 @@
       "archivoDocumento": "data/dmc/A697_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-20T16:22:41.916325-03:00"
+  "generadoEn": "2026-12-21T07:44:25.873172-03:00"
 }
