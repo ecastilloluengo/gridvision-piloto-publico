@@ -1,8 +1,8 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-21 23:38",
+  "catalogoActualizadoEn": "2026-12-22 15:56",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-22T10:23:03+00:00",
+  "ultimaConsultaExitosa": "2026-12-22T19:24:48+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
@@ -29,39 +29,40 @@
       "archivoDocumento": "data/dmc/A695-1_2026_documento.json"
     },
     {
-      "codigo": "A700-1/2026",
+      "codigo": "A699-2/2026",
       "tipo": "Aviso",
-      "fenomeno": "Precipitaciones",
-      "titulo": "Precipitaciones Normales a Moderadas en zonas desde la región del Biobío a la región de Aysén",
-      "desdeTexto": "la mañana del lunes 21 de diciembre del 2026",
-      "hastaTexto": "la madrugada del jueves 24 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-21",
-      "fechaFinDia": "2026-12-24",
-      "fechaEmision": "2026-12-21T13:03:00-03:00",
+      "fenomeno": "Viento",
+      "titulo": "Viento Normal a Moderado en cordillera desde la región de Valparaíso a la región del Biobío",
+      "desdeTexto": "la tarde del martes 22 de diciembre del 2026",
+      "hastaTexto": "la noche del viernes 25 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-22",
+      "fechaFinDia": "2026-12-25",
+      "fechaEmision": "2026-12-22T12:37:00-03:00",
       "regiones": [
-        "Aysén",
         "Biobío",
-        "La Araucanía",
-        "Los Lagos",
-        "Los Ríos"
+        "Maule",
+        "Metropolitana",
+        "O’Higgins",
+        "Valparaíso",
+        "Ñuble"
       ],
-      "numeroPoligonos": 12,
-      "archivoGeojson": "data/dmc/A700-1_2026.geojson",
-      "archivoCobertura": "data/dmc/A700-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A700-1_2026_impactos.json",
+      "numeroPoligonos": 6,
+      "archivoGeojson": "data/dmc/A699-2_2026.geojson",
+      "archivoCobertura": "data/dmc/A699-2_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A699-2_2026_impactos.json",
       "observacion": "",
-      "archivoDocumento": "data/dmc/A700-1_2026_documento.json"
+      "archivoDocumento": "data/dmc/A699-2_2026_documento.json"
     },
     {
-      "codigo": "A684-10/2026",
+      "codigo": "A684-12/2026",
       "tipo": "Aviso",
       "fenomeno": "Altas Temperaturas",
       "titulo": "Altas Temperaturas en zonas desde la región de Arica y Parinacota a la región de Valparaíso",
-      "desdeTexto": "la tarde del domingo 20 de diciembre del 2026",
+      "desdeTexto": "la tarde del martes 22 de diciembre del 2026",
       "hastaTexto": "la tarde del jueves 24 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-20",
+      "fechaInicioDia": "2026-12-22",
       "fechaFinDia": "2026-12-24",
-      "fechaEmision": "2026-12-20T15:55:00-03:00",
+      "fechaEmision": "2026-12-22T15:51:00-03:00",
       "regiones": [
         "Antofagasta",
         "Arica y Parinacota",
@@ -71,11 +72,36 @@
         "Valparaíso"
       ],
       "numeroPoligonos": 13,
-      "archivoGeojson": "data/dmc/A684-10_2026.geojson",
-      "archivoCobertura": "data/dmc/A684-10_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A684-10_2026_impactos.json",
+      "archivoGeojson": "data/dmc/A684-12_2026.geojson",
+      "archivoCobertura": "data/dmc/A684-12_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A684-12_2026_impactos.json",
       "observacion": "",
-      "archivoDocumento": "data/dmc/A684-10_2026_documento.json"
+      "archivoDocumento": "data/dmc/A684-12_2026_documento.json"
+    },
+    {
+      "codigo": "A700-2/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Precipitaciones",
+      "titulo": "Precipitaciones Normales a Moderadas en zonas desde la región de Ñuble a la región de Aysén",
+      "desdeTexto": "la tarde del martes 22 de diciembre del 2026",
+      "hastaTexto": "la madrugada del jueves 24 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-22",
+      "fechaFinDia": "2026-12-24",
+      "fechaEmision": "2026-12-22T12:30:00-03:00",
+      "regiones": [
+        "Aysén",
+        "Biobío",
+        "La Araucanía",
+        "Los Lagos",
+        "Los Ríos",
+        "Ñuble"
+      ],
+      "numeroPoligonos": 14,
+      "archivoGeojson": "data/dmc/A700-2_2026.geojson",
+      "archivoCobertura": "data/dmc/A700-2_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A700-2_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A700-2_2026_documento.json"
     },
     {
       "codigo": "A701/2026",
@@ -118,29 +144,26 @@
       "archivoDocumento": "data/dmc/A704_2026_documento.json"
     },
     {
-      "codigo": "A699-1/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Viento",
-      "titulo": "Viento Normal a Moderado en cordillera desde la región de Valparaíso a la región del Biobío",
-      "desdeTexto": "la tarde del domingo 20 de diciembre del 2026",
-      "hastaTexto": "la noche del miércoles 23 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-20",
-      "fechaFinDia": "2026-12-23",
-      "fechaEmision": "2026-12-20T12:21:00-03:00",
+      "codigo": "AA211-2/2026",
+      "tipo": "Alerta",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Evento de Altas Temperaturas Extremas en zonas de las regiones de Tarapacá, Antofagasta y Atacama",
+      "desdeTexto": "la mañana del martes 22 de diciembre del 2026",
+      "hastaTexto": "la noche del martes 22 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-22",
+      "fechaFinDia": "2026-12-22",
+      "fechaEmision": "2026-12-22T10:00:00-03:00",
       "regiones": [
-        "Biobío",
-        "Maule",
-        "Metropolitana",
-        "O’Higgins",
-        "Valparaíso",
-        "Ñuble"
+        "Antofagasta",
+        "Atacama",
+        "Tarapacá"
       ],
-      "numeroPoligonos": 6,
-      "archivoGeojson": "data/dmc/A699-1_2026.geojson",
-      "archivoCobertura": "data/dmc/A699-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A699-1_2026_impactos.json",
+      "numeroPoligonos": 5,
+      "archivoGeojson": "data/dmc/AA211-2_2026.geojson",
+      "archivoCobertura": "data/dmc/AA211-2_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/AA211-2_2026_impactos.json",
       "observacion": "",
-      "archivoDocumento": "data/dmc/A699-1_2026_documento.json"
+      "archivoDocumento": "data/dmc/AA211-2_2026_documento.json"
     },
     {
       "codigo": "A706/2026",
@@ -187,29 +210,7 @@
       "archivoImpactos": "data/dmc/A705_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A705_2026_documento.json"
-    },
-    {
-      "codigo": "AA211-1/2026",
-      "tipo": "Alerta",
-      "fenomeno": "Altas Temperaturas",
-      "titulo": "Evento de Altas Temperaturas Extremas en zonas de las regiones de Tarapacá, Antofagasta y Atacama",
-      "desdeTexto": "la tarde del lunes 21 de diciembre del 2026",
-      "hastaTexto": "la noche del martes 22 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-21",
-      "fechaFinDia": "2026-12-22",
-      "fechaEmision": "2026-12-20T19:14:00-03:00",
-      "regiones": [
-        "Antofagasta",
-        "Atacama",
-        "Tarapacá"
-      ],
-      "numeroPoligonos": 3,
-      "archivoGeojson": "data/dmc/AA211-1_2026.geojson",
-      "archivoCobertura": "data/dmc/AA211-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/AA211-1_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/AA211-1_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-21T23:42:49.894054-03:00"
+  "generadoEn": "2026-12-22T16:24:48.615599-03:00"
 }

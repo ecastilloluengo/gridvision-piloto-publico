@@ -1,0 +1,381 @@
+{
+  "codigo": "A699-2/2026",
+  "tipo": "Aviso",
+  "titulo": "Viento Normal a Moderado en cordillera desde la región de Valparaíso a la región del Biobío",
+  "fenomeno": "Viento",
+  "emisionTexto": "Martes 22 de diciembre del 2026 a las 12:37 hrs.",
+  "condicionSinoptica": "Corriente en chorro",
+  "desde": "la tarde del martes 22 de diciembre del 2026",
+  "hasta": "la noche del viernes 25 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Valparaíso (Cordillera)\nMetropolitana (Cordillera)\nO'Higgins (Cordillera)\nMaule (Cordillera)\nÑuble (Cordillera)\nBiobío (Cordillera)",
+  "tablaTitulo": "Intensidad estimada del Viento en Km/h",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 5,
+        "texto": "Región: Valparaíso"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 22"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "miércoles 23"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "jueves 24"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "viernes 25"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25-40 RACHA 60"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25-40 RACHA 60"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25-40 RACHA 60"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25-40 RACHA 60"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 5,
+        "texto": "Región: Metropolitana"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 22"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "miércoles 23"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "jueves 24"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "viernes 25"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25-40 RACHA 60"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "40-60 RACHA 70"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25-40 RACHA 60"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25-40 RACHA 60"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 5,
+        "texto": "Región: O'Higgins"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 22"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "miércoles 23"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "jueves 24"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "viernes 25"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25-40 RACHA 60"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "40-60 RACHA 70"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25-40 RACHA 60"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25-40 RACHA 60"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 5,
+        "texto": "Región: Maule"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 22"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "miércoles 23"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "jueves 24"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "viernes 25"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "40-60 RACHA 70"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25-40 RACHA 60"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25-40 RACHA 60"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 5,
+        "texto": "Región: Ñuble"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 22"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "miércoles 23"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "jueves 24"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "viernes 25"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25-40 RACHA 60"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25-40 RACHA 60"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 5,
+        "texto": "Región: Biobío"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 22"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "miércoles 23"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "jueves 24"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "viernes 25"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25-40 RACHA 60"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25-40 RACHA 60"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "-"
+      }
+    ]
+  ]
+}
