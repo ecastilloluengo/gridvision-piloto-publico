@@ -1,8 +1,8 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-22 15:56",
+  "catalogoActualizadoEn": "2026-12-22 20:22",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-22T19:24:48+00:00",
+  "ultimaConsultaExitosa": "2026-12-23T01:27:22+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
@@ -122,6 +122,28 @@
       "archivoDocumento": "data/dmc/A701_2026_documento.json"
     },
     {
+      "codigo": "A707/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
+      "desdeTexto": "la tarde del miércoles 23 de diciembre del 2026",
+      "hastaTexto": "la noche del miércoles 23 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-23",
+      "fechaFinDia": "2026-12-23",
+      "fechaEmision": "2026-12-22T19:12:00-03:00",
+      "regiones": [
+        "La Araucanía",
+        "Los Lagos",
+        "Los Ríos"
+      ],
+      "numeroPoligonos": 10,
+      "archivoGeojson": "data/dmc/A707_2026.geojson",
+      "archivoCobertura": "data/dmc/A707_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A707_2026_impactos.json",
+      "observacion": "Probabilidad de precipitaciones fuertes en un corto período de tiempo",
+      "archivoDocumento": "data/dmc/A707_2026_documento.json"
+    },
+    {
       "codigo": "A704/2026",
       "tipo": "Aviso",
       "fenomeno": "Tormentas Eléctricas",
@@ -142,75 +164,7 @@
       "archivoImpactos": "data/dmc/A704_2026_impactos.json",
       "observacion": "Probabilidad de granizos y fuertes rachas de vientos locales",
       "archivoDocumento": "data/dmc/A704_2026_documento.json"
-    },
-    {
-      "codigo": "AA211-2/2026",
-      "tipo": "Alerta",
-      "fenomeno": "Altas Temperaturas",
-      "titulo": "Evento de Altas Temperaturas Extremas en zonas de las regiones de Tarapacá, Antofagasta y Atacama",
-      "desdeTexto": "la mañana del martes 22 de diciembre del 2026",
-      "hastaTexto": "la noche del martes 22 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-22",
-      "fechaFinDia": "2026-12-22",
-      "fechaEmision": "2026-12-22T10:00:00-03:00",
-      "regiones": [
-        "Antofagasta",
-        "Atacama",
-        "Tarapacá"
-      ],
-      "numeroPoligonos": 5,
-      "archivoGeojson": "data/dmc/AA211-2_2026.geojson",
-      "archivoCobertura": "data/dmc/AA211-2_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/AA211-2_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/AA211-2_2026_documento.json"
-    },
-    {
-      "codigo": "A706/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Nubes Convectivas Tornádicas",
-      "titulo": "Probable desarrollo de Nubes Convectivas con características tornádicas en zonas desde la región de La Araucanía a la región de Aysén",
-      "desdeTexto": "la mañana del martes 22 de diciembre del 2026",
-      "hastaTexto": "la tarde del martes 22 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-22",
-      "fechaFinDia": "2026-12-22",
-      "fechaEmision": "2026-12-21T15:49:00-03:00",
-      "regiones": [
-        "Aysén",
-        "La Araucanía",
-        "Los Lagos",
-        "Los Ríos"
-      ],
-      "numeroPoligonos": 11,
-      "archivoGeojson": "data/dmc/A706_2026.geojson",
-      "archivoCobertura": "data/dmc/A706_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A706_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A706_2026_documento.json"
-    },
-    {
-      "codigo": "A705/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas desde la región de La Araucanía a la región de Aysén",
-      "desdeTexto": "la madrugada del martes 22 de diciembre del 2026",
-      "hastaTexto": "la tarde del martes 22 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-22",
-      "fechaFinDia": "2026-12-22",
-      "fechaEmision": "2026-12-21T15:48:00-03:00",
-      "regiones": [
-        "Aysén",
-        "La Araucanía",
-        "Los Lagos",
-        "Los Ríos"
-      ],
-      "numeroPoligonos": 12,
-      "archivoGeojson": "data/dmc/A705_2026.geojson",
-      "archivoCobertura": "data/dmc/A705_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A705_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A705_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-22T16:24:48.615599-03:00"
+  "generadoEn": "2026-12-22T22:27:22.042587-03:00"
 }

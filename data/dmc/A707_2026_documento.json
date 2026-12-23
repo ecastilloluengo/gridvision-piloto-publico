@@ -1,0 +1,14 @@
+{
+  "codigo": "A707/2026",
+  "tipo": "Aviso",
+  "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
+  "fenomeno": "Tormentas Eléctricas",
+  "emisionTexto": "Martes 22 de diciembre del 2026 a las 19:12 hrs.",
+  "condicionSinoptica": "Inestabilidad atmosférica",
+  "desde": "la tarde del miércoles 23 de diciembre del 2026",
+  "hasta": "la noche del miércoles 23 de diciembre del 2026",
+  "observacion": "Probabilidad de precipitaciones fuertes en un corto período de tiempo",
+  "textoZonaAfecta": "La Araucanía (Valle, Precordillera)\nLos Ríos (Cordillera Costa, Valle, Precordillera)\nLos Lagos (Valle, Precordillera, Chiloé, Litoral Interior, Cordillera Austral)",
+  "tablaTitulo": "",
+  "tablaFilas": []
+}
