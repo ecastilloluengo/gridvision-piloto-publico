@@ -1,0 +1,51 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "codigoMeteo": "A709/2026"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -70.39001466706397,
+              -21.628246548248317
+            ],
+            [
+              -69.94781496003272,
+              -21.674196991108726
+            ],
+            [
+              -70.07415773347022,
+              -22.55966480554677
+            ],
+            [
+              -70.51910402253272,
+              -22.516539013191327
+            ],
+            [
+              -70.39001466706397,
+              -21.628246548248317
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "codigoMeteo": "A709/2026",
+        "tipo": "Aviso",
+        "titulo": "Precipitaciones Normales a Moderadas en Sector Tocopilla",
+        "fenomeno": "Precipitaciones",
+        "desde": "la madrugada del miércoles 23 de diciembre del 2026",
+        "hasta": "la mañana del miércoles 23 de diciembre del 2026",
+        "observacion": "",
+        "emisionTexto": "Miércoles 23 de diciembre del 2026 a las 02:25 hrs.",
+        "fechaEmision": "2026-12-23T02:25:00-03:00",
+        "regiones": [],
+        "indice": "Area DMC"
+      }
+    }
+  ]
+}

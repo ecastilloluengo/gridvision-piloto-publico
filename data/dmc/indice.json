@@ -1,8 +1,8 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-22 20:22",
+  "catalogoActualizadoEn": "2026-12-23 05:49",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-23T01:27:22+00:00",
+  "ultimaConsultaExitosa": "2026-12-23T10:15:35+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
@@ -122,6 +122,24 @@
       "archivoDocumento": "data/dmc/A701_2026_documento.json"
     },
     {
+      "codigo": "A709/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Precipitaciones",
+      "titulo": "Precipitaciones Normales a Moderadas en Sector Tocopilla",
+      "desdeTexto": "la madrugada del miércoles 23 de diciembre del 2026",
+      "hastaTexto": "la mañana del miércoles 23 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-23",
+      "fechaFinDia": "2026-12-23",
+      "fechaEmision": "2026-12-23T02:25:00-03:00",
+      "regiones": [],
+      "numeroPoligonos": 1,
+      "archivoGeojson": "data/dmc/A709_2026.geojson",
+      "archivoCobertura": "data/dmc/A709_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A709_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A709_2026_documento.json"
+    },
+    {
       "codigo": "A707/2026",
       "tipo": "Aviso",
       "fenomeno": "Tormentas Eléctricas",
@@ -166,5 +184,5 @@
       "archivoDocumento": "data/dmc/A704_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-22T22:27:22.042587-03:00"
+  "generadoEn": "2026-12-23T07:15:35.402167-03:00"
 }

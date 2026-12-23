@@ -1,0 +1,39 @@
+{
+  "codigo": "A709/2026",
+  "tipo": "Aviso",
+  "titulo": "Precipitaciones Normales a Moderadas en Sector Tocopilla",
+  "fenomeno": "Precipitaciones",
+  "emisionTexto": "Miércoles 23 de diciembre del 2026 a las 02:25 hrs.",
+  "condicionSinoptica": "Vaguada costera",
+  "desde": "la madrugada del miércoles 23 de diciembre del 2026",
+  "hasta": "la mañana del miércoles 23 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Sector Tocopilla",
+  "tablaTitulo": "Montos estimados de precipitaciones en milímetros (mm)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Área"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "miércoles 23"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Sector Tocopilla"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "2 - 7"
+      }
+    ]
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "codigo": "A709/2026",
+  "criterio": "intersección geográfica",
+  "advertencia": "Área del aviso: exposición potencial, no impacto confirmado.",
+  "totales": {
+    "activos": 8,
+    "lineas": 6,
+    "netbilling": 0
+  },
+  "elementos": {
+    "activos": [
+      {
+        "id": "GV-02923",
+        "nombre": "1826_PFV TAMAYA SOLAR",
+        "categoria": "Central",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-01809",
+        "nombre": "1831_S/E CENTRAL DIESEL TAMAYA",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-01815",
+        "nombre": "1839_S/E CENTRAL TOCOPILLA",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-01875",
+        "nombre": "1900_S/E MANTOS DE LA LUNA",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-01883",
+        "nombre": "1908_S/E NORGENER",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-01919",
+        "nombre": "1946_TAP OFF BARRILES",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-01939",
+        "nombre": "1985_S/E TOCOPILLA",
+        "categoria": "Subestación",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-03281",
+        "nombre": "387_TER TOCOPILLA",
+        "categoria": "Central",
+        "zonas": [
+          "Area DMC"
+        ]
+      }
+    ],
+    "lineas": [
+      {
+        "id": "GV-00621",
+        "nombre": "1009_CENTRAL DIESEL TAMAYA - A 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00622",
+        "nombre": "1010_CENTRAL DIESEL TAMAYA - SALAR 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00638",
+        "nombre": "1030_TAP OFF BARRILES - MANTOS DE LA LUNA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00208",
+        "nombre": "1104_NORGENER - CRUCERO 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00651",
+        "nombre": "1373_CENTRAL TOCOPILLA - A 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      },
+      {
+        "id": "GV-00652",
+        "nombre": "1374_CENTRAL TOCOPILLA - CENTRAL DIESEL TAMAYA 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "Area DMC"
+        ]
+      }
+    ],
+    "netbilling": []
+  }
+}
