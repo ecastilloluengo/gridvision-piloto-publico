@@ -1,8 +1,8 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-23 05:49",
+  "catalogoActualizadoEn": "2026-12-23 12:09",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-23T10:15:35+00:00",
+  "ultimaConsultaExitosa": "2026-12-23T17:08:28+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
@@ -27,6 +27,27 @@
       "archivoImpactos": "data/dmc/A695-1_2026_impactos.json",
       "observacion": "Preferentemente durante la tarde-noche, con precipitaciones aisladas",
       "archivoDocumento": "data/dmc/A695-1_2026_documento.json"
+    },
+    {
+      "codigo": "A712/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Precipitaciones",
+      "titulo": "Precipitaciones Normales a Moderadas en zonas de las regiones de Arica y Parinacota y Tarapacá",
+      "desdeTexto": "la tarde del viernes 25 de diciembre del 2026",
+      "hastaTexto": "la mañana del sábado 26 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-25",
+      "fechaFinDia": "2026-12-26",
+      "fechaEmision": "2026-12-23T12:04:00-03:00",
+      "regiones": [
+        "Arica y Parinacota",
+        "Tarapacá"
+      ],
+      "numeroPoligonos": 4,
+      "archivoGeojson": "data/dmc/A712_2026.geojson",
+      "archivoCobertura": "data/dmc/A712_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A712_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A712_2026_documento.json"
     },
     {
       "codigo": "A699-2/2026",
@@ -54,29 +75,47 @@
       "archivoDocumento": "data/dmc/A699-2_2026_documento.json"
     },
     {
-      "codigo": "A684-12/2026",
+      "codigo": "A684-13/2026",
       "tipo": "Aviso",
       "fenomeno": "Altas Temperaturas",
-      "titulo": "Altas Temperaturas en zonas desde la región de Arica y Parinacota a la región de Valparaíso",
-      "desdeTexto": "la tarde del martes 22 de diciembre del 2026",
+      "titulo": "Altas Temperaturas en zonas desde la región de Arica y Parinacota a la región de Atacama",
+      "desdeTexto": "la mañana del miércoles 23 de diciembre del 2026",
       "hastaTexto": "la tarde del jueves 24 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-22",
+      "fechaInicioDia": "2026-12-23",
       "fechaFinDia": "2026-12-24",
-      "fechaEmision": "2026-12-22T15:51:00-03:00",
+      "fechaEmision": "2026-12-23T09:37:00-03:00",
       "regiones": [
         "Antofagasta",
         "Arica y Parinacota",
         "Atacama",
-        "Coquimbo",
-        "Tarapacá",
-        "Valparaíso"
+        "Tarapacá"
       ],
-      "numeroPoligonos": 13,
-      "archivoGeojson": "data/dmc/A684-12_2026.geojson",
-      "archivoCobertura": "data/dmc/A684-12_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A684-12_2026_impactos.json",
+      "numeroPoligonos": 7,
+      "archivoGeojson": "data/dmc/A684-13_2026.geojson",
+      "archivoCobertura": "data/dmc/A684-13_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A684-13_2026_impactos.json",
       "observacion": "",
-      "archivoDocumento": "data/dmc/A684-12_2026_documento.json"
+      "archivoDocumento": "data/dmc/A684-13_2026_documento.json"
+    },
+    {
+      "codigo": "A710/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en la región de Magallanes",
+      "desdeTexto": "la tarde del miércoles 23 de diciembre del 2026",
+      "hastaTexto": "la noche del jueves 24 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-23",
+      "fechaFinDia": "2026-12-24",
+      "fechaEmision": "2026-12-23T09:17:00-03:00",
+      "regiones": [
+        "Magallanes"
+      ],
+      "numeroPoligonos": 2,
+      "archivoGeojson": "data/dmc/A710_2026.geojson",
+      "archivoCobertura": "data/dmc/A710_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A710_2026_impactos.json",
+      "observacion": "Probabilidad de precipitaciones fuertes en un corto período de tiempo",
+      "archivoDocumento": "data/dmc/A710_2026_documento.json"
     },
     {
       "codigo": "A700-2/2026",
@@ -122,22 +161,26 @@
       "archivoDocumento": "data/dmc/A701_2026_documento.json"
     },
     {
-      "codigo": "A709/2026",
+      "codigo": "A711/2026",
       "tipo": "Aviso",
-      "fenomeno": "Precipitaciones",
-      "titulo": "Precipitaciones Normales a Moderadas en Sector Tocopilla",
-      "desdeTexto": "la madrugada del miércoles 23 de diciembre del 2026",
-      "hastaTexto": "la mañana del miércoles 23 de diciembre del 2026",
+      "fenomeno": "Nubes Convectivas Tornádicas",
+      "titulo": "Probable desarrollo de Nubes Convectivas con características tornádicas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
+      "desdeTexto": "la tarde del miércoles 23 de diciembre del 2026",
+      "hastaTexto": "la tarde del miércoles 23 de diciembre del 2026",
       "fechaInicioDia": "2026-12-23",
       "fechaFinDia": "2026-12-23",
-      "fechaEmision": "2026-12-23T02:25:00-03:00",
-      "regiones": [],
-      "numeroPoligonos": 1,
-      "archivoGeojson": "data/dmc/A709_2026.geojson",
-      "archivoCobertura": "data/dmc/A709_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A709_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A709_2026_documento.json"
+      "fechaEmision": "2026-12-23T10:50:00-03:00",
+      "regiones": [
+        "La Araucanía",
+        "Los Lagos",
+        "Los Ríos"
+      ],
+      "numeroPoligonos": 6,
+      "archivoGeojson": "data/dmc/A711_2026.geojson",
+      "archivoCobertura": "data/dmc/A711_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A711_2026_impactos.json",
+      "observacion": "Probabilidad de intensos vientos locales arrachados y tornádicos",
+      "archivoDocumento": "data/dmc/A711_2026_documento.json"
     },
     {
       "codigo": "A707/2026",
@@ -184,5 +227,5 @@
       "archivoDocumento": "data/dmc/A704_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-23T07:15:35.402167-03:00"
+  "generadoEn": "2026-12-23T14:08:28.552576-03:00"
 }

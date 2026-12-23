@@ -1,0 +1,261 @@
+{
+  "codigo": "A712/2026",
+  "criterio": "intersección geográfica",
+  "advertencia": "Área del aviso: exposición potencial, no impacto confirmado.",
+  "totales": {
+    "activos": 19,
+    "lineas": 11,
+    "netbilling": 0
+  },
+  "elementos": {
+    "activos": [
+      {
+        "id": "GV-02627",
+        "nombre": "1722_PMGD HP COSAPILLA",
+        "categoria": "Central",
+        "zonas": [
+          "01a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01806",
+        "nombre": "1826_S/E CENTRAL CHAPIQUIÑA",
+        "categoria": "Subestación",
+        "zonas": [
+          "01a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01817",
+        "nombre": "1841_S/E CERRO COLORADO",
+        "categoria": "Subestación",
+        "zonas": [
+          "01b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01826",
+        "nombre": "1850_S/E COLLAHUASI",
+        "categoria": "Subestación",
+        "zonas": [
+          "01b_cordillera"
+        ]
+      },
+      {
+        "id": "GV-01827",
+        "nombre": "1851_S/E COLLAHUASI SALA ELECTRICA 3501",
+        "categoria": "Subestación",
+        "zonas": [
+          "01b_cordillera"
+        ]
+      },
+      {
+        "id": "GV-01828",
+        "nombre": "1852_S/E COLLAHUASI SALA ELECTRICA 3502",
+        "categoria": "Subestación",
+        "zonas": [
+          "01b_cordillera"
+        ]
+      },
+      {
+        "id": "GV-01829",
+        "nombre": "1853_S/E COLLAHUASI UNITARIA N°1",
+        "categoria": "Subestación",
+        "zonas": [
+          "01b_cordillera"
+        ]
+      },
+      {
+        "id": "GV-01830",
+        "nombre": "1854_S/E COLLAHUASI UNITARIA N°2",
+        "categoria": "Subestación",
+        "zonas": [
+          "01b_cordillera"
+        ]
+      },
+      {
+        "id": "GV-01831",
+        "nombre": "1855_S/E COLLAHUASI UNITARIA N°3",
+        "categoria": "Subestación",
+        "zonas": [
+          "01b_cordillera"
+        ]
+      },
+      {
+        "id": "GV-01832",
+        "nombre": "1856_S/E COLLAHUASI UNITARIA N°4",
+        "categoria": "Subestación",
+        "zonas": [
+          "01b_cordillera"
+        ]
+      },
+      {
+        "id": "GV-01863",
+        "nombre": "1888_S/E LA CASCADA HMC (SAGASCA)",
+        "categoria": "Subestación",
+        "zonas": [
+          "01b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01898",
+        "nombre": "1923_S/E QUEBRADA BLANCA",
+        "categoria": "Subestación",
+        "zonas": [
+          "01b_cordillera"
+        ]
+      },
+      {
+        "id": "GV-01925",
+        "nombre": "1957_TAP OFF EL AGUILA",
+        "categoria": "Subestación",
+        "zonas": [
+          "01a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01940",
+        "nombre": "1986_S/E UJINA",
+        "categoria": "Subestación",
+        "zonas": [
+          "01b_cordillera"
+        ]
+      },
+      {
+        "id": "GV-02104",
+        "nombre": "2234_S/E TIQUIMA",
+        "categoria": "Subestación",
+        "zonas": [
+          "01b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02105",
+        "nombre": "2235_S/E PUQUIOS",
+        "categoria": "Subestación",
+        "zonas": [
+          "01b_cordillera"
+        ]
+      },
+      {
+        "id": "GV-02106",
+        "nombre": "2236_S/E PAGUANA",
+        "categoria": "Subestación",
+        "zonas": [
+          "01b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-02589",
+        "nombre": "380_HP CHAPIQUIÑA",
+        "categoria": "Central",
+        "zonas": [
+          "01a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-03350",
+        "nombre": "396_TER UJINA",
+        "categoria": "Central",
+        "zonas": [
+          "01b_cordillera"
+        ]
+      }
+    ],
+    "lineas": [
+      {
+        "id": "GV-00636",
+        "nombre": "1028_POZO ALMONTE - CERRO COLORADO 110KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "01b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00178",
+        "nombre": "1060_COLLAHUASI - QUEBRADA BLANCA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "01b_cordillera"
+        ]
+      },
+      {
+        "id": "GV-00192",
+        "nombre": "1083_ENCUENTRO - COLLAHUASI 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "01b_cordillera",
+          "01b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00204",
+        "nombre": "1098_LAGUNAS - COLLAHUASI 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "01b_cordillera",
+          "01b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00904",
+        "nombre": "1136_CENTRAL CHAPIQUIÑA - ARICA 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "01a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00911",
+        "nombre": "1143_POZO ALMONTE - LA CASCADA HMC (SAGASCA) 66KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "01b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-01058",
+        "nombre": "1230_TAP EL AGUILA - LLUTA 13.8KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "01a_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00302",
+        "nombre": "1542_LAGUNAS - PUQUIOS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "01b_cordillera",
+          "01b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00303",
+        "nombre": "1543_TIQUIMA - PAGUANA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "01b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00304",
+        "nombre": "1544_CHALLACOLLO - TIQUIMA 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "01b_precordillera"
+        ]
+      },
+      {
+        "id": "GV-00306",
+        "nombre": "1546_PAGUANA - PUQUIOS 220KV",
+        "categoria": "Línea de transmisión",
+        "zonas": [
+          "01b_cordillera",
+          "01b_precordillera"
+        ]
+      }
+    ],
+    "netbilling": []
+  }
+}

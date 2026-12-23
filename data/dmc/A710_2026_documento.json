@@ -1,0 +1,14 @@
+{
+  "codigo": "A710/2026",
+  "tipo": "Aviso",
+  "titulo": "Probables Tormentas Eléctricas en la región de Magallanes",
+  "fenomeno": "Tormentas Eléctricas",
+  "emisionTexto": "Miércoles 23 de diciembre del 2026 a las 09:17 hrs.",
+  "condicionSinoptica": "Inestabilidad atmosférica",
+  "desde": "la tarde del miércoles 23 de diciembre del 2026",
+  "hasta": "la noche del jueves 24 de diciembre del 2026",
+  "observacion": "Probabilidad de precipitaciones fuertes en un corto período de tiempo",
+  "textoZonaAfecta": "Magallanes",
+  "tablaTitulo": "",
+  "tablaFilas": []
+}
