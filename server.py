@@ -5,6 +5,7 @@ import time
 import secrets
 import threading
 import sys
+from fusionsolar_alarmas_v1 import AlarmasFusion, proteger_telemetria
 from fusionsolar_santa import PLANTAS as SANTA_PLANTAS, CACHE_SECONDS as SANTA_CACHE_SECONDS, cliente as cliente_santa
 
 from datetime import datetime
@@ -585,6 +586,9 @@ fusionsolar_cache_time = 0
 fusionsolar_cache_lock = (
     threading.Lock()
 )
+
+
+alarmas_fusion = AlarmasFusion(FUSIONSOLAR_PLANTAS, consultar_fusionsolar, fusionsolar_cache_lock)
 
 
 def actualizar_cache_fusionsolar():
@@ -1580,6 +1584,10 @@ class GridVisionHandler(SimpleHTTPRequestHandler):
                         and potencia_total_kw is not None
                         and not datos["_desactualizado"]
                     )
+
+                else:
+                    proteger_telemetria(respuesta, len(FUSIONSOLAR_PLANTAS[clave]["devIds"]))
+                    respuesta["alarmas"] = alarmas_fusion.obtener(clave)
 
                 self.send_response(200)
 

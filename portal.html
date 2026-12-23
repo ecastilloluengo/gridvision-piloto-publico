@@ -160,6 +160,11 @@
     display: none !important;
 }
 </style>
+<style id="gv-fusion-verificacion-v1">
+#solar-power-techo[data-gv-solar-historico="true"],
+#solar-power-paidahuen[data-gv-solar-historico="true"] { color: #f2c47d !important; }
+#solar-status-techo, #solar-status-paidahuen { white-space: normal; text-align: center; }
+</style>
 <style id="gv-resumen-pfv-v43-css">
 #solar-resumen-pfv {cursor:default; min-width:0;}
 #solar-resumen-pfv:hover {transform:none;}
@@ -927,12 +932,13 @@
 <script src="gv-offline-v50.js?v=20261213-v50"></script>
 <script src="portal-offline.js?v=20261213-v51"></script>
 <script src="portal-solax-alarmas-v1.js?v=1"></script>
-<script src="portal-meteo-v45.js?v=20261217-solax-alarmas1"></script>
+<script src="portal-fusion-alarmas-v1.js?v=1"></script>
+<script src="portal-meteo-v45.js?v=20261223-fusion-alarmas1"></script>
   <script src="portal-solax-diagnostico-potencias.js?v=8-20261126"></script>
-<script src="portal-alertas-pfv-v49.js?v=20261217-solax-alarmas1"></script>
+<script src="portal-alertas-pfv-v49.js?v=20261223-fusion-alarmas1"></script>
 <script src="components/alertas/estado-alertas.js"></script>
   <script src="gv-fusion-termico-v53.js?v=20261215-v532"></script>
-  <script src="fusionsolar-detalle-v461.js?v=20261215-v532"></script>
+  <script src="fusionsolar-detalle-v461.js?v=20261223-fusion-alarmas1"></script>
 <script id="gv-sidebar-v2-js">
 (() => {
   'use strict';

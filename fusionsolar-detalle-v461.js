@@ -138,9 +138,12 @@
     body.replaceChildren();
     const inversores = Array.isArray(datos.inversores) ? datos.inversores : [];
     const edad = valido(datos.edad_dato_segundos) ? Number(datos.edad_dato_segundos) : null;
-    const vigente = !historico && navigator.onLine && datos.datos_desactualizados!==true && edad !== null && edad >= 0 && edad <= LIMITE_EDAD && Date.now()-Date.parse(datos.actualizado_en)>=-120000 && Date.now()-Date.parse(datos.actualizado_en)<=LIMITE_EDAD*1000;
-    const mostrarLectura = vigente || historico;
-    const conTelemetria = inversores.filter(i => i && i.telemetria === true && valido(i.potencia_kw));
+    const fusion = window.GVFusionAlarmas;
+    const legado = fusion?.aplica(id);
+    const sinCom = legado && fusion.desconectada(datos);
+    const vigente = !sinCom && !historico && navigator.onLine && datos.datos_desactualizados!==true && edad !== null && edad >= 0 && edad <= LIMITE_EDAD && Date.now()-Date.parse(datos.actualizado_en)>=-120000 && Date.now()-Date.parse(datos.actualizado_en)<=LIMITE_EDAD*1000;
+    const mostrarLectura = !sinCom && (vigente || historico);
+    const conTelemetria = legado && !mostrarLectura ? [] : inversores.filter(i => i && i.telemetria === true && valido(i.potencia_kw));
     const completo = mostrarLectura && inversores.length > 0 && conTelemetria.length === inversores.length;
     const potencia = completo ? conTelemetria.reduce((s, i) => s + Number(i.potencia_kw), 0) : null;
     const nota = el('p', 'gv-fusion-nota',
@@ -148,12 +151,36 @@
       `Actualización: ${fechaLocal(datos.actualizado_en)}. ` +
       (historico ? 'HISTÓRICO — no representa el estado actual de los equipos.' : vigente ? `Dato vigente (hace ${Math.floor(edad / 60)} min).` : 'Dato desactualizado o sin hora verificable.'));
     body.append(nota);
+    if (legado) {
+      const a = !historico && navigator.onLine ? fusion.leer(datos) : null;
+      const bloque = el('section', 'gv-fusion-lista');
+      bloque.append(el('h3','gv-fusion-subtitulo','Alarmas activas FusionSolar'));
+      if (sinCom && fusion.vigente(datos) && !historico)
+        bloque.append(el('p','gv-fusion-aviso','Sin comunicación con la planta. No se puede confirmar generación ni falla de inversores.'));
+      if (!a) bloque.append(el('p','gv-fusion-aviso','Detalle de alarmas no verificado. Revisar FusionSolar Cloud.'));
+      else {
+        bloque.append(el('p','gv-fusion-nota', 'Consulta: ' + new Date(a.consulta_ms).toLocaleString('es-CL',{timeZone:'America/Santiago'}) + ' · Ventana de 30 días'));
+        if (!a.cantidad) bloque.append(el('p','gv-fusion-nota','Sin alarmas activas devueltas en esta consulta.'));
+        for (const alarma of a.activas) {
+          const fila = el('div','gv-fusion-fila');
+          const info = el('div','gv-fusion-equipo');
+          info.append(el('strong','',fusion.nombre(alarma)),
+            el('small','', 'Equipo: ' + alarma.equipo + (alarma.tipo_equipo ? ' · ' + alarma.tipo_equipo : '')),
+            el('small','', 'Código: ' + alarma.alarmId + ' · Severidad: ' + (alarma.severidad || 'No informada')),
+            el('small','', 'Inicio: ' + new Date(alarma.inicio_ms).toLocaleString('es-CL',{timeZone:'America/Santiago'})));
+          if (alarma.causa) info.append(el('small','', 'Causa informada: ' + alarma.causa));
+          fila.append(info);
+          bloque.append(fila);
+        }
+      }
+      body.append(bloque);
+    }
     const indicadores = el('div', 'gv-fusion-indicadores');
     agregarDato(indicadores, historico?'POTENCIA REGISTRADA TOTAL':'POTENCIA INSTANTANEA TOTAL', potencia === null ? 'No verificable' : `${fNum(potencia)} kW`, potencia === null || historico ? 'precaucion' : 'potencia');
     agregarDato(indicadores, 'EQUIPOS CON TELEMETRIA', `${conTelemetria.length}/${inversores.length}`);
-    agregarDato(indicadores, 'ESTADO DE DATOS', historico?'HISTÓRICO':vigente?'Vigente':'Desactualizado', vigente?'ok':'precaucion');
+    agregarDato(indicadores, 'ESTADO DE DATOS', sinCom?'Sin comunicación':historico?'HISTÓRICO':vigente?'Vigente':'Desactualizado', vigente?'ok':'precaucion');
     body.append(indicadores);
-    window.GVFusionTermicoV53?.paint(body, datos, id, historico);
+    if (!sinCom) window.GVFusionTermicoV53?.paint(body, datos, id, historico);
     body.append(el('p', 'gv-fusion-explicacion',
       historico?'Última consulta guardada en este dispositivo; no confirma disponibilidad actual.':'El contador de telemetría no representa disponibilidad operacional. La potencia total se confirma solo si todas las lecturas son válidas y están vigentes.'));
     const titulo = el('h3', 'gv-fusion-subtitulo', 'Detalle por inversor');
@@ -169,7 +196,7 @@
       const info = el('div', 'gv-fusion-equipo');
       info.append(el('strong', '', `Inversor ${n + 1}`),
         el('small', '', `ID: ${i.devId ?? 'No disponible'}${i.sn ? ' · SN: ' + i.sn : ''}`),
-        el('small', '', `Estado operativo API: ${i.estado_operacion ?? 'No informado'}`));
+        el('small', '', `Estado operativo API: ${legado && !mostrarLectura ? 'No verificable' : i.estado_operacion ?? 'No informado'}`));
       const valores = el('div', 'gv-fusion-valores');
       const datoEquipoValido = mostrarLectura && i.telemetria === true && valido(i.potencia_kw);
       valores.append(el('strong', datoEquipoValido && !historico ? 'gv-fusion-pot-ok' : '',

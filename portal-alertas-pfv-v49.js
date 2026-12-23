@@ -109,6 +109,10 @@
   }
   function vigenciaAlarma(id, datos, ahora = Date.now()) {
     if (PLANTAS[id].tipo === 'santa') return santaVigencia(datos, ahora);
+    if (PLANTAS[id].tipo === 'fusion') {
+      const fusion = window.GVFusionAlarmas;
+      if (fusion) return fusion.condicion(datos, ahora)?.vence || fusion.vigente(datos, ahora);
+    }
 
     if (id === 'lo-aguirre') {
       const alarmas = window.GVSolaxAlarmas?.leer(datos, ahora);
@@ -173,6 +177,10 @@
   function evaluar(id, datos) {
     const planta = PLANTAS[id];
     if (planta.tipo === 'santa') return santaCondicion(datos);
+    if (planta.tipo === 'fusion') {
+      const condicion = window.GVFusionAlarmas?.condicion(datos);
+      if (condicion) return condicion;
+    }
     if (planta.tipo === 'solax') {
       const alarmas = window.GVSolaxAlarmas?.leer(datos);
       if (alarmas?.cantidad > 0) return {firma:alarmas.firma, texto:alarmas.texto, nivel:'aviso'};
@@ -215,8 +223,8 @@
         return { firma: 'fusion-antiguo', texto: 'Datos FusionSolar desactualizados. Revisar plataforma.' };
       }
       const salud = String(datos?.estado || '').toUpperCase();
-      if (salud.includes('FALLA') || salud.includes('SIN COMUNICACION')) {
-        return { firma: 'fusion-estado:' + salud, texto: 'FusionSolar informa una condición anormal. Revisar plataforma.' };
+      if (salud.includes('FALLA')) {
+        return { firma: 'fusion-estado:' + salud, texto: 'FusionSolar informa una falla de planta. Tipo de falla no confirmado; revisar plataforma.' };
       }
       const faltantes = equipos.filter(e => e.telemetria !== true || numero(e.potencia_kw) === null);
       if (faltantes.length) {
@@ -268,6 +276,9 @@
         if (alarmas.cantidad > 0) return {...resultado('aviso', alarmas.texto), firma:alarmas.firma};
         cantidad = vigentes.filter(e => numero(e.potencia_ac) !== null && String(e.potencia_ac).trim() !== '').length;
       } else {
+        const fusion = window.GVFusionAlarmas;
+        const condicion = fusion?.condicion(datos, ahora);
+        if (condicion) return {...resultado('aviso', condicion.texto), firma:condicion.firma};
         if (vigenciaAlarma(id, datos, ahora) <= ahora) return resultado('sin-datos', mensajeConexion);
         const salud = String(datos?.estado || '').toUpperCase();
         if (salud.includes('FALLA')) return resultado('falla', 'FusionSolar informa una falla vigente. Revisar plataforma.');
@@ -280,6 +291,8 @@
       const otra = evaluar(id, datos);
       if (otra?.firma?.includes('potencia:')) return resultado('potencia', otra.texto);
       if (otra) return resultado('aviso', otra.texto);
+      if (planta.tipo === 'fusion' && !window.GVFusionAlarmas?.leer(datos, ahora))
+        return resultado('sin-datos', 'Telemetría vigente. Consulta de alarmas no verificada.');
       return resultado('normal', 'Telemetría vigente y sin avisos detectados en dos consultas.');
     }
     // GV PFV V3: mecanismo nativo validado en Edge; no confundir show con entrega fisica.
@@ -653,7 +666,7 @@
     const boton = contenedor.querySelector('.pfv-silenciar');
     // Una interrupcion del backend suspende el sonido, pero conserva visible
     // la ultima alarma como dato NO verificado hasta recuperar telemetria.
-    if (e.sinConexion || (['santa','solax'].includes(PLANTAS[id].tipo) && e.datoRecibido && !(e.vigenteHasta > Date.now()))) {
+    if (e.sinConexion || (['santa','solax','fusion'].includes(PLANTAS[id].tipo) && e.datoRecibido && !(e.vigenteHasta > Date.now()))) {
       contenedor.dataset.nivel = 'sin-conexion';
       if (PLANTAS[id].tipo === 'solax') {
         const sinDatos = 'Alarmas o telemetría SolaX no verificables. Revisar SolaX Cloud.';
@@ -664,15 +677,20 @@
           : (PLANTAS[id].tipo === 'santa' ? 'Alarmas no verificadas. Revisar FusionSolar.' : '⚠ Sin conexión. Revisar directamente la página del fabricante.');
       }
       boton.hidden = true;
+    } else if (PLANTAS[id].tipo === 'fusion' && e.activa.startsWith('fusion-real:') && !(e.alarmaFusionHasta > Date.now())) {
+      contenedor.dataset.nivel = 'sin-conexion';
+      texto.textContent = 'Última alarma NO verificada: ' + e.mensaje + '. Revisar FusionSolar.';
+      boton.hidden = true;
     } else if (e.activa) {
       const silenciada = reconocida(id);
       contenedor.dataset.nivel = silenciada ? 'reconocida' : (e.nivel === 'aviso' ? 'aviso' : 'alarma');
       texto.textContent = (silenciada ? '✓ Reconocida en este PC. ' : '🔔 ') + e.mensaje;
       boton.hidden = silenciada;
     } else {
-      contenedor.dataset.nivel = 'normal';
-      texto.textContent = !e.datoRecibido ? 'Esperando lecturas…'
-        : (e.candidato ? 'Verificando lectura anormal\u2026' : PLANTAS[id].tipo === 'santa' ? 'Sin alarmas activas (30 d\u00edas)' : 'Sin avisos detectados');
+      const fusionPendiente = PLANTAS[id].tipo === 'fusion' && e.datoRecibido && !(e.alarmaFusionHasta > Date.now());
+      contenedor.dataset.nivel = fusionPendiente ? 'sin-conexion' : 'normal';
+      texto.textContent = fusionPendiente && !e.candidato ? 'Telemetría vigente. Alarmas FusionSolar no verificadas.' : !e.datoRecibido ? 'Esperando lecturas…'
+        : (e.candidato ? 'Verificando lectura anormal\u2026' : ['santa','fusion'].includes(PLANTAS[id].tipo) ? 'Sin alarmas activas (30 d\u00edas)' : 'Sin avisos detectados');
       boton.hidden = true;
     }
   }
@@ -716,7 +734,21 @@
       estado.sinConexion = 0;
       estado.datoRecibido = true;
       confirmarCierreRealSolax(id, datos);
-      actualizarCondicion(id, evaluar(id, datos));
+      if (PLANTAS[id].tipo === 'fusion') {
+        const alarmas = window.GVFusionAlarmas?.leer(datos);
+        estado.alarmaFusionHasta = alarmas?.vence || 0;
+        const condicion = evaluar(id, datos);
+        // Nunca interpretar una consulta no verificada como cierre de una alarma real.
+        if (estado.activa.startsWith('fusion-real:') && !alarmas && !condicion) {
+          pintar(id);
+          return;
+        }
+        if (estado.activa.startsWith('fusion-real:') && alarmas?.cantidad === 0) {
+          estado.activa = ''; estado.mensaje = ''; estado.candidato = ''; estado.repetidas = 0;
+          limpiarReconocimiento(id);
+        }
+        actualizarCondicion(id, condicion);
+      } else actualizarCondicion(id, evaluar(id, datos));
     } catch (error) {
       if (epoca !== epocaConexion) return;
       if (!avisoRecibido) avisoPFV.recibir(id, avisoPFV.conexion());
@@ -755,12 +787,13 @@
     }
   }
   function comprobarSonido() {
-    for (const id of ['santa-leonides','santa-berta','lo-aguirre']) pintar(id);
+    for (const id of Object.keys(PLANTAS)) pintar(id);
     if (!navigator.onLine) return;
     if (Object.keys(PLANTAS).some(id =>
       estados[id].activa &&
       !estados[id].sinConexion &&
       estados[id].vigenteHasta > Date.now() &&
+      (!estados[id].activa.startsWith('fusion-real:') || estados[id].alarmaFusionHasta > Date.now()) &&
       !reconocida(id))) {
       emitirTresPitidos();
     }
@@ -850,7 +883,7 @@
       const estado = estados[id];
 
       estado.sinConexion = 1;
-      if (!['santa','solax'].includes(PLANTAS[id].tipo)) estado.activa = '';
+      if (!['santa','solax','fusion'].includes(PLANTAS[id].tipo)) estado.activa = '';
       estado.vigenteHasta = 0;
       estado.candidato = '';
       estado.repetidas = 0;

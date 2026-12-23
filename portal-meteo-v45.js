@@ -414,6 +414,14 @@ window.GVPortalContadoresOffline = {
 
       if (!elemento?.dataset.gvSolarHistorico) return;
 
+      if (['techo','paidahuen'].includes(id)) {
+        elemento.textContent = 'No verificable';
+        elemento.title = 'No hay potencia actual verificable';
+        const etiqueta = elemento.parentElement?.querySelector('span');
+        if (etiqueta) etiqueta.textContent = 'Potencia actual';
+        return;
+      }
+
       const dato = leer(id);
       const noche = esNochePFV(id, ahora);
 
@@ -667,6 +675,18 @@ window.GVPortalContadoresOffline = {
         elemento.dataset.gvSolarHistorico = 'true';
       }
 
+      if (['techo','paidahuen'].includes(id)) {
+        etiquetas(id, false);
+        for (const [campo, texto] of Object.entries({power:'No verificable',energy:'-- kWh',inverters:'-- / 4'})) {
+          const elemento = el(id, campo);
+          if (elemento) {
+            elemento.textContent = texto;
+            elemento.title = 'Dato actual no verificable';
+          }
+        }
+        const etiqueta = el(id, 'inverters')?.parentElement?.querySelector('span');
+        if (etiqueta) etiqueta.textContent = 'Inversores informados';
+      }
       actualizarPotenciaHistorica(id);
       pintarEnergiaSolax(id);
 
@@ -682,9 +702,9 @@ window.GVPortalContadoresOffline = {
 
         estado.classList.add('estado-espera');
 
-        estado.textContent = dato
-          ? 'HISTORICO'
-          : 'SIN RESPALDO';
+        estado.textContent = ['techo','paidahuen'].includes(id)
+          ? 'SIN DATOS VIGENTES'
+          : dato ? 'HISTORICO' : 'SIN RESPALDO';
 
         estado.title = dato
           ? 'Ultimo estado conocido: ' + dato.valores.status
@@ -697,7 +717,9 @@ window.GVPortalContadoresOffline = {
 
       if (actualizacion) {
 
-        actualizacion.textContent = dato
+        actualizacion.textContent = ['techo','paidahuen'].includes(id)
+          ? (dato ? 'Última lectura completa: ' + fecha(dato.fuente) + ' · No vigente' : 'Sin lectura eléctrica verificable')
+          : dato
           ? 'Historico: ' + fecha(dato.fuente) +
             ' | Ult. estado: ' + dato.valores.status
           : 'Sin lectura electrica guardada';
@@ -764,9 +786,9 @@ window.GVPortalContadoresOffline = {
           falla ? 'estado-error' : 'estado-espera'
         );
 
-        estado.textContent = falla
-          ? 'FALLA'
-          : 'PARCIAL';
+        estado.textContent = ['techo','paidahuen'].includes(id) && /SIN COMUNICACI[ÓO]N/.test(estadoActual)
+          ? 'SIN COMUNICACIÓN'
+          : falla ? 'FALLA' : 'PARCIAL';
 
         estado.title =
           'Estado informado en la consulta actual: ' +
@@ -780,7 +802,7 @@ window.GVPortalContadoresOffline = {
         actualizacion.textContent =
           'Consulta parcial: ' + estadoActual +
           (respaldo
-            ? ' | Valores historicos: ' + fecha(respaldo.fuente)
+            ? (['techo','paidahuen'].includes(id) ? ' | Última lectura completa: ' : ' | Valores historicos: ') + fecha(respaldo.fuente)
             : ' | Sin respaldo completo');
       }
 
@@ -797,7 +819,7 @@ window.GVPortalContadoresOffline = {
           inversores.parentElement?.querySelector('span');
 
         if (etiqueta) {
-          etiqueta.textContent = 'Inversores';
+          etiqueta.textContent = ['techo','paidahuen'].includes(id) ? 'Inversores informados' : 'Inversores';
         }
       }
     }
@@ -2183,7 +2205,7 @@ async function cargarClima(id, zona) {
           ? datos.inversores
           : [];
 
-      const inversoresDisponibles =
+      const inversoresDisponibles = /SIN COMUNICACI[ÓO]N/.test(String(datos?.estado || '').toUpperCase()) || datos.datos_desactualizados === true ? 0 :
         inversoresFusion.filter(
           inversor =>
             inversor
@@ -2193,7 +2215,7 @@ async function cargarClima(id, zona) {
       actualizarInversoresSolar(
         id,
         inversoresDisponibles,
-        inversoresFusion.length
+        4
       );
 
       const potencia =
@@ -2257,7 +2279,9 @@ async function cargarClima(id, zona) {
         Number(datos.energia_hoy_kwh) >= 0 &&
         inversoresFusion.length === 4 &&
         inversoresDisponibles === 4 &&
-        !['SIN DATOS', 'SIN COMUNICACION', 'DESCONOCIDO'].includes(estado);
+        !/SIN COMUNICACI[ÓO]N/.test(String(datos?.estado || '').toUpperCase()) &&
+        !['SIN DATOS', 'SIN COMUNICACION', 'DESCONOCIDO'].includes(estado) &&
+        datos.datos_desactualizados !== true && datos.potencia_completa !== false;
 
       if (lecturaCompleta) {
         solarOffline.guardar(id, new Date(instante).toISOString());
