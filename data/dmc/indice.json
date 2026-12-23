@@ -1,8 +1,8 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-23 12:09",
+  "catalogoActualizadoEn": "2026-12-23 14:37",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-23T17:08:28+00:00",
+  "ultimaConsultaExitosa": "2026-12-23T18:09:09+00:00",
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
@@ -48,6 +48,30 @@
       "archivoImpactos": "data/dmc/A712_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A712_2026_documento.json"
+    },
+    {
+      "codigo": "A700-3/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Precipitaciones",
+      "titulo": "Precipitaciones Normales a Moderadas en zonas desde la región de Ñuble a la región de Los Lagos",
+      "desdeTexto": "la mañana del miércoles 23 de diciembre del 2026",
+      "hastaTexto": "la mañana del viernes 25 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-23",
+      "fechaFinDia": "2026-12-25",
+      "fechaEmision": "2026-12-23T14:32:00-03:00",
+      "regiones": [
+        "Biobío",
+        "La Araucanía",
+        "Los Lagos",
+        "Los Ríos",
+        "Ñuble"
+      ],
+      "numeroPoligonos": 12,
+      "archivoGeojson": "data/dmc/A700-3_2026.geojson",
+      "archivoCobertura": "data/dmc/A700-3_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A700-3_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A700-3_2026_documento.json"
     },
     {
       "codigo": "A699-2/2026",
@@ -118,31 +142,6 @@
       "archivoDocumento": "data/dmc/A710_2026_documento.json"
     },
     {
-      "codigo": "A700-2/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Precipitaciones",
-      "titulo": "Precipitaciones Normales a Moderadas en zonas desde la región de Ñuble a la región de Aysén",
-      "desdeTexto": "la tarde del martes 22 de diciembre del 2026",
-      "hastaTexto": "la madrugada del jueves 24 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-22",
-      "fechaFinDia": "2026-12-24",
-      "fechaEmision": "2026-12-22T12:30:00-03:00",
-      "regiones": [
-        "Aysén",
-        "Biobío",
-        "La Araucanía",
-        "Los Lagos",
-        "Los Ríos",
-        "Ñuble"
-      ],
-      "numeroPoligonos": 14,
-      "archivoGeojson": "data/dmc/A700-2_2026.geojson",
-      "archivoCobertura": "data/dmc/A700-2_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A700-2_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A700-2_2026_documento.json"
-    },
-    {
       "codigo": "A701/2026",
       "tipo": "Aviso",
       "fenomeno": "Viento",
@@ -159,6 +158,27 @@
       "archivoImpactos": "data/dmc/A701_2026_impactos.json",
       "observacion": "Probabilidad de tormentas de arena",
       "archivoDocumento": "data/dmc/A701_2026_documento.json"
+    },
+    {
+      "codigo": "AA212/2026",
+      "tipo": "Alerta",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Tormentas Eléctricas en cordillera de las regiones de Arica y Parinacota y Tarapacá",
+      "desdeTexto": "la tarde del miércoles 23 de diciembre del 2026",
+      "hastaTexto": "la noche del miércoles 23 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-23",
+      "fechaFinDia": "2026-12-23",
+      "fechaEmision": "2026-12-23T14:29:00-03:00",
+      "regiones": [
+        "Arica y Parinacota",
+        "Tarapacá"
+      ],
+      "numeroPoligonos": 2,
+      "archivoGeojson": "data/dmc/AA212_2026.geojson",
+      "archivoCobertura": "data/dmc/AA212_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/AA212_2026_impactos.json",
+      "observacion": "Preferentemente durante la tarde-noche, con precipitaciones aisladas",
+      "archivoDocumento": "data/dmc/AA212_2026_documento.json"
     },
     {
       "codigo": "A711/2026",
@@ -227,5 +247,10 @@
       "archivoDocumento": "data/dmc/A704_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-23T14:08:28.552576-03:00"
+  "generadoEn": "2026-12-23T15:09:09.219550-03:00",
+  "snapshotV14": {
+    "archivo": "data/dmc/snapshot_v14.json",
+    "sha256": "bd91d5d59d20656dcc49bf37e0485c97a1c249f10f881666fa31d95458c59125",
+    "bytes": 744803
+  }
 }
