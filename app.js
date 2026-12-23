@@ -1,3 +1,5 @@
+// Marcas locales de rendimiento; no envían información a ningún servidor.
+window.performance?.mark?.("gv:mapa-inicio");
 const mapa = L.map("mapa", {
     preferCanvas: true,
     center: [-33.45, -70.66],
@@ -112,9 +114,16 @@ function abrirUbicacionCompartidaDesdeURL() {
              Longitud: ${longitud.toFixed(6)}`
         )
         .openPopup();
+    return true;
 }
 
-abrirUbicacionCompartidaDesdeURL();
+// Fijar el encuadre antes de solicitar los primeros mosaicos.
+// No volver a mover el mapa al terminar la carga de los activos.
+if (!abrirUbicacionCompartidaDesdeURL()) {
+    mapa.fitBounds([[-56.5, -76.5], [-17.0, -65.0]], {
+        padding: [25, 25], animate: false
+    });
+}
 
 // ======================================================
 // ABRIR SENAPRED DESDE PORTAL
@@ -319,7 +328,16 @@ console.log("Seguimiento de ubicación detenido");
 
 const controlUbicacion = new ControlUbicacion();
 
-mapa.addControl(controlUbicacion);
+// El control unificado se instala al finalizar el DOM. Solo si falla
+// su instalación mostramos el control anterior como respaldo.
+function instalarUbicacionLegadaSiNecesaria() {
+    window.setTimeout(() => {
+        if (!window.GridVisionNavigationV1) mapa.addControl(controlUbicacion);
+    }, 0);
+}
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", instalarUbicacionLegadaSiNecesaria, {once:true});
+} else instalarUbicacionLegadaSiNecesaria();
 
 L.control.zoom({
     position: "topleft"
@@ -386,6 +404,7 @@ mapa.on("locationfound", function (evento) {
 });
 
 mapa.on("locationerror", function (evento) {
+    if (!seguimientoActivo) return;
     console.error("Error de geolocalización:", evento.message);
 
     alert(
@@ -470,7 +489,7 @@ function crearMapaSatelitalEsri() {
             // Así Leaflet solicita los mosaicos reales
             // de zoom 18 y 19 cuando estén disponibles.
 
-            updateWhenIdle: false,
+            updateWhenIdle: true,
 
             keepBuffer: 4,
 
@@ -514,7 +533,7 @@ const etiquetasSatelitales = L.tileLayer(
 
         maxZoom: 19,
 
-        updateWhenIdle: false,
+        updateWhenIdle: true,
 
         keepBuffer: 4,
 
@@ -628,6 +647,10 @@ return true;
 
 // Mapa visible al iniciar GridVision
 // Sat?lite HD + etiquetas
+// Medir la primera carga de mosaicos sin bloquear la interfaz.
+mapaSatelitalImagen.once("load", () => {
+    window.performance?.measure?.("GV: mapa base (primer lote)", "gv:mapa-inicio");
+});
 mapaSatelital.addTo(mapa);
 
         L.control.scale({
@@ -3072,7 +3095,7 @@ async function cargarPuntos() {
         onEachFeature(feature, layer) {
             window.GridVisionElectricHover?.register(mapa, layer, feature.properties.nombre);
             layer.bindPopup(
-                crearPopup(
+                () => crearPopup(
                     feature.properties,
                     feature.geometry.coordinates
                 )
@@ -3238,36 +3261,12 @@ async function iniciarGridVision() {
             "es-CL"
         );
 
-        const limitesChile = [
-            [-56.5, -76.5],
-            [-17.0, -65.0]
-        ];
-
-        const parametrosInicio =
-            new URLSearchParams(
-                window.location.search
-            );
-
-        const tieneUbicacionEnURL =
-            parametrosInicio.has("lat")
-            && parametrosInicio.has("lng");
-
-        // Si GridVision se abri? desde una ubicaci?n
-        // espec?fica, respetamos ese zoom y posici?n.
-        if (!tieneUbicacionEnURL) {
-            mapa.fitBounds(
-                limitesChile,
-                {
-                    padding: [25, 25]
-                }
-            );
-        }
-
         // Si GridVision fue abierto desde una
         // alerta meteorologica del Portal,
         // ahora que los activos ya estan cargados,
         // enfocamos el activo y abrimos su popup.
         abrirClimaDesdeURL();
+        window.performance?.measure?.("GV: activos listos", "gv:mapa-inicio");
 
         estado.textContent = "Carga datos";
         estado.dataset.carga = "ok";

@@ -3,7 +3,7 @@
   'use strict';
   const scriptURL = document.currentScript?.src || location.href;
   function iniciarNavegacion() {
-  const VERSION = 'gv-nav-v50-offline-20261213'; // GV_PERSISTENCIA_OFFLINE_V2
+  const VERSION = 'gv-nav-rendimiento-v1-20261223'; // GV_PERSISTENCIA_OFFLINE_V2
   const CACHE = 'gridvision-nav-offline-v1';
   const METADATA = '__gv-nav-offline-ready-v1.json';
   const ROOT = new URL('../../', scriptURL);
@@ -26,18 +26,22 @@
   let marker = null;
   let accuracyCircle = null;
   let lastFix = null;
+  let lastPopupText = '';
   let statusEl, followBtn, locateBtn, downloadBtn, offlineMenuBtn, baseBtn, storageEl;
-  let preparing=false, stateSequence=0;
+  let preparing=false, stateSequence=0, stateCheck=null;
+  // No reescribir texto/atributos si el estado visible sigue siendo el mismo.
+  const setText=(el,text)=>{if(el && el.textContent!==text)el.textContent=text;};
+  const setAttr=(el,name,value)=>{if(el && el.getAttribute(name)!==value)el.setAttribute(name,value);};
   const absolute = name => new URL(name, ROOT).href;
   const clean = href => {const url = new URL(href, ROOT); url.search=''; url.hash=''; return url.href;};
   const inScope = url => url.origin === ROOT.origin && url.pathname.startsWith(ROOT.pathname);
   function status(message, kind='normal') {
     if (!statusEl) return;
-    statusEl.textContent = message;
-    statusEl.dataset.kind = kind;
+    setText(statusEl,message);
+    setAttr(statusEl,'data-kind',kind);
     if (offlineMenuBtn) {
-      offlineMenuBtn.dataset.kind = kind;
-      offlineMenuBtn.title = 'Navegación y SEN offline · ' + message;
+      setAttr(offlineMenuBtn,'data-kind',kind);
+      setAttr(offlineMenuBtn,'title','Navegación y SEN offline · ' + message);
     }
   }
   function oldGpsHide() {
@@ -55,38 +59,54 @@
     const lat = pos.coords.latitude, lon = pos.coords.longitude;
     const accuracy = Math.max(0, Number(pos.coords.accuracy)||0);
     if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+    const first = !lastFix;
+    const moved = first || lastFix.lat!==lat || lastFix.lon!==lon;
+    const accuracyChanged = first || lastFix.accuracy!==accuracy;
     lastFix = {lat,lon,accuracy,at:pos.timestamp};
     const latlng = L.latLng(lat,lon);
     if (!marker) {
       marker = L.circleMarker(latlng, {radius:8,color:'#fff',weight:3,
         fillColor:'#1976d2',fillOpacity:1,interactive:true}).addTo(map);
-    } else marker.setLatLng(latlng);
+    } else if (moved) marker.setLatLng(latlng);
     if (!accuracyCircle) {
       accuracyCircle = L.circle(latlng,{radius:accuracy,interactive:false,
         color:'#1976d2',weight:1,fillColor:'#1976d2',fillOpacity:.10}).addTo(map);
-    } else { accuracyCircle.setLatLng(latlng); accuracyCircle.setRadius(accuracy); }
-    marker.bindPopup('<strong>'+(gpsMode === 'locate' ? 'Ubicación puntual' : 'Seguimiento GPS')+'</strong><br>Latitud: '+lat.toFixed(6)+
-      '<br>Longitud: '+lon.toFixed(6)+'<br>Precisión aproximada: '+Math.round(accuracy)+' m',
-      {autoPan:false});
-    // Solo "Mi ubicación" cambia el zoom. Seguimiento conserva el zoom del usuario.
+    } else {
+      if (moved) accuracyCircle.setLatLng(latlng);
+      if (accuracyChanged) accuracyCircle.setRadius(accuracy);
+    }
+    const popupText='<strong>'+(gpsMode === 'locate' ? 'Ubicación puntual' : 'Seguimiento GPS')+'</strong><br>Latitud: '+lat.toFixed(6)+
+      '<br>Longitud: '+lon.toFixed(6)+'<br>Precisión aproximada: '+Math.round(accuracy)+' m';
+    if (!lastPopupText) marker.bindPopup(popupText,{autoPan:false});
+    else if (lastPopupText!==popupText) marker.setPopupContent(popupText);
+    lastPopupText=popupText;
+    // Solo "Mi ubicación" cambia el zoom. No provocar un nuevo moveend
+    // (mosaicos, etiquetas y otros controles) con cada lectura estacionaria.
     if (initial) map.setView(latlng, Math.min(17,map.getMaxZoom()), {animate:false});
-    else if (center) map.panTo(latlng,{animate:false});
-    status('GPS activo · precisión ±'+Math.round(accuracy)+' m'+(!navigator.onLine?' · sin internet':''),'ok');
+    else if (center) {
+      const pixel=map.latLngToContainerPoint(latlng), size=map.getSize();
+      if(first || Math.hypot(pixel.x-size.x/2,pixel.y-size.y/2)>=3)
+        map.panTo(latlng,{animate:false});
+    }
+    status((gpsMode==='locate'?'Ubicación puntual':'GPS activo')+' · precisión ±'+Math.round(accuracy)+' m'+
+      (gpsMode==='locate'?' · pulsa para ocultar':'')+(!navigator.onLine?' · sin internet':''),'ok');
   }
   function updateGpsButtons() {
     const located = gpsMode === 'locate';
     const following = gpsMode === 'follow';
     if (locateBtn) {
-      locateBtn.setAttribute('aria-pressed', String(located));
-      locateBtn.textContent = located ? '◎ Ocultar ubicación' : '◎ Mi ubicación';
-      locateBtn.title = located ? 'Desactivar mi ubicación' : 'Mostrar ubicación actual';
-      locateBtn.setAttribute('aria-label', locateBtn.title);
+      const title=located ? 'Desactivar mi ubicación' : 'Mostrar ubicación actual';
+      setAttr(locateBtn,'aria-pressed',String(located));
+      setText(locateBtn,located ? '◎ Ocultar ubicación' : '◎ Mi ubicación');
+      setAttr(locateBtn,'title',title);
+      setAttr(locateBtn,'aria-label',title);
     }
     if (followBtn) {
-      followBtn.setAttribute('aria-pressed', String(following));
-      followBtn.textContent = following ? '■ Detener' : '▶ Seguir';
-      followBtn.title = following ? 'Detener seguimiento GPS' : 'Seguir el GPS sin cambiar el zoom';
-      followBtn.setAttribute('aria-label', followBtn.title);
+      const title=following ? 'Detener seguimiento GPS' : 'Seguir el GPS sin cambiar el zoom';
+      setAttr(followBtn,'aria-pressed',String(following));
+      setText(followBtn,following ? '■ Detener' : '▶ Seguir');
+      setAttr(followBtn,'title',title);
+      setAttr(followBtn,'aria-label',title);
     }
   }
   function clearGps() {
@@ -96,6 +116,7 @@
     if (marker) { map.removeLayer(marker); marker = null; }
     if (accuracyCircle) { map.removeLayer(accuracyCircle); accuracyCircle = null; }
     lastFix = null;
+    lastPopupText = '';
     gpsMode = 'off';
     updateGpsButtons();
   }
@@ -119,7 +140,6 @@
     navigator.geolocation.getCurrentPosition(pos=>{
       if (generation !== gpsGeneration || gpsMode !== 'locate') return;
       drawFix(pos,false,true);
-      if (lastFix) status('Ubicación puntual · precisión ±'+Math.round(lastFix.accuracy)+' m · pulsa para ocultar','ok');
     }, err=>gpsError(err,generation), GPS_OPTS);
   }
   function stopFollow() {
@@ -175,21 +195,28 @@
     try {const r=await cache.match(absolute(METADATA));if(r?.ok)meta=await r.json();}catch(_){}
     return {listo:missing.length===0,missing,archivos:files.length,fecha:meta.fecha||null};
   }
-  async function refreshOfflineState(){
+  function refreshOfflineState(){
+    if(preparing)return Promise.resolve();
+    if(stateCheck?.seq===stateSequence)return stateCheck.promise;
     const seq=++stateSequence;
+    const promise=checkOfflineState(seq).finally(()=>{if(stateCheck?.seq===seq)stateCheck=null;});
+    stateCheck={seq,promise};
+    return promise;
+  }
+  async function checkOfflineState(seq){
     try {
       const state=await readyState();
       let persistent=false;try{persistent=!!(await navigator.storage?.persisted?.());}catch(_){}
       if(seq!==stateSequence||preparing)return;
       if(!state)throw Error('Cache no disponible');
       if(storageEl){
-        storageEl.textContent=state.listo
+        setText(storageEl,state.listo
           ? 'SEN + mapa disponibles offline · '+state.archivos+' archivos'+(persistent?' · almacenamiento persistente':' · el navegador puede liberar espacio')
-          : 'Preparación pendiente · '+state.missing.length+' archivos por guardar';
-        storageEl.dataset.kind=state.listo?'ok':'warning';
+          : 'Preparación pendiente · '+state.missing.length+' archivos por guardar');
+        setAttr(storageEl,'data-kind',state.listo?'ok':'warning');
       }
-      if(offlineMenuBtn){offlineMenuBtn.textContent=state.listo?'SEN offline ✓':'SEN offline';offlineMenuBtn.dataset.ready=String(state.listo);}
-      downloadBtn.textContent=state.listo?'✓ Verificar / completar offline':'⬇ Preparar SEN + mapa offline';
+      if(offlineMenuBtn){setText(offlineMenuBtn,state.listo?'SEN offline ✓':'SEN offline');setAttr(offlineMenuBtn,'data-ready',String(state.listo));}
+      setText(downloadBtn,state.listo?'✓ Verificar / completar offline':'⬇ Preparar SEN + mapa offline');
       window.GVOfflineStorageState={...state,persistent:!!persistent};
     }catch(e){
       if(seq!==stateSequence||preparing)return;
@@ -451,7 +478,14 @@
   window.addEventListener('online',()=>{offlineStyle();status('Conexion recuperada. Recarga para actualizar clima y alertas.','warning');void refreshOfflineState();});
   window.addEventListener('pagehide',()=>{clearGps();liveObserver.disconnect();});
   window.GridVisionNavigationV1={version:VERSION,prepareOffline,stopFollow,refreshOfflineState};
-  window.addEventListener('pageshow',()=>void refreshOfflineState());
+  window.addEventListener('pageshow',event=>{
+    // La carga inicial ya verifica tras registrar el SW. Solo repetir al
+    // volver desde la caché de navegación, donde pagehide pausó el observer.
+    if(event.persisted){
+      liveObserver.observe(document.body,{childList:true,subtree:true});
+      offlineStyle();markLiveUnavailable();void refreshOfflineState();
+    }
+  });
   if ('serviceWorker' in navigator && window.isSecureContext) {
     navigator.serviceWorker.register(absolute('gridvision-sw.js'),{scope:ROOT.pathname})
       .then(()=>refreshOfflineState()).catch(err=>{console.warn('GridVision SW no disponible:',err);void refreshOfflineState();});
