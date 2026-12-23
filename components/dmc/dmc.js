@@ -1,8 +1,16 @@
 (() => {
     "use strict";
 
-    // Vista documental: copia manual, NO descarga ni refresco DMC en vivo.
+    // V14: vigilancia de la publicación documental DMC; no es una fuente en vivo.
     const RUTA_INDICE = "data/dmc/indice.json";
+    const RUTA_SNAPSHOT = "data/dmc/snapshot_v14.json";
+    const ES_RENDER = location.hostname === "gridvision-piloto-publico.onrender.com";
+    const UMBRAL_MS = 60 * 60 * 1000;
+    const PERIODO_MS = 60 * 1000;
+    const MAX_BYTES = 25 * 1024 * 1024;
+    let indiceActual = null, refresco = null, problemaFuente = "", respaldoLocal = false;
+    let rendererDmc = null, mapaPreparado = false, audioDmc = null, sonidoDmc = false;
+    let vigenciaVista = "", memoriaAvisos = null;
     const RUTA_PANEL = "components/dmc/dmc.html";
     const zonaHoraria = "America/Santiago";
     const porId = id => document.getElementById(id);
@@ -15,29 +23,44 @@
     let capaDmc = null;
     let capasCargadas = [];
     let capasDivisiones = [];
-    const capasPorCodigo = new Map();
-    const divisionesPorCodigo = new Map();
+    let capasPorCodigo = new Map();
+    let divisionesPorCodigo = new Map();
     let impactosPorAviso = new Map();
     let documentoSeleccionados = new Set();
     const nivelesVisibles = { aviso: true, alerta: true, alarma: true };
-    const geometriasVisibles = new Map();
-    const fichasCache = new Map();
+    let geometriasVisibles = new Map();
+    let fichasCache = new Map();
     // v13: detalle geográfico oficial de las fichas guardado en memoria.
-    const zonasResumenCache = new Map();
-    const zonasPendientes = new Map();
+    let zonasResumenCache = new Map();
+    let zonasPendientes = new Map();
     let ultimaConsultaDmc = null;
 
     function actualizarEstadoConsulta() {
         const estado = porId("dmc-estado-consulta");
         if (!estado) return;
         const instante = Date.parse(ultimaConsultaDmc);
-        if (!Number.isFinite(instante)) {
-            estado.textContent = "Última consulta exitosa sin confirmar";
-            return;
+        const edad = Date.now() - instante;
+        const atrasada = !Number.isFinite(instante) || edad > UMBRAL_MS || edad < -120000;
+        const sinRed = navigator.onLine === false;
+        const noVerificada = sinRed || respaldoLocal || Boolean(problemaFuente) || atrasada;
+        const titulo = sinRed ? "Sin internet · respaldo no actualizado" :
+            problemaFuente ? "⚠ Publicación no verificable · se conserva el respaldo" :
+            respaldoLocal ? "⚠ Respaldo local · publicación pendiente" :
+            atrasada ? "⚠ Actualización atrasada (más de 60 min o sin fecha)" : "Consulta DMC vigente";
+        const detalle = Number.isFinite(instante) ?
+            "Última consulta exitosa: " + formatoFecha(ultimaConsultaDmc) :
+            "Última consulta exitosa sin confirmar";
+        const cat = indiceActual?.catalogoActualizadoEn;
+        const horaCatalogo = cat ? cat.slice(0,10).split("-").reverse().join("-") + " " + cat.slice(11) : "";
+        const texto = titulo + " · " + detalle + (horaCatalogo ? " · Catálogo DMC: " + horaCatalogo : "");
+        if (estado.textContent !== texto) estado.textContent = texto;
+        estado.dataset.estado = noVerificada ? "atrasada" : "vigente";
+        const boton = porId("abrir-dmc");
+        if (boton) {
+            boton.dataset.dmcEstado = noVerificada ? "atrasada" : "vigente";
+            boton.title = texto;
+            boton.setAttribute("aria-label", "Vigilancia DMC. " + texto);
         }
-        const atrasada = Date.now() - instante > 3 * 60 * 60 * 1000;
-        estado.textContent = (atrasada ? "⚠ Actualización atrasada · " : "") +
-            "Última consulta exitosa: " + formatoFecha(ultimaConsultaDmc);
     }
     let fechaCopiaDmc = null;
     let focoAnterior = null;
@@ -366,7 +389,7 @@
         if (total) total.textContent = String(disponibles.length);
         const resumen = porId("dmc-resumen-corto-v10");
         if (resumen) resumen.textContent = `${visibles} seleccionados de ${disponibles.length} documentos · ` +
-            (fechaCopiaDmc ? `DMC: ${formatoFecha(fechaCopiaDmc)}` : "copia local sin fecha");
+            (fechaCopiaDmc ? `Importado: ${formatoFecha(fechaCopiaDmc)}` : "copia local sin fecha");
         const coincidencias = porId("dmc-coincidencias-v13");
         if (coincidencias) coincidencias.textContent =
             `${documentosEnLista().length} de ${disponibles.length} documentos en la lista`;
@@ -694,7 +717,8 @@
         }).join("");
     }
 
-    async function iniciarCapa() {
+    function prepararMapaDmc() {
+        if (mapaPreparado) return;
         const mapa = window.GridVisionMapa;
         if (!mapa || typeof L === "undefined") throw new Error("Mapa Leaflet no disponible");
         if (!mapa.getPane("dmcAvisos")) {
@@ -703,8 +727,7 @@
             mapa.getPane("dmcAvisos").style.zIndex = "345";
         }
         // Canvas permanece activo para la red eléctrica, SOLO DMC utiliza SVG.
-        const rendererDmc = L.svg({ pane: "dmcAvisos", padding: 0.5 });
-        capaDmc = L.featureGroup();
+        rendererDmc = L.svg({ pane: "dmcAvisos", padding: 0.5 });
         crearLeyendaMapa(mapa);
         // Respaldo para clics sobre zona bajo otros overlays del sistema eléctrico:
         // el mapa recibe el clic aunque el SVG meteorológico esté detrás.
@@ -712,17 +735,25 @@
             if (elementoFicha() && !elementoFicha().hidden) return;
             clickCobertura(evt);
         });
+        mapaPreparado = true;
+    }
+    function construirCapa(nuevo, documentos) {
+        prepararMapaDmc();
+        const etapa = { grupo: L.featureGroup(), capas: [], divisiones: [], porCodigo: new Map(),
+            divisionCodigo: new Map(), geometrias: new Map(), elementos: [], impactos: new Map(),
+            fichas: new Map(), zonas: new Map() };
         // Dibujar amarillo, luego naranjo y rojo. No infiere severidad SENAPRED.
         const prioridad = { aviso: 0, alerta: 1, alarma: 2 };
-        const orden = [...avisos].sort((a,b) => prioridad[obtenerNivel(a.tipo)] - prioridad[obtenerNivel(b.tipo)]);
+        const orden = [...nuevo.avisos].sort((a,b) => prioridad[obtenerNivel(a.tipo)] - prioridad[obtenerNivel(b.tipo)]);
         for (const a of orden) {
             // Geometrías originales intactas: una o varias zonas por documento.
-            const geoZonas = await leerJson(a.archivoGeojson);
+            const doc = documentos[a.codigo];
+            const geoZonas = doc.zonas;
             if (geoZonas.type !== "FeatureCollection") throw new Error("GeoJSON de zonas inválido");
             // Geometría visual unificada: elimina SOLAMENTE divisiones internas.
             // En futuros avisos sin cobertura preparada, se dibujan las zonas sin borde.
             const unificada = Boolean(a.archivoCobertura);
-            const geoVista = unificada ? await leerJson(a.archivoCobertura) : geoZonas;
+            const geoVista = unificada ? doc.cobertura : geoZonas;
             if (geoVista.type !== "FeatureCollection") throw new Error("GeoJSON de cobertura inválido");
             const capa = L.geoJSON(geoVista, {
                 pane: "dmcAvisos",
@@ -739,7 +770,7 @@
                     const c = SIMBOLOGIA[nivel];
                     l._dmcNivel = nivel;
                     l._dmcSinContorno = !unificada;
-                    elementosGeograficos.push(l);
+                    etapa.elementos.push(l);
                     const texto = unificada
                         ? `Cobertura consolidada: ${a.numeroPoligonos || 0} zonas`
                         : String(p.indice || "Zona DMC").replaceAll("_", " ");
@@ -753,10 +784,10 @@
                     l.on("add", () => actualizarEstilo(l));
                 }
             });
-            geometriasVisibles.set(a.codigo, (geoVista.features || []).map(f => f.geometry));
-            capaDmc.addLayer(capa);
-            capasPorCodigo.set(a.codigo, capa);
-            capasCargadas.push(capa);
+            etapa.geometrias.set(a.codigo, (geoVista.features || []).map(f => f.geometry));
+            etapa.grupo.addLayer(capa);
+            etapa.porCodigo.set(a.codigo, capa);
+            etapa.capas.push(capa);
             if (unificada) {
                 // Solo para inspección: trazar límites de zonas con trazo tenue.
                 // No tienen relleno y no interceptan clics sobre las líneas.
@@ -770,13 +801,14 @@
                         interactive: false
                     })
                 });
-                capasDivisiones.push(divisiones);
-                divisionesPorCodigo.set(a.codigo, divisiones);
+                etapa.divisiones.push(divisiones);
+                etapa.divisionCodigo.set(a.codigo, divisiones);
             }
-            impactosPorAviso.set(a.codigo, await leerJson(a.archivoImpactos));
+            etapa.impactos.set(a.codigo, doc.impactos);
+            etapa.fichas.set(a.codigo, doc.ficha);
+            etapa.zonas.set(a.codigo, String(doc.ficha.textoZonaAfecta || "").trim().replace(/\s*\n\s*/g," · "));
         }
-        pintarImpactos();
-        cambiarVisibilidad();
+        return etapa;
     }
 
     function actualizarDivisiones() {
@@ -815,6 +847,284 @@
         if (p) p.hidden = false;
         porId("abrir-dmc")?.setAttribute("aria-expanded", "true");
         actualizarLeyendaMapa();
+        void refrescarDmc();
+    }
+
+    // V14: validar un catálogo completo antes de modificar el mapa o emitir avisos.
+    function codigoBase(codigo) {
+        return String(codigo).replace(/-\d+(?=\/20\d{2}$)/, "");
+    }
+    function firmaDocumento(a) {
+        return JSON.stringify([a.codigo, a.tipo, a.fechaEmision, a.titulo, a.fenomeno,
+            a.desdeTexto, a.hastaTexto, a.fechaInicioDia, a.fechaFinDia, a.regiones, a.observacion, a.numeroPoligonos]);
+    }
+    function validarIndice(x) {
+        if (x?.fuente !== "DMC" || x.alcanceCatalogo !== "DECLARADO_COMPLETO" ||
+            !/^20\d{2}-\d{2}-\d{2} \d{2}:\d{2}$/.test(x.catalogoActualizadoEn || "") ||
+            !Array.isArray(x.avisos) || !x.avisos.length ||
+            !Number.isFinite(Date.parse(x.ultimaConsultaExitosa)) ||
+            Date.parse(x.ultimaConsultaExitosa) > Date.now() + 120000) throw Error("Índice DMC inválido");
+        const codigos = new Set();
+        for (const a of x.avisos) {
+            if (!/^(?:A|AA)\d+(?:-\d+)?\/20\d{2}$/.test(a?.codigo || "") ||
+                !["Aviso","Alerta","Alarma"].includes(a.tipo) || codigos.has(a.codigo))
+                throw Error("Documento DMC inválido");
+            codigos.add(a.codigo);
+            const stem = "data/dmc/" + a.codigo.replace("/", "_");
+            if (a.archivoGeojson !== stem+".geojson" ||
+                a.archivoCobertura !== stem+"_cobertura.geojson" ||
+                a.archivoImpactos !== stem+"_impactos.json" ||
+                a.archivoDocumento !== stem+"_documento.json") throw Error("Ruta documental inválida");
+        }
+        return x;
+    }
+    function validarDocumentos(indice, documentos) {
+        if (!documentos || Object.keys(documentos).length !== indice.avisos.length)
+            throw Error("Paquete DMC incompleto");
+        for (const a of indice.avisos) {
+            const d = documentos[a.codigo];
+            if (!d || d.ficha?.codigo !== a.codigo || d.impactos?.codigo !== a.codigo)
+                throw Error("Ficha o impacto DMC no coincide");
+            for (const g of [d.zonas, d.cobertura]) {
+                if (g?.type !== "FeatureCollection" || !Array.isArray(g.features) || !g.features.length ||
+                    g.features.some(f => !["Polygon","MultiPolygon"].includes(f?.geometry?.type) ||
+                        f?.properties?.codigoMeteo !== a.codigo)) throw Error("Geometría DMC inválida");
+            }
+        }
+        return documentos;
+    }
+    function validarPaquete(indice, p) {
+        if (p?.schema !== 1 || p.fuente !== "DMC" ||
+            p.catalogoActualizadoEn !== indice.catalogoActualizadoEn ||
+            JSON.stringify(p.avisos) !== JSON.stringify(indice.avisos))
+            throw Error("El índice y el paquete DMC corresponden a revisiones distintas");
+        return validarDocumentos(indice, p.documentos);
+    }
+    function rutaPublicada(ruta) {
+        return ES_RENDER ? "/api/dmc-v14/" + ruta.split("/").pop() : ruta;
+    }
+    async function respuestaDmc(ruta, publicada) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 25000);
+        try {
+            const r = await fetch(publicada ? rutaPublicada(ruta) : ruta, {
+                cache:"no-store", signal:controller.signal
+            });
+            if (!r.ok) throw Error("HTTP " + r.status);
+            const raw = await r.arrayBuffer();
+            if (raw.byteLength > MAX_BYTES) throw Error("Archivo DMC demasiado grande");
+            return raw;
+        } finally { clearTimeout(timer); }
+    }
+    function jsonDmc(raw) { return JSON.parse(new TextDecoder("utf-8").decode(raw)); }
+    async function obtenerIndice(publicada) {
+        return validarIndice(jsonDmc(await respuestaDmc(RUTA_INDICE, publicada)));
+    }
+    async function obtenerPaquete(indice, publicada) {
+        const meta = indice.snapshotV14;
+        if (meta?.archivo !== RUTA_SNAPSHOT || !/^[a-f0-9]{64}$/.test(meta.sha256 || "") ||
+            !Number.isInteger(meta.bytes) || meta.bytes <= 0 || meta.bytes > MAX_BYTES)
+            throw Error("Paquete V14 aún no publicado");
+        const raw = await respuestaDmc(RUTA_SNAPSHOT, publicada);
+        if (raw.byteLength !== meta.bytes) throw Error("Tamaño de paquete DMC no coincide");
+        const checksum = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",raw)),
+            b=>b.toString(16).padStart(2,"0")).join("");
+        if (checksum !== meta.sha256) throw Error("Integridad del paquete DMC no confirmada");
+        return validarPaquete(indice, jsonDmc(raw));
+    }
+    // Compatibilidad de arranque previa al primer ciclo V14. Solo una copia local,
+    // no se usa para anunciar novedades ni para reemplazar un catálogo ya instalado.
+    async function obtenerRespaldoLocal() {
+        const indice = await obtenerIndice(false);
+        if (indice.snapshotV14) return {indice, documentos:await obtenerPaquete(indice,false)};
+        const documentos = Object.create(null);
+        for (const a of indice.avisos) {
+            const [zonas,cobertura,impactos,ficha] = await Promise.all(
+                [a.archivoGeojson,a.archivoCobertura,a.archivoImpactos,a.archivoDocumento]
+                    .map(async ruta=>jsonDmc(await respuestaDmc(ruta,false))));
+            documentos[a.codigo] = {zonas,cobertura,impactos,ficha};
+        }
+        const confirmado = await obtenerIndice(false);
+        if (confirmado.catalogoActualizadoEn !== indice.catalogoActualizadoEn ||
+            JSON.stringify(confirmado.avisos) !== JSON.stringify(indice.avisos))
+            throw Error("El respaldo cambió durante la carga");
+        return {indice:confirmado, documentos:validarDocumentos(confirmado,documentos)};
+    }
+    function resumenDmc(indice) {
+        const niveles = { aviso:0, alerta:0, alarma:0 };
+        avisos.forEach(a=>niveles[obtenerNivel(a.tipo)]++);
+        const recientes = avisos.filter(incluidoEnVista).length;
+        porId("dmc-modo").textContent =
+            "PUBLICACIÓN DOCUMENTAL DMC · " + avisos.length + " documentos ("+recientes+
+            " para el período actual). No es información en vivo. Importados: " +
+            formatoFecha(indice.generadoEn) + ". Confirmar vigencia en la DMC oficial.";
+        const resumen = porId("dmc-nacional-resumen");
+        if (resumen) resumen.textContent = "Documentos importados: Avisos "+niveles.aviso+
+            " · Alertas "+niveles.alerta+" · Alarmas "+niveles.alarma+
+            ". Las zonas no cargadas no equivalen a ausencia de alertamientos.";
+    }
+    function instalarCatalogo(indice, documentos) {
+        const etapa = construirCapa(indice, documentos);
+        const anterior = indiceActual;
+        const seleccion = new Set();
+        for (const a of indice.avisos) {
+            const previa = anterior?.avisos.find(x=>codigoBase(x.codigo)===codigoBase(a.codigo));
+            if (!previa || documentoSeleccionados.has(previa.codigo)) seleccion.add(a.codigo);
+        }
+        const mapa = window.GridVisionMapa;
+        const vieja = capaDmc;
+        // Solo ahora, con todos los datos y capas preparados, sustituir la capa DMC.
+        // No recargar página, mapa base, GPS ni capas de activos.
+        const fichaAbierta = elementoFicha() && !elementoFicha().hidden;
+        const fichaAnterior = fichaContexto?.documento;
+        if (vieja && mapa.hasLayer(vieja)) mapa.removeLayer(vieja);
+        if (vieja) vieja.clearLayers();
+        capaDmc = etapa.grupo; capasCargadas = etapa.capas; capasDivisiones = etapa.divisiones;
+        capasPorCodigo = etapa.porCodigo; divisionesPorCodigo = etapa.divisionCodigo;
+        geometriasVisibles = etapa.geometrias; elementosGeograficos = etapa.elementos;
+        impactosPorAviso = etapa.impactos; fichasCache = etapa.fichas;
+        zonasResumenCache = etapa.zonas; zonasPendientes = new Map();
+        poligonoSeleccionado = null;
+        avisos = indice.avisos; documentoSeleccionados = seleccion;
+        indiceActual = indice; fechaCopiaDmc = indice.generadoEn || null;
+        ultimaConsultaDmc = indice.ultimaConsultaExitosa;
+        vigenciaVista = diaChile();
+        cargarOpcionesRegiones();
+        cambiarVisibilidad();
+        resumenDmc(indice);
+        if (fichaAbierta) {
+            const vigente = fichaAnterior && avisos.find(a=>a.codigo===fichaAnterior.codigo);
+            if (vigente) void abrirFichaDocumento(vigente);
+            else { fichaContexto = null; cerrarFicha(); }
+        }
+    }
+    function cambiosCatalogo(anterior, nuevo, hoy) {
+        if (!anterior || nuevo.fecha <= anterior.fecha) return [];
+        const prev = new Map(anterior.docs.map(d=>[codigoBase(d.codigo),d]));
+        return nuevo.docs.filter(d=>!d.fin || d.fin>=hoy).flatMap(d=>{
+            const p = prev.get(codigoBase(d.codigo));
+            if (!p) return [{...d,cambio:"Nuevo"}];
+            return p.firma!==d.firma ? [{...d,cambio:"Revisado"}] : [];
+        });
+    }
+    function registrarNovedades(indice) {
+        if (Date.now()-Date.parse(indice.ultimaConsultaExitosa)>UMBRAL_MS) return;
+        const actual = {fecha:indice.catalogoActualizadoEn, docs:indice.avisos.map(a=>({
+            codigo:a.codigo, tipo:a.tipo, titulo:a.titulo, fin:a.fechaFinDia, firma:firmaDocumento(a)
+        }))};
+        let previo = memoriaAvisos;
+        try {
+            const guardado = JSON.parse(localStorage.getItem("gv-dmc-v14-observado") || "null");
+            if (guardado && typeof guardado.fecha==="string" && Array.isArray(guardado.docs) &&
+                guardado.docs.every(d=>d && typeof d.codigo==="string" && typeof d.firma==="string") &&
+                (!previo || guardado.fecha>=previo.fecha)) previo=guardado;
+        } catch (_) {}
+        if (previo && actual.fecha<previo.fecha) return;
+        const cambios = cambiosCatalogo(previo,actual,diaChile());
+        memoriaAvisos=actual;
+        try { localStorage.setItem("gv-dmc-v14-observado",JSON.stringify(actual)); } catch (_) {}
+        if (cambios.length) mostrarNovedades(cambios);
+    }
+    function mostrarNovedades(cambios) {
+        let elemento = porId("dmc-novedad-v14");
+        if (!elemento) {
+            elemento = document.createElement("section");
+            elemento.id="dmc-novedad-v14"; elemento.setAttribute("role","status");
+            document.body.append(elemento);
+        }
+        elemento.replaceChildren();
+        elemento.hidden=false;
+        elemento.append(crearTexto("strong", "DMC · "+cambios.length+" documento(s) nuevo(s) o revisado(s)"));
+        for (const d of cambios.slice(0,5))
+            elemento.append(crearTexto("p",d.cambio+" · "+d.tipo+" "+d.codigo+" — "+(d.titulo||"")));
+        if (cambios.length>5) elemento.append(crearTexto("p","Más documentos en el panel DMC."));
+        const ver=crearTexto("button","Ver DMC"), cerrar=crearTexto("button","Cerrar");
+        ver.type=cerrar.type="button";
+        ver.addEventListener("click",()=>{elemento.hidden=true;abrir(); const lista=porId("dmc-documentos-v9");if(lista)lista.open=true;});
+        cerrar.addEventListener("click",()=>{elemento.hidden=true;});
+        elemento.append(ver,cerrar);
+        reproducirSonidoDmc();
+    }
+    async function activarSonidoDmc() {
+        const boton=porId("dmc-sonido-v14");
+        if(sonidoDmc){sonidoDmc=false;boton.textContent="Activar sonido DMC";boton.setAttribute("aria-pressed","false");return;}
+        try {
+            const Audio=window.AudioContext||window.webkitAudioContext;
+            if(!Audio)throw Error("Audio no disponible");
+            if(!audioDmc) audioDmc=new Audio();
+            await audioDmc.resume();
+            sonidoDmc=audioDmc.state==="running";
+            boton.textContent=sonidoDmc?"Silenciar DMC":"Activar sonido DMC";
+            boton.setAttribute("aria-pressed",String(sonidoDmc));
+            if(sonidoDmc) reproducirSonidoDmc();
+        } catch (_) { sonidoDmc=false;boton.textContent="Sonido no disponible"; }
+    }
+    function reproducirSonidoDmc() {
+        if(!sonidoDmc || audioDmc?.state!=="running")return;
+        try {
+            [520,660].forEach((hz,i)=>{
+                const osc=audioDmc.createOscillator(),vol=audioDmc.createGain();
+                const t=audioDmc.currentTime+i*.2;
+                osc.frequency.value=hz;vol.gain.setValueAtTime(.08,t);
+                vol.gain.exponentialRampToValueAtTime(.001,t+.15);
+                osc.connect(vol);vol.connect(audioDmc.destination);osc.start(t);osc.stop(t+.17);
+            });
+        }catch(_){}
+    }
+    async function comprobarDmc() {
+        if (navigator.onLine === false) {
+            if (!indiceActual) {
+                const resumen=porId("dmc-resumen-corto-v10");
+                if(resumen)resumen.textContent="Catálogo DMC no verificable sin internet";
+            }
+            actualizarEstadoConsulta(); return;
+        }
+        const btn=porId("dmc-actualizar-v14");
+        if(btn)btn.disabled=true;
+        try {
+            const nuevo=await obtenerIndice(true);
+            const anterior=indiceActual;
+            if (anterior && (nuevo.catalogoActualizadoEn<anterior.catalogoActualizadoEn ||
+                Date.parse(nuevo.ultimaConsultaExitosa)<Date.parse(anterior.ultimaConsultaExitosa)))
+                throw Error("La publicación es anterior al respaldo visible");
+            if (anterior && nuevo.catalogoActualizadoEn===anterior.catalogoActualizadoEn &&
+                JSON.stringify(anterior.avisos)!==JSON.stringify(nuevo.avisos))
+                throw Error("Catálogo modificado sin nueva revisión");
+            const mismaRevision = anterior && anterior.catalogoActualizadoEn===nuevo.catalogoActualizadoEn &&
+                anterior.snapshotV14?.sha256 && anterior.snapshotV14.sha256===nuevo.snapshotV14?.sha256;
+            if (!mismaRevision) {
+                const documentos = await obtenerPaquete(nuevo,true);
+                instalarCatalogo(nuevo,documentos);
+            } else {
+                indiceActual=nuevo;
+                ultimaConsultaDmc=nuevo.ultimaConsultaExitosa;
+                fechaCopiaDmc=nuevo.generadoEn||null;
+            }
+            respaldoLocal=false; problemaFuente="";
+            registrarNovedades(nuevo);
+        } catch (error) {
+            problemaFuente=String(error.message||error);
+            if (!indiceActual && navigator.onLine!==false) {
+                try {
+                    const respaldo=await obtenerRespaldoLocal();
+                    instalarCatalogo(respaldo.indice,respaldo.documentos);
+                    respaldoLocal=true;
+                } catch (_) {
+                    const x=porId("dmc-contador-header");if(x)x.textContent="(!)";
+                    const resumen=porId("dmc-resumen-corto-v10");
+                    if(resumen)resumen.textContent="Catálogo DMC no verificable · consultar fuente oficial";
+                }
+            }
+            console.warn("DMC V14: se conserva el último respaldo",problemaFuente);
+        } finally {
+            if(btn)btn.disabled=false;
+            actualizarEstadoConsulta();
+        }
+    }
+    function refrescarDmc() {
+        if(refresco)return refresco;
+        refresco=comprobarDmc().finally(()=>{refresco=null;});
+        return refresco;
     }
 
     async function iniciar() {
@@ -890,50 +1200,23 @@
                 datosSenapred = evt.detail;
                 pintarComparacion();
             });
-            const indice = await leerJson(RUTA_INDICE);
-            if (indice.fuente !== "DMC" || !Array.isArray(indice.avisos)) throw new Error("Índice DMC inválido");
-            avisos = indice.avisos;
-            fechaCopiaDmc = indice.generadoEn || null;
-            ultimaConsultaDmc = indice.ultimaConsultaExitosa || indice.generadoEn;
-            const estado = document.createElement("div");
-            estado.id = "dmc-estado-consulta";
-            estado.setAttribute("role", "status");
-            porId("dmc-resumen-corto-v10").after(estado);
-            actualizarEstadoConsulta();
-            window.setInterval(async () => {
+            porId("dmc-actualizar-v14")?.addEventListener("click", () => void refrescarDmc());
+            porId("dmc-sonido-v14")?.addEventListener("click", activarSonidoDmc);
+            prepararMapaDmc();
+            await refrescarDmc();
+            window.setInterval(() => {
                 actualizarEstadoConsulta();
-                try {
-                    const ultimo = await leerJson(RUTA_INDICE);
-                    if (ultimo.catalogoActualizadoEn === indice.catalogoActualizadoEn) {
-                        ultimaConsultaDmc = ultimo.ultimaConsultaExitosa || ultimo.generadoEn;
-                        actualizarEstadoConsulta();
-                    } else {
-                        estado.textContent = "Nuevo catálogo DMC disponible · Recarga para verlo";
-                    }
-                } catch {
-                    // Conserva la hora de la última consulta confirmada.
+                if (vigenciaVista && vigenciaVista !== diaChile()) {
+                    vigenciaVista = diaChile();
+                    actualizarHistoricos();
                 }
-            }, 60000);
-            documentoSeleccionados = new Set(avisos.map(a=>a.codigo));
-            cargarOpcionesRegiones();
-            renderizarFiltros();
-            const niveles = { aviso: 0, alerta: 0, alarma: 0 };
-            for (const a of avisos) niveles[obtenerNivel(a.tipo)]++;
-            const recientes = avisos.filter(a => incluidoEnVista(a)).length;
-            const alcance = indice.alcanceCatalogo === "DECLARADO_COMPLETO"
-                ? "Catálogo declarado completo por el importador; confirmar contra la web DMC."
-                : "Catálogo PARCIAL: no demuestra que éstos sean todos los avisos del país.";
-            porId("dmc-modo").textContent =
-                `DATOS LOCALES, NO EN VIVO · ${avisos.length} documentos en el índice ` +
-                `(${recientes} visibles para el período actual). Importados: ${formatoFecha(indice.generadoEn)}. ` +
-                alcance;
-            const resumen = porId("dmc-nacional-resumen");
-            if (resumen) resumen.textContent =
-                `Documentos importados: Avisos ${niveles.aviso} · ` +
-                `Alertas ${niveles.alerta} · Alarmas ${niveles.alarma}. ` +
-                `Las zonas no cargadas no equivalen a ausencia de alertamientos.`;
-            armarAvisos(); pintarComparacion();
-            await iniciarCapa();
+                void refrescarDmc();
+            }, PERIODO_MS);
+            window.addEventListener("online", () => void refrescarDmc());
+            window.addEventListener("offline", actualizarEstadoConsulta);
+            document.addEventListener("visibilitychange", () => {
+                if (!document.hidden) void refrescarDmc();
+            });
         } catch (error) {
             console.error("DMC: no fue posible cargar el módulo", error);
             if (porId("dmc-modo")) porId("dmc-modo").textContent =

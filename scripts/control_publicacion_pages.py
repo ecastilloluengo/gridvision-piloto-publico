@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 BASE = "https://ecastilloluengo.github.io/gridvision-piloto-publico/"
 MANIFEST = "data/estado_publicacion_pages.json"
 SOURCES = {
-    "DMC": ("data/dmc/indice.json", "ultimaConsultaExitosa", 270),
+    "DMC": ("data/dmc/indice.json", "ultimaConsultaExitosa", 60),
     "SENAPRED": ("data/alertas_senapred.json", "generadoEn", 45),
     "VULCANO": ("data/vulcano/estados_oficiales.json", "consultadoEn", 270),
 }
@@ -124,6 +124,21 @@ def scan(root, *, remote=fetch, now=None, remote_hashes=None):
         current = read_json(root / path)
         previous = remote(path)
         result[name] = compare_source(name, current, previous, now=now)
+        # V14: si el índice anuncia un paquete, validar sus bytes antes de publicar.
+        if name == "DMC" and current.get("snapshotV14") is not None:
+            meta = current["snapshotV14"]
+            require(isinstance(meta, dict) and meta.get("archivo") == "data/dmc/snapshot_v14.json",
+                    "DMC: ruta del paquete V14 inválida")
+            raw = (root / meta["archivo"]).read_bytes()
+            require(len(raw) <= MAX_BYTES and len(raw) == meta.get("bytes") and
+                    hashlib.sha256(raw).hexdigest() == meta.get("sha256"),
+                    "DMC: integridad de paquete V14 no confirmada")
+            bundle = json.loads(raw.decode("utf-8"))
+            require(bundle.get("schema") == 1 and bundle.get("fuente") == "DMC" and
+                    bundle.get("catalogoActualizadoEn") == current["catalogoActualizadoEn"] and
+                    bundle.get("avisos") == current["avisos"],
+                    "DMC: paquete V14 pertenece a otro catálogo")
+            result[name]["snapshotJsonSha256"] = digest(bundle)
         if remote_hashes is not None:
             remote_hashes[name] = digest(previous)
     return result
@@ -172,6 +187,10 @@ def verify_once(root, *, remote=fetch):
     for name, (path, _, _) in SOURCES.items():
         expected_hash = expected["fuentes"][name]["sha256"]
         require(digest(remote(path)) == expected_hash, f"Pages: {name} no coincide con la version publicada")
+    snapshot_hash = expected["fuentes"]["DMC"].get("snapshotJsonSha256")
+    if snapshot_hash:
+        require(digest(remote("data/dmc/snapshot_v14.json")) == snapshot_hash,
+                "Pages: paquete DMC V14 no coincide con la versión publicada")
     return True
 
 

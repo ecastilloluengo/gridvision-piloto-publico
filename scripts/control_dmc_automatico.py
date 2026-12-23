@@ -23,14 +23,23 @@ def leer(ruta):
 
 
 def web_json(url):
-    req = Request(url, headers={'User-Agent':'GridVision-DMC-MarchaBlanca/1.0', 'Cache-Control':'no-cache'})
-    with urlopen(req, timeout=30) as resp:
-        if resp.status != 200 or 'html' in resp.headers.get('Content-Type','').lower():
-            raise ValueError('La fuente no devolvio JSON')
-        datos = resp.read(25*1024*1024+1)
-        if len(datos) > 25*1024*1024:
-            raise ValueError('Fuente demasiado grande')
-    return json.loads(datos.decode('utf-8-sig'))
+    # Tolera fallos transitorios de red sin considerar una respuesta inválida
+    # como consulta exitosa. Las validaciones de catálogo siguen siendo estrictas.
+    for intento in range(3):
+        try:
+            req = Request(url, headers={'User-Agent':'GridVision-DMC-V14/1.0', 'Cache-Control':'no-cache'})
+            with urlopen(req, timeout=30) as resp:
+                if resp.status != 200 or 'html' in resp.headers.get('Content-Type','').lower():
+                    raise ValueError('La fuente no devolvio JSON')
+                datos = resp.read(25*1024*1024+1)
+                if len(datos) > 25*1024*1024:
+                    raise ValueError('Fuente demasiado grande')
+            return json.loads(datos.decode('utf-8-sig'))
+        except (OSError, json.JSONDecodeError):
+            if intento == 2:
+                raise
+            print('DMC: reintentando consulta transitoria', intento+1, file=sys.stderr)
+            time.sleep(2 * (intento+1))
 
 
 def fecha(v):

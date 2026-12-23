@@ -1241,6 +1241,9 @@ class GridVisionHandler(SimpleHTTPRequestHandler):
         if handle_solax_v52(self, 'GET'):
             return
         ruta = urllib.parse.urlparse(self.path)
+        from dmc_snapshot_proxy_v14 import handle as handle_dmc_v14
+        if handle_dmc_v14(self, ruta.path):
+            return
                 # ----------------------------------------------------
         # FUSIONSOLAR - VSE TECHO / VSE PAIDAHUEN
         # ----------------------------------------------------

@@ -173,3 +173,17 @@
 .dmc-doc-v13 .dmc-doc-botones-v9 {margin-top:3px;}
 .dmc-doc-v13[data-disabled="true"] { opacity:.65; }
 .dmc-doc-v13 strong { color:#fff; }
+
+/* V14: estado de fuente separado de la severidad meteorológica. */
+#dmc-estado-consulta { padding:8px 10px; border-radius:7px; font-size:12px; line-height:1.4; background:#163e36; color:#b7f0d1; border:1px solid #326454; }
+#dmc-estado-consulta[data-estado="atrasada"] { background:#45351e; color:#ffe1a5; border-color:#a67d37; }
+#abrir-dmc[data-dmc-estado="atrasada"] { outline:1px solid #d9ad55; }
+.dmc-acciones-v14 { display:flex; flex-wrap:wrap; gap:6px; align-items:stretch; }
+.dmc-acciones-v14 button,.dmc-acciones-v14 a { border:1px solid #42647a; border-radius:6px; color:#e4f2ff; background:#1b3a4d; font:inherit; font-size:12px; font-weight:600; padding:8px 10px; text-decoration:none; cursor:pointer; }
+.dmc-acciones-v14 button:disabled { opacity:.55; cursor:wait; }
+.dmc-acciones-v14 button[aria-pressed="true"] { color:#b3edbf; border-color:#58a772; }
+#dmc-novedad-v14 { position:fixed; z-index:3000; right:12px; bottom:14px; width:min(385px,calc(100vw - 24px)); box-sizing:border-box; max-height:55vh; overflow:auto; padding:13px; background:#173144; color:#f3f8fc; border:1px solid #d8ae50; border-left:4px solid #e4b700; border-radius:8px; box-shadow:0 6px 28px #0008; font:13px/1.4 system-ui,sans-serif; }
+#dmc-novedad-v14[hidden] { display:none !important; }
+#dmc-novedad-v14 p { margin:7px 0; }
+#dmc-novedad-v14 button { margin:5px 6px 0 0; padding:7px 10px; font-weight:600; border:1px solid #50758c; border-radius:6px; background:#24465a; color:white; cursor:pointer; }
+@media(max-width:700px) { #dmc-novedad-v14 { bottom:calc(14px + env(safe-area-inset-bottom,0px)); } .dmc-acciones-v14 button,.dmc-acciones-v14 a { font-size:12px; padding:10px 8px; } }

@@ -1,9 +1,9 @@
-name: DMC nacional - marcha blanca cada 3 horas
+name: DMC nacional - vigilancia automatica V14 (30 min)
 
 on:
-  # 00:17, 03:17, 06:17... UTC. GitHub puede demorar el inicio.
+  # Cada 30 minutos; fuera del inicio de la hora. GitHub puede demorar el inicio.
   schedule:
-    - cron: '17 */3 * * *'
+    - cron: '17,47 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -42,6 +42,8 @@ jobs:
           python scripts/control_dmc_automatico.py validar --raiz . --antes "$RUNNER_TEMP/indice_anterior.json"
       - name: Registrar consulta DMC exitosa
         run: python scripts/control_dmc_automatico.py registrar-consulta --raiz .
+      - name: Generar instantanea coherente V14
+        run: python scripts/generar_snapshot_dmc_v14.py --raiz .
       - name: Preparar cambios DMC exclusivamente
         id: cambios
         shell: bash
@@ -66,7 +68,7 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'DMC: sincronizacion nacional validada cada 3 horas'
+          git commit -m 'DMC: sincronizacion nacional validada V14'
           bash scripts/push_datos_pages.sh data/dmc/
 
       - name: Solicitar publicacion central
