@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-24 18:49",
+  "catalogoActualizadoEn": "2026-12-24 19:08",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-24T22:00:38+00:00",
+  "ultimaConsultaExitosa": "2026-12-24T22:10:33+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "166f450f8d968a77fefd0622d243c0ebb26c68c6203bd205c028bf591869d42a",
-    "bytes": 834255
+    "sha256": "060aa0be4dbb40c30c6433ed0d2d2d688baa5175a18821131031f7ccd6e7d350",
+    "bytes": 824439
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -286,25 +286,7 @@
       "archivoImpactos": "data/dmc/A710_2026_impactos.json",
       "observacion": "Probabilidad de precipitaciones fuertes en un corto período de tiempo",
       "archivoDocumento": "data/dmc/A710_2026_documento.json"
-    },
-    {
-      "codigo": "A701/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Viento",
-      "titulo": "Viento Normal a Moderado en Litoral de la Provincia del Huasco",
-      "desdeTexto": "la mañana del martes 22 de diciembre del 2026",
-      "hastaTexto": "la noche del jueves 24 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-22",
-      "fechaFinDia": "2026-12-24",
-      "fechaEmision": "2026-12-20T13:05:00-03:00",
-      "regiones": [],
-      "numeroPoligonos": 1,
-      "archivoGeojson": "data/dmc/A701_2026.geojson",
-      "archivoCobertura": "data/dmc/A701_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A701_2026_impactos.json",
-      "observacion": "Probabilidad de tormentas de arena",
-      "archivoDocumento": "data/dmc/A701_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-24T18:50:47.714124-03:00"
+  "generadoEn": "2026-12-24T19:10:33.264135-03:00"
 }
