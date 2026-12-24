@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-24 11:54",
+  "catalogoActualizadoEn": "2026-12-24 12:44",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-24T15:40:37+00:00",
+  "ultimaConsultaExitosa": "2026-12-24T15:50:31+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "8bb75202954f754a6cc235397ef323b430db37acbf4b3fd9e9a80c5edde663af",
-    "bytes": 776911
+    "sha256": "1afe9ed0416ec351f092709701d3756b116023e931a2a21653b9e83a7ecdda5f",
+    "bytes": 776250
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -148,6 +148,29 @@
       "archivoDocumento": "data/dmc/A700-3_2026_documento.json"
     },
     {
+      "codigo": "A684-14/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Altas Temperaturas en zonas desde la región de Arica y Parinacota a la región de Atacama",
+      "desdeTexto": "la tarde del jueves 24 de diciembre del 2026",
+      "hastaTexto": "la tarde del jueves 24 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-24",
+      "fechaFinDia": "2026-12-24",
+      "fechaEmision": "2026-12-24T12:39:00-03:00",
+      "regiones": [
+        "Antofagasta",
+        "Arica y Parinacota",
+        "Atacama",
+        "Tarapacá"
+      ],
+      "numeroPoligonos": 7,
+      "archivoGeojson": "data/dmc/A684-14_2026.geojson",
+      "archivoCobertura": "data/dmc/A684-14_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A684-14_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A684-14_2026_documento.json"
+    },
+    {
       "codigo": "A713/2026",
       "tipo": "Aviso",
       "fenomeno": "Tormentas Eléctricas",
@@ -167,29 +190,6 @@
       "archivoImpactos": "data/dmc/A713_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A713_2026_documento.json"
-    },
-    {
-      "codigo": "A684-13/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Altas Temperaturas",
-      "titulo": "Altas Temperaturas en zonas desde la región de Arica y Parinacota a la región de Atacama",
-      "desdeTexto": "la mañana del miércoles 23 de diciembre del 2026",
-      "hastaTexto": "la tarde del jueves 24 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-23",
-      "fechaFinDia": "2026-12-24",
-      "fechaEmision": "2026-12-23T09:37:00-03:00",
-      "regiones": [
-        "Antofagasta",
-        "Arica y Parinacota",
-        "Atacama",
-        "Tarapacá"
-      ],
-      "numeroPoligonos": 7,
-      "archivoGeojson": "data/dmc/A684-13_2026.geojson",
-      "archivoCobertura": "data/dmc/A684-13_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A684-13_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A684-13_2026_documento.json"
     },
     {
       "codigo": "A710/2026",
@@ -230,5 +230,5 @@
       "archivoDocumento": "data/dmc/A701_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-24T12:00:40.006034-03:00"
+  "generadoEn": "2026-12-24T12:50:30.957019-03:00"
 }
