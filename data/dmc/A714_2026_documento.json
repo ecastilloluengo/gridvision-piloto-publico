@@ -1,0 +1,14 @@
+{
+  "codigo": "A714/2026",
+  "tipo": "Aviso",
+  "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de Ñuble y Biobío",
+  "fenomeno": "Tormentas Eléctricas",
+  "emisionTexto": "Jueves 24 de diciembre del 2026 a las 11:46 hrs.",
+  "condicionSinoptica": "Inestabilidad atmosférica",
+  "desde": "la mañana del viernes 25 de diciembre del 2026",
+  "hasta": "la tarde del viernes 25 de diciembre del 2026",
+  "observacion": "Probabilidad de granizos y fuertes rachas de vientos locales",
+  "textoZonaAfecta": "Ñuble (Litoral, Cordillera Costa, Valle, Precordillera, Cordillera)\nBiobío (Litoral, Cordillera Costa, Valle, Precordillera, Cordillera)",
+  "tablaTitulo": "",
+  "tablaFilas": []
+}

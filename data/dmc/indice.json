@@ -1,16 +1,39 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-24 06:05",
+  "catalogoActualizadoEn": "2026-12-24 11:54",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-24T14:50:30+00:00",
+  "ultimaConsultaExitosa": "2026-12-24T15:00:40+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "909face71bd5e3ff8332897de70fddb74753a9490fa97f2dae9a20b91955bca3",
-    "bytes": 511442
+    "sha256": "8bb75202954f754a6cc235397ef323b430db37acbf4b3fd9e9a80c5edde663af",
+    "bytes": 776911
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
+    {
+      "codigo": "A715/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Altas Temperaturas en zonas desde la región de Coquimbo a la región de O'Higgins",
+      "desdeTexto": "la tarde del sábado 26 de diciembre del 2026",
+      "hastaTexto": "la tarde del domingo 27 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-26",
+      "fechaFinDia": "2026-12-27",
+      "fechaEmision": "2026-12-24T11:49:00-03:00",
+      "regiones": [
+        "Coquimbo",
+        "Metropolitana",
+        "O’Higgins",
+        "Valparaíso"
+      ],
+      "numeroPoligonos": 9,
+      "archivoGeojson": "data/dmc/A715_2026.geojson",
+      "archivoCobertura": "data/dmc/A715_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A715_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A715_2026_documento.json"
+    },
     {
       "codigo": "A695-1/2026",
       "tipo": "Aviso",
@@ -53,6 +76,27 @@
       "archivoImpactos": "data/dmc/A712_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A712_2026_documento.json"
+    },
+    {
+      "codigo": "A714/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de Ñuble y Biobío",
+      "desdeTexto": "la mañana del viernes 25 de diciembre del 2026",
+      "hastaTexto": "la tarde del viernes 25 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-25",
+      "fechaFinDia": "2026-12-25",
+      "fechaEmision": "2026-12-24T11:46:00-03:00",
+      "regiones": [
+        "Biobío",
+        "Ñuble"
+      ],
+      "numeroPoligonos": 10,
+      "archivoGeojson": "data/dmc/A714_2026.geojson",
+      "archivoCobertura": "data/dmc/A714_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A714_2026_impactos.json",
+      "observacion": "Probabilidad de granizos y fuertes rachas de vientos locales",
+      "archivoDocumento": "data/dmc/A714_2026_documento.json"
     },
     {
       "codigo": "A699-3/2026",
@@ -186,5 +230,5 @@
       "archivoDocumento": "data/dmc/A701_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-24T06:10:33.109189-03:00"
+  "generadoEn": "2026-12-24T12:00:40.006034-03:00"
 }
