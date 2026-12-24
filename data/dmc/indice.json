@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-23 15:22",
+  "catalogoActualizadoEn": "2026-12-23 23:19",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-23T22:56:48+00:00",
+  "ultimaConsultaExitosa": "2026-12-24T03:15:59+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "de4db8180d6f58e964b60c1b8b1072a1839773f2749c05547ce7054fdf3ebbb7",
-    "bytes": 744242
+    "sha256": "78df56c6cbc91b323099d3eb7d986acc79d7ea40f1d43384ae7873540dc5214b",
+    "bytes": 420631
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -163,94 +163,7 @@
       "archivoImpactos": "data/dmc/A701_2026_impactos.json",
       "observacion": "Probabilidad de tormentas de arena",
       "archivoDocumento": "data/dmc/A701_2026_documento.json"
-    },
-    {
-      "codigo": "AA212/2026",
-      "tipo": "Alerta",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Tormentas Eléctricas en cordillera de las regiones de Arica y Parinacota y Tarapacá",
-      "desdeTexto": "la tarde del miércoles 23 de diciembre del 2026",
-      "hastaTexto": "la noche del miércoles 23 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-23",
-      "fechaFinDia": "2026-12-23",
-      "fechaEmision": "2026-12-23T14:29:00-03:00",
-      "regiones": [
-        "Arica y Parinacota",
-        "Tarapacá"
-      ],
-      "numeroPoligonos": 2,
-      "archivoGeojson": "data/dmc/AA212_2026.geojson",
-      "archivoCobertura": "data/dmc/AA212_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/AA212_2026_impactos.json",
-      "observacion": "Preferentemente durante la tarde-noche, con precipitaciones aisladas",
-      "archivoDocumento": "data/dmc/AA212_2026_documento.json"
-    },
-    {
-      "codigo": "A711/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Nubes Convectivas Tornádicas",
-      "titulo": "Probable desarrollo de Nubes Convectivas con características tornádicas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
-      "desdeTexto": "la tarde del miércoles 23 de diciembre del 2026",
-      "hastaTexto": "la tarde del miércoles 23 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-23",
-      "fechaFinDia": "2026-12-23",
-      "fechaEmision": "2026-12-23T10:50:00-03:00",
-      "regiones": [
-        "La Araucanía",
-        "Los Lagos",
-        "Los Ríos"
-      ],
-      "numeroPoligonos": 6,
-      "archivoGeojson": "data/dmc/A711_2026.geojson",
-      "archivoCobertura": "data/dmc/A711_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A711_2026_impactos.json",
-      "observacion": "Probabilidad de intensos vientos locales arrachados y tornádicos",
-      "archivoDocumento": "data/dmc/A711_2026_documento.json"
-    },
-    {
-      "codigo": "A707/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
-      "desdeTexto": "la tarde del miércoles 23 de diciembre del 2026",
-      "hastaTexto": "la noche del miércoles 23 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-23",
-      "fechaFinDia": "2026-12-23",
-      "fechaEmision": "2026-12-22T19:12:00-03:00",
-      "regiones": [
-        "La Araucanía",
-        "Los Lagos",
-        "Los Ríos"
-      ],
-      "numeroPoligonos": 10,
-      "archivoGeojson": "data/dmc/A707_2026.geojson",
-      "archivoCobertura": "data/dmc/A707_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A707_2026_impactos.json",
-      "observacion": "Probabilidad de precipitaciones fuertes en un corto período de tiempo",
-      "archivoDocumento": "data/dmc/A707_2026_documento.json"
-    },
-    {
-      "codigo": "A704/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones del Maule, Ñuble y Biobío",
-      "desdeTexto": "la mañana del miércoles 23 de diciembre del 2026",
-      "hastaTexto": "la noche del miércoles 23 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-23",
-      "fechaFinDia": "2026-12-23",
-      "fechaEmision": "2026-12-21T12:18:00-03:00",
-      "regiones": [
-        "Biobío",
-        "Maule",
-        "Ñuble"
-      ],
-      "numeroPoligonos": 8,
-      "archivoGeojson": "data/dmc/A704_2026.geojson",
-      "archivoCobertura": "data/dmc/A704_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A704_2026_impactos.json",
-      "observacion": "Probabilidad de granizos y fuertes rachas de vientos locales",
-      "archivoDocumento": "data/dmc/A704_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-23T19:56:47.962625-03:00"
+  "generadoEn": "2026-12-24T00:15:58.851398-03:00"
 }
