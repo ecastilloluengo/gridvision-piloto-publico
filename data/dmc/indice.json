@@ -1,16 +1,36 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-24 13:17",
+  "catalogoActualizadoEn": "2026-12-24 14:20",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-24T17:20:26+00:00",
+  "ultimaConsultaExitosa": "2026-12-24T17:27:43+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "d44de5e690560a6587df5036afc2a4212343eae767242178c0b406f1fb0f5933",
-    "bytes": 830219
+    "sha256": "0d6398621bd2f8f13be3302909a59fdb10838c9adc012fcd08c20cfccddb2c23",
+    "bytes": 927644
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
+    {
+      "codigo": "A717/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Viento",
+      "titulo": "Viento Normal a Moderado en zonas de la región de Magallanes",
+      "desdeTexto": "la tarde del sábado 26 de diciembre del 2026",
+      "hastaTexto": "la madrugada del lunes 28 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-26",
+      "fechaFinDia": "2026-12-28",
+      "fechaEmision": "2026-12-24T13:12:00-03:00",
+      "regiones": [
+        "Magallanes"
+      ],
+      "numeroPoligonos": 5,
+      "archivoGeojson": "data/dmc/A717_2026.geojson",
+      "archivoCobertura": "data/dmc/A717_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A717_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A717_2026_documento.json"
+    },
     {
       "codigo": "A716/2026",
       "tipo": "Aviso",
@@ -270,5 +290,5 @@
       "archivoDocumento": "data/dmc/A701_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-24T13:20:28.626420-03:00"
+  "generadoEn": "2026-12-24T14:27:43.442943-03:00"
 }
