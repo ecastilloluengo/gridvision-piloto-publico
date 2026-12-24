@@ -1,0 +1,49 @@
+{
+  "codigo": "A719/2026",
+  "tipo": "Aviso",
+  "titulo": "Altas Temperaturas en Litoral sector Mejillones, Región de Antofagasta",
+  "fenomeno": "Altas Temperaturas",
+  "emisionTexto": "Jueves 24 de diciembre del 2026 a las 16:55 hrs.",
+  "condicionSinoptica": "Alta presión cálida",
+  "desde": "la tarde del viernes 25 de diciembre del 2026",
+  "hasta": "la noche del sábado 26 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Litoral sector Mejillones, Región de Antofagasta",
+  "tablaTitulo": "Valores estimados de temperatura en grados Celsius (°C)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Área"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "viernes 25"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "sábado 26"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Litoral sector Mejillones, Región de Antofagasta"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "29-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "29-30"
+      }
+    ]
+  ]
+}

@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-24 15:21",
+  "catalogoActualizadoEn": "2026-12-24 17:00",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-24T19:50:23+00:00",
+  "ultimaConsultaExitosa": "2026-12-24T20:00:36+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "159b1398af22cf4aeb306990bd72f56c09572b515225f05064e088e7e16635ca",
-    "bytes": 948034
+    "sha256": "b7d310c26c865308fe66b9386caad6d9e56e7b5b9288a15c87262a138cc56ce7",
+    "bytes": 960203
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -113,6 +113,26 @@
       "archivoImpactos": "data/dmc/A715_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A715_2026_documento.json"
+    },
+    {
+      "codigo": "A719/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Altas Temperaturas en Litoral sector Mejillones, Región de Antofagasta",
+      "desdeTexto": "la tarde del viernes 25 de diciembre del 2026",
+      "hastaTexto": "la noche del sábado 26 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-25",
+      "fechaFinDia": "2026-12-26",
+      "fechaEmision": "2026-12-24T16:55:00-03:00",
+      "regiones": [
+        "Antofagasta"
+      ],
+      "numeroPoligonos": 1,
+      "archivoGeojson": "data/dmc/A719_2026.geojson",
+      "archivoCobertura": "data/dmc/A719_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A719_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A719_2026_documento.json"
     },
     {
       "codigo": "A712/2026",
@@ -329,5 +349,5 @@
       "archivoDocumento": "data/dmc/A701_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-24T15:30:36.902601-03:00"
+  "generadoEn": "2026-12-24T17:00:36.049685-03:00"
 }
