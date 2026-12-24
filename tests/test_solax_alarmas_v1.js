@@ -15,14 +15,14 @@ console.log('8 comprobaciones JS correctas');
 
 // Ejecutar las funciones reales del controlador de avisos, sin iniciar red ni UI.
 const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path');
-let source = fs.readFileSync(path.join(__dirname,'../portal-alertas-pfv-v49.js'),'utf8');
+let source = fs.readFileSync(path.join(__dirname,'../portal-alertas-pfv-v50-solax.js'),'utf8');
 const anchor = "  const css = document.createElement('style');\n  css.textContent =";
 assert.equal(source.split(anchor).length,2);
 source = source.replace(anchor, "  globalThis.testAPI = {evaluar,vigenciaAlarma,clasificar:avisoPFV.clasificar,actualizarCondicion,confirmarCierreRealSolax,estados,pintar}; return;\n" + anchor);
 class FakeDate extends Date { static now(){return now;} }
 const strip={dataset:{},texto:{},boton:{},querySelector(k){return k==='.pfv-aviso-texto'?this.texto:this.boton;}};
 const sandbox={URL,location:{href:'http://localhost/portal.html',hostname:'localhost',origin:'http://localhost'},window:{addEventListener(){},GVSolaxAlarmas:{leer:(d,t=now)=>g.leer(d,t)}},Date:FakeDate,navigator:{onLine:true},document:{getElementById(){return strip;}},localStorage:{getItem(){return null;},removeItem(){},setItem(){}},console};
-vm.runInNewContext(source,sandbox,{filename:'portal-alertas-pfv-v49.js'});
+vm.runInNewContext(source,sandbox,{filename:'portal-alertas-pfv-v50-solax.js'});
 const t=sandbox.testAPI;
 const online={inversores:[1,2,3].map(n=>({nombre:'inv'+n,ultimo_dato:new Date(now).toISOString(),nivel:'ok',potencia_ac:29000,potencia_nominal_kw:60}))};
 const good={...online,...datos([])};
