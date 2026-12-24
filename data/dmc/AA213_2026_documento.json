@@ -1,0 +1,58 @@
+{
+  "codigo": "AA213/2026",
+  "tipo": "Alerta",
+  "titulo": "Evento de Altas Temperaturas Extremas en zonas de la región de Atacama",
+  "fenomeno": "Altas Temperaturas",
+  "emisionTexto": "Jueves 24 de diciembre del 2026 a las 12:39 hrs.",
+  "condicionSinoptica": "Dorsal en altura",
+  "desde": "la tarde del jueves 24 de diciembre del 2026",
+  "hasta": "la noche del jueves 24 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Atacama (Cordillera Costa y sectores de valles, Pampa)",
+  "tablaTitulo": "Valores estimados de temperatura en grados Celsius (°C)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 2,
+        "texto": "Región: Atacama"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "jueves 24"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera Costa y sectores de valles"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "32-34"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Pampa"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "33-35"
+      }
+    ]
+  ]
+}

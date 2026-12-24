@@ -1,0 +1,58 @@
+{
+  "codigo": "A716/2026",
+  "tipo": "Aviso",
+  "titulo": "Precipitaciones Normales a Moderadas en zonas de la región de Magallanes",
+  "fenomeno": "Precipitaciones",
+  "emisionTexto": "Jueves 24 de diciembre del 2026 a las 13:12 hrs.",
+  "condicionSinoptica": "Sistema frontal",
+  "desde": "la madrugada del domingo 27 de diciembre del 2026",
+  "hasta": "la noche del domingo 27 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Magallanes (Cordillera Austral Norte, Pampa Patagonica Norte)",
+  "tablaTitulo": "Montos estimados de precipitaciones en milímetros (mm)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 2,
+        "texto": "Región: Magallanes"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 27"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera Austral Norte"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "15 - 44"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Pampa Patagonica Norte"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "10 - 29"
+      }
+    ]
+  ]
+}

@@ -1,16 +1,36 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-24 12:44",
+  "catalogoActualizadoEn": "2026-12-24 13:17",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-24T16:00:35+00:00",
+  "ultimaConsultaExitosa": "2026-12-24T16:20:28+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "1afe9ed0416ec351f092709701d3756b116023e931a2a21653b9e83a7ecdda5f",
-    "bytes": 776250
+    "sha256": "d44de5e690560a6587df5036afc2a4212343eae767242178c0b406f1fb0f5933",
+    "bytes": 830219
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
+    {
+      "codigo": "A716/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Precipitaciones",
+      "titulo": "Precipitaciones Normales a Moderadas en zonas de la región de Magallanes",
+      "desdeTexto": "la madrugada del domingo 27 de diciembre del 2026",
+      "hastaTexto": "la noche del domingo 27 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-27",
+      "fechaFinDia": "2026-12-27",
+      "fechaEmision": "2026-12-24T13:12:00-03:00",
+      "regiones": [
+        "Magallanes"
+      ],
+      "numeroPoligonos": 2,
+      "archivoGeojson": "data/dmc/A716_2026.geojson",
+      "archivoCobertura": "data/dmc/A716_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A716_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A716_2026_documento.json"
+    },
     {
       "codigo": "A715/2026",
       "tipo": "Aviso",
@@ -148,6 +168,26 @@
       "archivoDocumento": "data/dmc/A700-3_2026_documento.json"
     },
     {
+      "codigo": "AA213/2026",
+      "tipo": "Alerta",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Evento de Altas Temperaturas Extremas en zonas de la región de Atacama",
+      "desdeTexto": "la tarde del jueves 24 de diciembre del 2026",
+      "hastaTexto": "la noche del jueves 24 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-24",
+      "fechaFinDia": "2026-12-24",
+      "fechaEmision": "2026-12-24T12:39:00-03:00",
+      "regiones": [
+        "Atacama"
+      ],
+      "numeroPoligonos": 2,
+      "archivoGeojson": "data/dmc/AA213_2026.geojson",
+      "archivoCobertura": "data/dmc/AA213_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/AA213_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/AA213_2026_documento.json"
+    },
+    {
       "codigo": "A684-14/2026",
       "tipo": "Aviso",
       "fenomeno": "Altas Temperaturas",
@@ -230,5 +270,5 @@
       "archivoDocumento": "data/dmc/A701_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-24T12:50:30.957019-03:00"
+  "generadoEn": "2026-12-24T13:20:28.626420-03:00"
 }
