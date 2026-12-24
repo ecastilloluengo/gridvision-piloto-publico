@@ -1,0 +1,39 @@
+{
+  "codigo": "A718/2026",
+  "tipo": "Aviso",
+  "titulo": "Precipitaciones Normales a Moderadas en Isla de Pascua",
+  "fenomeno": "Precipitaciones",
+  "emisionTexto": "Jueves 24 de diciembre del 2026 a las 14:36 hrs.",
+  "condicionSinoptica": "Baja segregada",
+  "desde": "la madrugada del sábado 26 de diciembre del 2026",
+  "hasta": "la madrugada del domingo 27 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Isla de Pascua",
+  "tablaTitulo": "Montos estimados de precipitaciones en milímetros (mm)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Región"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Monto"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Isla de Pascua"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "25 - 39"
+      }
+    ]
+  ]
+}
