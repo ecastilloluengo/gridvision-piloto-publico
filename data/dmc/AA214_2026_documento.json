@@ -1,0 +1,14 @@
+{
+  "codigo": "AA214/2026",
+  "tipo": "Alerta",
+  "titulo": "Tormentas Eléctricas en cordillera de las regiones de Arica y Parinacota y Tarapacá",
+  "fenomeno": "Tormentas Eléctricas",
+  "emisionTexto": "Jueves 24 de diciembre del 2026 a las 15:16 hrs.",
+  "condicionSinoptica": "Alta de Bolivia",
+  "desde": "la tarde del jueves 24 de diciembre del 2026",
+  "hasta": "la noche del jueves 24 de diciembre del 2026",
+  "observacion": "Preferentemente durante la tarde-noche, con precipitaciones aisladas",
+  "textoZonaAfecta": "Arica y Parinacota (Cordillera)\nTarapacá (Cordillera)",
+  "tablaTitulo": "",
+  "tablaFilas": []
+}

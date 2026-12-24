@@ -1,16 +1,38 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-24 14:41",
+  "catalogoActualizadoEn": "2026-12-24 15:21",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-24T18:20:26+00:00",
+  "ultimaConsultaExitosa": "2026-12-24T18:30:37+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "27537fb187b9e821d6673922d2acfa1eb23eeae25a0aff58baed983ca24c7106",
-    "bytes": 935443
+    "sha256": "159b1398af22cf4aeb306990bd72f56c09572b515225f05064e088e7e16635ca",
+    "bytes": 948034
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
+    {
+      "codigo": "A695-2/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de Arica y Parinacota, Tarapacá y Antofagasta",
+      "desdeTexto": "la tarde del jueves 24 de diciembre del 2026",
+      "hastaTexto": "la noche del martes 29 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-24",
+      "fechaFinDia": "2026-12-29",
+      "fechaEmision": "2026-12-24T15:16:00-03:00",
+      "regiones": [
+        "Antofagasta",
+        "Arica y Parinacota",
+        "Tarapacá"
+      ],
+      "numeroPoligonos": 5,
+      "archivoGeojson": "data/dmc/A695-2_2026.geojson",
+      "archivoCobertura": "data/dmc/A695-2_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A695-2_2026_impactos.json",
+      "observacion": "Preferentemente durante la tarde-noche, con precipitaciones aisladas",
+      "archivoDocumento": "data/dmc/A695-2_2026_documento.json"
+    },
     {
       "codigo": "A717/2026",
       "tipo": "Aviso",
@@ -91,28 +113,6 @@
       "archivoImpactos": "data/dmc/A715_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A715_2026_documento.json"
-    },
-    {
-      "codigo": "A695-1/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de Arica y Parinacota, Tarapacá y Antofagasta",
-      "desdeTexto": "la tarde del lunes 21 de diciembre del 2026",
-      "hastaTexto": "la noche del domingo 27 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-21",
-      "fechaFinDia": "2026-12-27",
-      "fechaEmision": "2026-12-21T16:48:00-03:00",
-      "regiones": [
-        "Antofagasta",
-        "Arica y Parinacota",
-        "Tarapacá"
-      ],
-      "numeroPoligonos": 5,
-      "archivoGeojson": "data/dmc/A695-1_2026.geojson",
-      "archivoCobertura": "data/dmc/A695-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A695-1_2026_impactos.json",
-      "observacion": "Preferentemente durante la tarde-noche, con precipitaciones aisladas",
-      "archivoDocumento": "data/dmc/A695-1_2026_documento.json"
     },
     {
       "codigo": "A712/2026",
@@ -204,6 +204,27 @@
       "archivoImpactos": "data/dmc/A700-3_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A700-3_2026_documento.json"
+    },
+    {
+      "codigo": "AA214/2026",
+      "tipo": "Alerta",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Tormentas Eléctricas en cordillera de las regiones de Arica y Parinacota y Tarapacá",
+      "desdeTexto": "la tarde del jueves 24 de diciembre del 2026",
+      "hastaTexto": "la noche del jueves 24 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-24",
+      "fechaFinDia": "2026-12-24",
+      "fechaEmision": "2026-12-24T15:16:00-03:00",
+      "regiones": [
+        "Arica y Parinacota",
+        "Tarapacá"
+      ],
+      "numeroPoligonos": 2,
+      "archivoGeojson": "data/dmc/AA214_2026.geojson",
+      "archivoCobertura": "data/dmc/AA214_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/AA214_2026_impactos.json",
+      "observacion": "Preferentemente durante la tarde-noche, con precipitaciones aisladas",
+      "archivoDocumento": "data/dmc/AA214_2026_documento.json"
     },
     {
       "codigo": "AA213/2026",
@@ -308,5 +329,5 @@
       "archivoDocumento": "data/dmc/A701_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-24T14:50:39.318639-03:00"
+  "generadoEn": "2026-12-24T15:30:36.902601-03:00"
 }
