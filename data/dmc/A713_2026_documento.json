@@ -1,0 +1,14 @@
+{
+  "codigo": "A713/2026",
+  "tipo": "Aviso",
+  "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de Los Lagos y Aysén",
+  "fenomeno": "Tormentas Eléctricas",
+  "emisionTexto": "Jueves 24 de diciembre del 2026 a las 06:00 hrs.",
+  "condicionSinoptica": "Inestabilidad atmosférica",
+  "desde": "la mañana del jueves 24 de diciembre del 2026",
+  "hasta": "la noche del jueves 24 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Los Lagos (Litoral, Cordillera Costa, Valle, Chiloé, Litoral Interior)\nAysén (Insular Norte, Litoral Interior Norte)",
+  "tablaTitulo": "",
+  "tablaFilas": []
+}
