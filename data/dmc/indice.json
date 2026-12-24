@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-24 17:00",
+  "catalogoActualizadoEn": "2026-12-24 18:49",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-24T21:40:27+00:00",
+  "ultimaConsultaExitosa": "2026-12-24T21:50:47+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "b7d310c26c865308fe66b9386caad6d9e56e7b5b9288a15c87262a138cc56ce7",
-    "bytes": 960203
+    "sha256": "166f450f8d968a77fefd0622d243c0ebb26c68c6203bd205c028bf591869d42a",
+    "bytes": 834255
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -247,49 +247,6 @@
       "archivoDocumento": "data/dmc/AA214_2026_documento.json"
     },
     {
-      "codigo": "AA213/2026",
-      "tipo": "Alerta",
-      "fenomeno": "Altas Temperaturas",
-      "titulo": "Evento de Altas Temperaturas Extremas en zonas de la región de Atacama",
-      "desdeTexto": "la tarde del jueves 24 de diciembre del 2026",
-      "hastaTexto": "la noche del jueves 24 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-24",
-      "fechaFinDia": "2026-12-24",
-      "fechaEmision": "2026-12-24T12:39:00-03:00",
-      "regiones": [
-        "Atacama"
-      ],
-      "numeroPoligonos": 2,
-      "archivoGeojson": "data/dmc/AA213_2026.geojson",
-      "archivoCobertura": "data/dmc/AA213_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/AA213_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/AA213_2026_documento.json"
-    },
-    {
-      "codigo": "A684-14/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Altas Temperaturas",
-      "titulo": "Altas Temperaturas en zonas desde la región de Arica y Parinacota a la región de Atacama",
-      "desdeTexto": "la tarde del jueves 24 de diciembre del 2026",
-      "hastaTexto": "la tarde del jueves 24 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-24",
-      "fechaFinDia": "2026-12-24",
-      "fechaEmision": "2026-12-24T12:39:00-03:00",
-      "regiones": [
-        "Antofagasta",
-        "Arica y Parinacota",
-        "Atacama",
-        "Tarapacá"
-      ],
-      "numeroPoligonos": 7,
-      "archivoGeojson": "data/dmc/A684-14_2026.geojson",
-      "archivoCobertura": "data/dmc/A684-14_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A684-14_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A684-14_2026_documento.json"
-    },
-    {
       "codigo": "A713/2026",
       "tipo": "Aviso",
       "fenomeno": "Tormentas Eléctricas",
@@ -349,5 +306,5 @@
       "archivoDocumento": "data/dmc/A701_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-24T17:00:36.049685-03:00"
+  "generadoEn": "2026-12-24T18:50:47.714124-03:00"
 }
