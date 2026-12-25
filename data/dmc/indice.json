@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-25 09:50",
+  "catalogoActualizadoEn": "2026-12-25 12:31",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-25T15:30:29+00:00",
+  "ultimaConsultaExitosa": "2026-12-25T15:40:31+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "014d35602e388ce894f50051e1f6a00d3cb61561cf9d2350a6cd5d95a98f15b2",
-    "bytes": 691242
+    "sha256": "f2cbca2c207d454edb2d6cdd83d7b9aabfed03eda3fbb456af46bad032258149",
+    "bytes": 691905
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -32,6 +32,29 @@
       "archivoImpactos": "data/dmc/A695-2_2026_impactos.json",
       "observacion": "Preferentemente durante la tarde-noche, con precipitaciones aisladas",
       "archivoDocumento": "data/dmc/A695-2_2026_documento.json"
+    },
+    {
+      "codigo": "A715-1/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Altas Temperaturas en zonas desde la región de Coquimbo a la región de O'Higgins",
+      "desdeTexto": "la tarde del sábado 26 de diciembre del 2026",
+      "hastaTexto": "la tarde del lunes 28 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-26",
+      "fechaFinDia": "2026-12-28",
+      "fechaEmision": "2026-12-25T12:26:00-03:00",
+      "regiones": [
+        "Coquimbo",
+        "Metropolitana",
+        "O’Higgins",
+        "Valparaíso"
+      ],
+      "numeroPoligonos": 9,
+      "archivoGeojson": "data/dmc/A715-1_2026.geojson",
+      "archivoCobertura": "data/dmc/A715-1_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A715-1_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A715-1_2026_documento.json"
     },
     {
       "codigo": "A717/2026",
@@ -90,29 +113,6 @@
       "archivoImpactos": "data/dmc/A716_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A716_2026_documento.json"
-    },
-    {
-      "codigo": "A715/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Altas Temperaturas",
-      "titulo": "Altas Temperaturas en zonas desde la región de Coquimbo a la región de O'Higgins",
-      "desdeTexto": "la tarde del sábado 26 de diciembre del 2026",
-      "hastaTexto": "la tarde del domingo 27 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-26",
-      "fechaFinDia": "2026-12-27",
-      "fechaEmision": "2026-12-24T11:49:00-03:00",
-      "regiones": [
-        "Coquimbo",
-        "Metropolitana",
-        "O’Higgins",
-        "Valparaíso"
-      ],
-      "numeroPoligonos": 9,
-      "archivoGeojson": "data/dmc/A715_2026.geojson",
-      "archivoCobertura": "data/dmc/A715_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A715_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A715_2026_documento.json"
     },
     {
       "codigo": "A719/2026",
@@ -247,5 +247,5 @@
       "archivoDocumento": "data/dmc/A700-3_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-25T09:50:30.050380-03:00"
+  "generadoEn": "2026-12-25T12:40:31.010231-03:00"
 }
