@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-25 19:12",
+  "catalogoActualizadoEn": "2026-12-25 20:00",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-25T22:50:26+00:00",
+  "ultimaConsultaExitosa": "2026-12-25T23:00:39+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "ec87fab4496a2255c61fe13da14cf5fa7cf1567af161ca4d8b9770fdbd729922",
-    "bytes": 549543
+    "sha256": "20bbaf096e5e0c69fc68cc7927b57d3c50d617994c3f34009e4fbb007b1b24a3",
+    "bytes": 401680
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -156,28 +156,6 @@
       "archivoDocumento": "data/dmc/A719_2026_documento.json"
     },
     {
-      "codigo": "A714-1/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones del Maule, Ñuble y Biobío",
-      "desdeTexto": "la mañana del viernes 25 de diciembre del 2026",
-      "hastaTexto": "la tarde del viernes 25 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-25",
-      "fechaFinDia": "2026-12-25",
-      "fechaEmision": "2026-12-25T07:16:00-03:00",
-      "regiones": [
-        "Biobío",
-        "Maule",
-        "Ñuble"
-      ],
-      "numeroPoligonos": 15,
-      "archivoGeojson": "data/dmc/A714-1_2026.geojson",
-      "archivoCobertura": "data/dmc/A714-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A714-1_2026_impactos.json",
-      "observacion": "Probabilidad de granizos y fuertes rachas de vientos locales",
-      "archivoDocumento": "data/dmc/A714-1_2026_documento.json"
-    },
-    {
       "codigo": "A699-3/2026",
       "tipo": "Aviso",
       "fenomeno": "Viento",
@@ -203,5 +181,5 @@
       "archivoDocumento": "data/dmc/A699-3_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-25T19:20:31.022667-03:00"
+  "generadoEn": "2026-12-25T20:00:39.325633-03:00"
 }
