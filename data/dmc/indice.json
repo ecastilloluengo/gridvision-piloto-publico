@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-25 17:04",
+  "catalogoActualizadoEn": "2026-12-25 19:12",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-25T22:10:28+00:00",
+  "ultimaConsultaExitosa": "2026-12-25T22:20:31+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "2efb3507ec15044c5ad2a2cc1c0ebebc0f14e4a84860943362e59c26c85eed66",
-    "bytes": 571600
+    "sha256": "ec87fab4496a2255c61fe13da14cf5fa7cf1567af161ca4d8b9770fdbd729922",
+    "bytes": 549543
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -156,26 +156,6 @@
       "archivoDocumento": "data/dmc/A719_2026_documento.json"
     },
     {
-      "codigo": "A720/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en valle de la región de La Araucanía",
-      "desdeTexto": "la tarde del viernes 25 de diciembre del 2026",
-      "hastaTexto": "la tarde del viernes 25 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-25",
-      "fechaFinDia": "2026-12-25",
-      "fechaEmision": "2026-12-25T09:45:00-03:00",
-      "regiones": [
-        "La Araucanía"
-      ],
-      "numeroPoligonos": 1,
-      "archivoGeojson": "data/dmc/A720_2026.geojson",
-      "archivoCobertura": "data/dmc/A720_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A720_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A720_2026_documento.json"
-    },
-    {
       "codigo": "A714-1/2026",
       "tipo": "Aviso",
       "fenomeno": "Tormentas Eléctricas",
@@ -223,5 +203,5 @@
       "archivoDocumento": "data/dmc/A699-3_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-25T17:10:32.155981-03:00"
+  "generadoEn": "2026-12-25T19:20:31.022667-03:00"
 }
