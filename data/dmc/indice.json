@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-24 19:08",
+  "catalogoActualizadoEn": "2026-12-25 00:10",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-25T03:00:45+00:00",
+  "ultimaConsultaExitosa": "2026-12-25T03:10:33+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "060aa0be4dbb40c30c6433ed0d2d2d688baa5175a18821131031f7ccd6e7d350",
-    "bytes": 824439
+    "sha256": "5f53a106dc3fcfb5a96a8dded5a703e52c10e496ffb23bbc13f56c0fbe20893c",
+    "bytes": 733641
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -247,27 +247,6 @@
       "archivoDocumento": "data/dmc/AA214_2026_documento.json"
     },
     {
-      "codigo": "A713/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de Los Lagos y Aysén",
-      "desdeTexto": "la mañana del jueves 24 de diciembre del 2026",
-      "hastaTexto": "la noche del jueves 24 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-24",
-      "fechaFinDia": "2026-12-24",
-      "fechaEmision": "2026-12-24T06:00:00-03:00",
-      "regiones": [
-        "Aysén",
-        "Los Lagos"
-      ],
-      "numeroPoligonos": 7,
-      "archivoGeojson": "data/dmc/A713_2026.geojson",
-      "archivoCobertura": "data/dmc/A713_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A713_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A713_2026_documento.json"
-    },
-    {
       "codigo": "A710/2026",
       "tipo": "Aviso",
       "fenomeno": "Tormentas Eléctricas",
@@ -288,5 +267,5 @@
       "archivoDocumento": "data/dmc/A710_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-24T19:10:33.264135-03:00"
+  "generadoEn": "2026-12-25T00:10:33.348547-03:00"
 }
