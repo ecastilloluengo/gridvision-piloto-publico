@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-25 16:09",
+  "catalogoActualizadoEn": "2026-12-25 17:04",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-25T20:00:36+00:00",
+  "ultimaConsultaExitosa": "2026-12-25T20:10:32+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "7a55f47b757b3bb785e1d08a2049c0bb6c88b5b5a22b330770b1d032db2503e4",
-    "bytes": 692532
+    "sha256": "2efb3507ec15044c5ad2a2cc1c0ebebc0f14e4a84860943362e59c26c85eed66",
+    "bytes": 571600
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -221,31 +221,7 @@
       "archivoImpactos": "data/dmc/A699-3_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A699-3_2026_documento.json"
-    },
-    {
-      "codigo": "A700-3/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Precipitaciones",
-      "titulo": "Precipitaciones Normales a Moderadas en zonas desde la región de Ñuble a la región de Los Lagos",
-      "desdeTexto": "la mañana del miércoles 23 de diciembre del 2026",
-      "hastaTexto": "la mañana del viernes 25 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-23",
-      "fechaFinDia": "2026-12-25",
-      "fechaEmision": "2026-12-23T14:32:00-03:00",
-      "regiones": [
-        "Biobío",
-        "La Araucanía",
-        "Los Lagos",
-        "Los Ríos",
-        "Ñuble"
-      ],
-      "numeroPoligonos": 12,
-      "archivoGeojson": "data/dmc/A700-3_2026.geojson",
-      "archivoCobertura": "data/dmc/A700-3_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A700-3_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A700-3_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-25T16:10:29.403195-03:00"
+  "generadoEn": "2026-12-25T17:10:32.155981-03:00"
 }
