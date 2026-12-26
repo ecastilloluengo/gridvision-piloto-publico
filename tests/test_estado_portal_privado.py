@@ -33,6 +33,7 @@ class TestEstadoPrivado(unittest.TestCase):
             self.assertEqual(h.code,200);self.assertIn('type="password"',h.body())
             self.assertNotIn('gv-estado-autorizado-v1',h.body())
             self.assertIn("no-store",h.response_headers["Cache-Control"])
+            self.assertEqual(h.response_headers["Referrer-Policy"], "same-origin")
             self.assertIn(p.PARENT,h.response_headers["Content-Security-Policy"])
     def test_post_correcto_y_no_persistencia(self):
         clave="una-clave-larga-simulada"
@@ -49,6 +50,8 @@ class TestEstadoPrivado(unittest.TestCase):
         with patch.dict(os.environ,{p.ENV_KEY:"una-clave-larga-simulada"},clear=False):
             otro=Handler("POST","una-clave-larga-simulada",origin="https://otro.example")
             p.handle(otro,"POST");self.assertEqual(otro.code,403)
+            nulo=Handler("POST","una-clave-larga-simulada",origin="null")
+            p.handle(nulo,"POST");self.assertEqual(nulo.code,403)
             for _ in range(p.MAX_FAILURES):
                 h=Handler("POST","incorrecta");p.handle(h,"POST")
                 self.assertEqual(h.code,401);self.assertNotIn("gv-estado-autorizado-v1",h.body())

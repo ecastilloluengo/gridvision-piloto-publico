@@ -162,7 +162,9 @@ def responder(handler, status, body, script="", extra=None):
     handler.send_header("Content-Length", str(len(markup)))
     handler.send_header("Cache-Control", "no-store, private, max-age=0")
     handler.send_header("Pragma", "no-cache")
-    handler.send_header("Referrer-Policy", "no-referrer")
+    # Las solicitudes POST del formulario deben conservar su Origin local.
+    # No se comparte Referer a otros orígenes.
+    handler.send_header("Referrer-Policy", "same-origin")
     handler.send_header("X-Content-Type-Options", "nosniff")
     handler.send_header("Content-Security-Policy", f"default-src 'none'; style-src 'nonce-{nonce}'; script-src 'nonce-{nonce}'; form-action 'self'; frame-ancestors {parent}; base-uri 'none'; object-src 'none'")
     if extra:
