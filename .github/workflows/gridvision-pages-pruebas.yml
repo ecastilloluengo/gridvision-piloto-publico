@@ -14,6 +14,8 @@ on:
       - 'scripts/sitr_monitor.py'
       - 'scripts/sitr_qlik.py'
       - 'tests/test_recuperacion_fuentes.py'
+      - 'scripts/gridvision_watchdog.py'
+      - 'tests/test_gridvision_watchdog.py'
       - 'requirements.txt'
       - 'tests/test_recuperacion_gridvision.py'
       - 'scripts/push_datos_pages.sh'
@@ -36,5 +38,6 @@ jobs:
       - run: python -m unittest discover -s tests -p test_publicacion_pages.py -v
       - run: python -m unittest discover -s tests -p test_recuperacion_gridvision.py -v
       - run: python -m unittest discover -s tests -p test_recuperacion_fuentes.py -v
+      - run: python -m unittest discover -s tests -p test_gridvision_watchdog.py -v
       - run: python scripts/actualizar_estados_volcanicos.py --autoprueba
       - run: bash -n scripts/push_datos_pages.sh
