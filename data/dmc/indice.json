@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-26 14:29",
+  "catalogoActualizadoEn": "2026-12-26 16:26",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-26T19:20:29+00:00",
+  "ultimaConsultaExitosa": "2026-12-26T19:30:35+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "ede40fe99f31823ab0c6c237c97efc6421bf45b115a97d7678eed89e67798532",
-    "bytes": 570141
+    "sha256": "eb443400ad46008bf6057084b03f6446cc7c671a144e5ac2ba98925d3490d82a",
+    "bytes": 570145
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -32,6 +32,30 @@
       "archivoImpactos": "data/dmc/A695-2_2026_impactos.json",
       "observacion": "Preferentemente durante la tarde-noche, con precipitaciones aisladas",
       "archivoDocumento": "data/dmc/A695-2_2026_documento.json"
+    },
+    {
+      "codigo": "A715-3/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Altas Temperaturas en zonas desde la región de Coquimbo a la región del Maule",
+      "desdeTexto": "la tarde del sábado 26 de diciembre del 2026",
+      "hastaTexto": "la tarde del lunes 28 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-26",
+      "fechaFinDia": "2026-12-28",
+      "fechaEmision": "2026-12-26T16:21:00-03:00",
+      "regiones": [
+        "Coquimbo",
+        "Maule",
+        "Metropolitana",
+        "O’Higgins",
+        "Valparaíso"
+      ],
+      "numeroPoligonos": 11,
+      "archivoGeojson": "data/dmc/A715-3_2026.geojson",
+      "archivoCobertura": "data/dmc/A715-3_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A715-3_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A715-3_2026_documento.json"
     },
     {
       "codigo": "A716-1/2026",
@@ -74,30 +98,6 @@
       "archivoImpactos": "data/dmc/A712-2_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A712-2_2026_documento.json"
-    },
-    {
-      "codigo": "A715-2/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Altas Temperaturas",
-      "titulo": "Altas Temperaturas en zonas desde la región de Coquimbo a la región del Maule",
-      "desdeTexto": "la tarde del sábado 26 de diciembre del 2026",
-      "hastaTexto": "la tarde del lunes 28 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-26",
-      "fechaFinDia": "2026-12-28",
-      "fechaEmision": "2026-12-26T11:48:00-03:00",
-      "regiones": [
-        "Coquimbo",
-        "Maule",
-        "Metropolitana",
-        "O’Higgins",
-        "Valparaíso"
-      ],
-      "numeroPoligonos": 11,
-      "archivoGeojson": "data/dmc/A715-2_2026.geojson",
-      "archivoCobertura": "data/dmc/A715-2_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A715-2_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A715-2_2026_documento.json"
     },
     {
       "codigo": "A717/2026",
@@ -202,5 +202,5 @@
       "archivoDocumento": "data/dmc/A719_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-26T14:30:37.279537-03:00"
+  "generadoEn": "2026-12-26T16:30:35.415235-03:00"
 }
