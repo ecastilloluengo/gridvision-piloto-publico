@@ -32,6 +32,7 @@ import tempfile
 import urllib.request
 import urllib.error
 from zoneinfo import ZoneInfo
+from recuperacion_gridvision import reintentar
 
 BASE = "https://archivos.meteochile.gob.cl/portaldmc/AAA/"
 FUENTES = {
@@ -136,7 +137,7 @@ def leer_fuentes(carpeta: Path | None):
                 raise ValueError(f"Archivo demasiado grande: {p}")
             objetos[clave] = json.loads(p.read_text(encoding="utf-8-sig"))
         else:
-            objetos[clave] = leer_remoto(nombre)
+            objetos[clave] = reintentar(lambda: leer_remoto(nombre), f'DMC: descarga {nombre}')
         print(f"OK: {nombre}")
     return objetos
 

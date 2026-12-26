@@ -12,6 +12,7 @@ import time
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
+from recuperacion_gridvision import es_transitorio, reintentar
 
 BASE = "https://ecastilloluengo.github.io/gridvision-piloto-publico/"
 MANIFEST = "data/estado_publicacion_pages.json"
@@ -195,15 +196,19 @@ def verify_once(root, *, remote=fetch):
 
 
 def verify(root):
-    for attempt in range(24):
-        try:
-            verify_once(root)
-            print("OK: revision y DMC/SENAPRED/VULCANO coinciden con Pages")
-            return
-        except (OSError, ValueError, KeyError, TypeError) as exc:
-            print(f"Esperando Pages ({attempt+1}/24): {exc}", flush=True)
-        time.sleep(15)
-    raise ValueError("Los tres archivos no se confirmaron en Pages")
+    # Tras el despliegue, Pages puede tardar en servir la misma revisión en
+    # todos los archivos. Sólo la comparación completa confirma la recuperación.
+    def verificar():
+        verify_once(root)
+        print("OK: revision y DMC/SENAPRED/VULCANO coinciden con Pages")
+
+    def recuperable(exc):
+        if isinstance(exc, HTTPError):
+            return exc.code == 404 or es_transitorio(exc)
+        return es_transitorio(exc) or isinstance(exc, (ValueError, KeyError, TypeError))
+
+    reintentar(verificar, "Pages: verificación del despliegue",
+               recuperable=recuperable, segundos_defecto=360)
 
 
 def validate_senapred(root, before):
@@ -228,7 +233,7 @@ def main():
             ap.error("Falta --antes")
         validate_senapred(args.raiz, args.antes)
     elif args.accion == "preparar":
-        prepare(args.raiz)
+        reintentar(lambda: prepare(args.raiz), "Pages: validación previa")
     else:
         verify(args.raiz)
 

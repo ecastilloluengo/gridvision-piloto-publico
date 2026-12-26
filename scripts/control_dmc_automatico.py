@@ -11,6 +11,7 @@ import re
 import sys
 import time
 from urllib.request import Request, urlopen
+from recuperacion_gridvision import reintentar
 
 URL = 'https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json'
 PAGES = 'https://ecastilloluengo.github.io/gridvision-piloto-publico/data/dmc/indice.json'
@@ -22,24 +23,17 @@ def leer(ruta):
     return json.loads(Path(ruta).read_text(encoding='utf-8-sig'))
 
 
-def web_json(url):
-    # Tolera fallos transitorios de red sin considerar una respuesta inválida
-    # como consulta exitosa. Las validaciones de catálogo siguen siendo estrictas.
-    for intento in range(3):
-        try:
-            req = Request(url, headers={'User-Agent':'GridVision-DMC-V14/1.0', 'Cache-Control':'no-cache'})
-            with urlopen(req, timeout=30) as resp:
-                if resp.status != 200 or 'html' in resp.headers.get('Content-Type','').lower():
-                    raise ValueError('La fuente no devolvio JSON')
-                datos = resp.read(25*1024*1024+1)
-                if len(datos) > 25*1024*1024:
-                    raise ValueError('Fuente demasiado grande')
-            return json.loads(datos.decode('utf-8-sig'))
-        except (OSError, json.JSONDecodeError):
-            if intento == 2:
-                raise
-            print('DMC: reintentando consulta transitoria', intento+1, file=sys.stderr)
-            time.sleep(2 * (intento+1))
+def web_json(url, *, recuperar=True):
+    def consulta():
+        req = Request(url, headers={'User-Agent':'GridVision-DMC-V14/1.0', 'Cache-Control':'no-cache'})
+        with urlopen(req, timeout=30) as resp:
+            if resp.status != 200 or 'html' in resp.headers.get('Content-Type','').lower():
+                raise ValueError('La fuente no devolvio JSON')
+            datos = resp.read(25*1024*1024+1)
+            if len(datos) > 25*1024*1024:
+                raise ValueError('Fuente demasiado grande')
+        return json.loads(datos.decode('utf-8-sig'))
+    return reintentar(consulta, 'DMC: consulta de catálogo') if recuperar else consulta()
 
 
 def fecha(v):
@@ -121,7 +115,7 @@ def verificar_web(raiz):
     objetivo=leer(raiz/'data/dmc/indice.json')
     for n in range(24):
         try:
-            publicado=web_json(PAGES+'?ver='+str(int(time.time())))
+            publicado=web_json(PAGES+'?ver='+str(int(time.time())), recuperar=False)
             if all(publicado.get(k) == objetivo.get(k) for k in ('catalogoActualizadoEn', 'ultimaConsultaExitosa')):
                 print('GitHub Pages actualizado:',objetivo['catalogoActualizadoEn'])
                 return

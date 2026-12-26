@@ -21,7 +21,10 @@ jobs:
   publicar:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Ventana compartida de recuperación de consultas externas y verificación.
+    timeout-minutes: 85
+    env:
+      GRIDVISION_RECOVERY_SECONDS: '3600'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
