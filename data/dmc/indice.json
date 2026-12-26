@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-26 11:53",
+  "catalogoActualizadoEn": "2026-12-26 13:22",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-26T16:20:26+00:00",
+  "ultimaConsultaExitosa": "2026-12-26T16:30:33+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "9bc1421167d00bb2fac48106a94cceee6702dd0563e607f3bdfbf457bf669a58",
-    "bytes": 439838
+    "sha256": "7cd62d0a28759aa0a506745fb80452d991868dd0cfdd7c6c83f8cab8661848ad",
+    "bytes": 496619
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -32,6 +32,28 @@
       "archivoImpactos": "data/dmc/A695-2_2026_impactos.json",
       "observacion": "Preferentemente durante la tarde-noche, con precipitaciones aisladas",
       "archivoDocumento": "data/dmc/A695-2_2026_documento.json"
+    },
+    {
+      "codigo": "A712-2/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Precipitaciones",
+      "titulo": "Precipitaciones Normales a Moderadas en zonas de las regiones de Arica y Parinacota, Tarapacá y Antofagasta",
+      "desdeTexto": "la tarde del sábado 26 de diciembre del 2026",
+      "hastaTexto": "la mañana del lunes 28 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-26",
+      "fechaFinDia": "2026-12-28",
+      "fechaEmision": "2026-12-26T13:17:00-03:00",
+      "regiones": [
+        "Antofagasta",
+        "Arica y Parinacota",
+        "Tarapacá"
+      ],
+      "numeroPoligonos": 9,
+      "archivoGeojson": "data/dmc/A712-2_2026.geojson",
+      "archivoCobertura": "data/dmc/A712-2_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A712-2_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A712-2_2026_documento.json"
     },
     {
       "codigo": "A715-2/2026",
@@ -76,27 +98,6 @@
       "archivoImpactos": "data/dmc/A717_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A717_2026_documento.json"
-    },
-    {
-      "codigo": "A712-1/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Precipitaciones",
-      "titulo": "Precipitaciones Normales a Moderadas en zonas de las regiones de Arica y Parinacota y Tarapacá",
-      "desdeTexto": "la tarde del viernes 25 de diciembre del 2026",
-      "hastaTexto": "la mañana del domingo 27 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-25",
-      "fechaFinDia": "2026-12-27",
-      "fechaEmision": "2026-12-25T16:04:00-03:00",
-      "regiones": [
-        "Arica y Parinacota",
-        "Tarapacá"
-      ],
-      "numeroPoligonos": 4,
-      "archivoGeojson": "data/dmc/A712-1_2026.geojson",
-      "archivoCobertura": "data/dmc/A712-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A712-1_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A712-1_2026_documento.json"
     },
     {
       "codigo": "A718/2026",
@@ -181,5 +182,5 @@
       "archivoDocumento": "data/dmc/A719_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-26T12:00:36.601519-03:00"
+  "generadoEn": "2026-12-26T13:30:32.980383-03:00"
 }
