@@ -20,6 +20,12 @@ on:
       - 'tests/test_recuperacion_gridvision.py'
       - 'scripts/push_datos_pages.sh'
       - 'tests/test_publicacion_pages.py'
+      - 'portal-salud-v1.js'
+      - 'portal-salud-v1.css'
+      - 'portal.html'
+      - 'portal-alertas-pfv-v50-solax.js'
+      - 'portal-meteo-v46-solax.js'
+      - 'tests/test_portal_salud_v1.js'
 
 permissions:
   contents: read
@@ -41,3 +47,8 @@ jobs:
       - run: python -m unittest discover -s tests -p test_gridvision_watchdog.py -v
       - run: python scripts/actualizar_estados_volcanicos.py --autoprueba
       - run: bash -n scripts/push_datos_pages.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/test_portal_salud_v1.js tests/test_solax_consultas_v1.js tests/test_solax_alarmas_v1.js tests/test_fusionsolar_alarmas_v1.js
+      - run: node --check portal-alertas-pfv-v50-solax.js && node --check portal-meteo-v46-solax.js

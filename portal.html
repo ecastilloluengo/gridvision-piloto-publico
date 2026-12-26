@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portal Operacional Pecket Energy</title>
   <link rel="stylesheet" href="portal.css?v=sitr-badge-v01">
+  <link rel="stylesheet" href="portal-salud-v1.css?v=20261226-1">
 <style id="gv-solax-diseno-v5">
 /* GridVision Lo Aguirre V5: resumen compacto y diagnostico aislado */
 #solar-lo-aguirre .gv-solax-v5-strip{
@@ -214,6 +215,7 @@
       <a class="nav-item" id="nav-buscador-activos" href="buscador-activos.html" title="Abrir Buscador de Activos Pecket"><svg><use href="#i-doc"></use></svg><span>Buscador de Activos</span></a>
       <button class="nav-item" type="button" data-module="kpi-electricos"><svg><use href="#i-chart"></use></svg><span>KPI Activos Eléctricos</span></button>
       <button class="nav-item" type="button" data-module="kpi-fatiga"><svg><use href="#i-brain"></use></svg><span>KPI Fatiga</span></button>
+      <a class="nav-item" id="gv-salud-nav" href="#gv-salud-portal" title="Ver estado técnico de la plataforma"><svg><use href="#i-gear"></use></svg><span>Centro de Salud</span><span class="nav-alert-badge" id="gv-salud-badge" data-state="waiting">—</span></a>
       <div class="nav-divider"></div>
       <a
   class="nav-item"
@@ -301,9 +303,9 @@
       </div>
     </nav>
 
-    <div class="system-card">
+    <div class="system-card" data-state="waiting">
       <span class="status-dot"></span>
-      <div><small>Sistema Operativo</small><strong>Normal</strong></div>
+      <div><small>Salud del Portal</small><strong id="gv-salud-sidebar-estado">Consultando</strong></div>
       <svg class="heartbeat" viewBox="0 0 90 30" aria-hidden="true"><polyline points="0,18 18,18 25,12 32,23 41,4 50,25 58,14 66,18 90,18"/></svg>
     </div>
   </aside>
@@ -361,6 +363,20 @@
       </div>
     </section>
 
+    <details class="gv-salud-panel" id="gv-salud-portal" data-state="waiting">
+      <summary>
+        <span class="gv-salud-identidad"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12h5l3-8 5 16 3-8h4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Centro de Salud del Portal</strong></span>
+        <span id="gv-salud-resumen">Consultando servicios…</span>
+        <span class="gv-salud-chip" id="gv-salud-indicador" aria-live="polite">Consultando</span>
+        <span class="gv-salud-flecha" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="gv-salud-cuerpo">
+        <div class="gv-salud-barra"><span id="gv-salud-actualizado">Evaluando…</span><div><button id="gv-salud-refrescar" type="button">Comprobar publicación</button><a href="https://github.com/ecastilloluengo/gridvision-piloto-publico/actions/workflows/gridvision-watchdog.yml" target="_blank" rel="noopener noreferrer">Supervisor GitHub ↗</a></div></div>
+        <div class="gv-salud-encabezado" aria-hidden="true"><span>Servicio</span><span>Estado</span><span>Fecha de referencia</span><span>Diagnóstico</span></div>
+        <div id="gv-salud-lista"></div>
+        <p class="gv-salud-nota">Salud de los datos y comunicaciones, no estado físico de las instalaciones. Las fechas corresponden a las fuentes o al último contacto confirmado. Se usa la información ya consultada por PFV/SITR; el manifiesto se comprueba cada 2 minutos con la página visible. No se fuerzan consultas a fabricantes. Los umbrales son técnicos del portal, no exigencias normativas.</p>
+      </div>
+    </details>
     <section class="primary-grid">
       <button class="primary-card primary-green" type="button" data-module="novedades">
         <div class="card-deco grid-deco"></div>
@@ -929,15 +945,16 @@
   <symbol id="i-rain" viewBox="0 0 24 24"><path d="M6 15h12a4 4 0 0 0 .5-8A6 6 0 0 0 7 5.5 4.5 4.5 0 0 0 6 15Z"/><path d="M8 18v3M12 18v3M16 18v3"/></symbol>
   <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h11c2.5 0 2.5-4 0-4M3 12h16c3 0 3 4 0 4h-2M3 16h9"/></symbol>
 </svg>
+<script src="portal-salud-v1.js?v=20261226-1"></script>
 <script src="components/alertas/activos-meteorologicos.js"></script>
 <script src="gv-offline-v50.js?v=20261213-v50"></script>
 <script src="portal-offline.js?v=20261224-solax1"></script>
 <script src="portal-solax-alarmas-v1.js?v=1"></script>
 <script src="portal-fusion-alarmas-v1.js?v=1"></script>
 <script src="portal-solax-consultas-v1.js?v=20261224"></script>
-<script src="portal-meteo-v46-solax.js?v=20261224"></script>
+<script src="portal-meteo-v46-solax.js?v=20261226-salud1"></script>
   <script src="portal-solax-diagnostico-potencias.js?v=8-20261126"></script>
-<script src="portal-alertas-pfv-v50-solax.js?v=20261226-audio1"></script>
+<script src="portal-alertas-pfv-v50-solax.js?v=20261226-salud1"></script>
 <script src="components/alertas/estado-alertas.js"></script>
   <script src="gv-fusion-termico-v53.js?v=20261215-v532"></script>
   <script src="fusionsolar-detalle-v461.js?v=20261223-fusion-alarmas1"></script>

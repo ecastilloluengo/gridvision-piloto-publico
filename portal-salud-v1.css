@@ -1,0 +1,53 @@
+/* Centro de Salud V1 — integrado al lenguaje visual SCADA del Portal. */
+.gv-salud-panel{
+  --gv-health-color:#94a9b8;
+  margin:0 0 20px;
+  border:1px solid rgba(149,171,194,.3);
+  border-radius:12px; background:linear-gradient(145deg,rgba(9,29,45,.96),rgba(5,19,30,.96));
+  color:#e9f4fc; overflow:hidden;
+}
+.gv-salud-panel[data-state="ok"],.gv-salud-fila[data-state="ok"],#gv-salud-badge[data-state="ok"],.system-card[data-state="ok"]{--gv-health-color:#b5eb68}
+.gv-salud-panel[data-state="partial"],.gv-salud-fila[data-state="partial"],#gv-salud-badge[data-state="partial"],.system-card[data-state="partial"]{--gv-health-color:#f5bf57}
+.gv-salud-fila[data-state="stale"],.gv-salud-fila[data-state="unknown"]{--gv-health-color:#ffb872}
+.gv-salud-panel[data-state="offline"],.gv-salud-fila[data-state="offline"],#gv-salud-badge[data-state="offline"],.system-card[data-state="offline"]{--gv-health-color:#ff8888}
+.gv-salud-fila[data-state="waiting"],#gv-salud-badge[data-state="waiting"],.system-card[data-state="waiting"]{--gv-health-color:#94a9b8}
+.gv-salud-panel>summary{display:flex;align-items:center;gap:12px;min-height:50px;padding:12px 16px;list-style:none;cursor:pointer;flex-wrap:wrap}
+.gv-salud-panel>summary::-webkit-details-marker{display:none}
+.gv-salud-identidad{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.gv-salud-identidad svg{color:var(--gv-health-color);flex-shrink:0}
+.gv-salud-identidad strong{font-size:14px}
+#gv-salud-resumen{font-size:12px;color:#b8cbd8}
+.gv-salud-chip{border:1px solid var(--gv-health-color);background:rgba(8,26,40,.6);color:var(--gv-health-color);border-radius:6px;padding:4px 8px;font-size:11px;font-weight:700;white-space:nowrap;text-align:center;width:fit-content}
+.gv-salud-flecha{color:#b3c5d1;font-size:20px;transform-origin:center;line-height:1}
+.gv-salud-panel[open] .gv-salud-flecha{transform:rotate(180deg)}
+.gv-salud-cuerpo{padding:0 16px 12px;border-top:1px solid #294453}
+.gv-salud-barra{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;padding:12px 0;font-size:11px;color:#adc3d3}
+.gv-salud-barra>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.gv-salud-barra button,.gv-salud-barra a{font:600 11px/1.4 system-ui;color:#aeeaff;border:1px solid #3b657a;border-radius:6px;background:#102f42;padding:6px 9px;cursor:pointer;text-decoration:none}
+.gv-salud-barra button:hover,.gv-salud-barra a:hover{background:#19465e}
+.gv-salud-encabezado,.gv-salud-fila{display:grid;grid-template-columns:minmax(138px,1.15fr) minmax(122px,.7fr) minmax(150px,.85fr) minmax(160px,2fr);gap:12px;align-items:center}
+.gv-salud-encabezado{padding:7px 9px;background:#142f41;color:#a1b9c9;font-size:10px;font-weight:700;letter-spacing:.015em;border-radius:5px}
+.gv-salud-fila{--gv-health-color:#94a9b8;padding:10px 9px;border-bottom:1px solid rgba(138,176,197,.15)}
+.gv-salud-nombre{color:#d9efff;font-weight:650;text-decoration:none;font-size:12px;overflow-wrap:anywhere}
+a.gv-salud-nombre:hover{text-decoration:underline;color:#75d8ff}
+.gv-salud-fecha{font-size:11px;color:#c5d7e2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.gv-salud-detalle,.gv-salud-nota{font-size:11px;color:#aebfcd;line-height:1.45;overflow-wrap:anywhere}
+.gv-salud-nota{margin:12px 0 0}
+#gv-salud-badge{color:var(--gv-health-color);border:1px solid var(--gv-health-color);background:#102a3a}
+.system-card[data-state] .status-dot{background:var(--gv-health-color);box-shadow:0 0 12px var(--gv-health-color)}
+.system-card[data-state] strong{color:var(--gv-health-color)}
+.system-card[data-state] .heartbeat{stroke:var(--gv-health-color)}
+.gv-salud-panel summary:focus-visible,.gv-salud-barra button:focus-visible,.gv-salud-panel a:focus-visible{outline:2px solid #84d9ff;outline-offset:3px}
+@media(max-width:1050px){
+  .gv-salud-encabezado{display:none}
+  .gv-salud-fila{grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:10px 2px}
+  .gv-salud-detalle{grid-column:1/-1}
+  .gv-salud-fecha{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .gv-salud-panel>summary{padding:10px 12px;gap:8px}
+  .gv-salud-identidad{flex-basis:100%}
+  .gv-salud-cuerpo{padding:0 10px 10px}
+  #gv-salud-resumen{flex:1}
+  .gv-salud-fila .gv-salud-chip{font-size:10px}
+}

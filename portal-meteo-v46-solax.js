@@ -3294,6 +3294,8 @@ if (botonMenuMovil && navegacionPortal) {
       if (!r.ok) throw Error('HTTP ' + r.status);
 
       const datos = await r.json();
+      // Una respuesta HTTP/JSON confirma contacto con el backend, no vigencia del SITR.
+      try { if (datos && typeof datos === 'object') window.GVSaludPortal?.renderContacto(); } catch (_) {}
 
       if (!navigator.onLine ||
           datos.ok === false ||

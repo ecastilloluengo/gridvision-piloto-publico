@@ -2,7 +2,7 @@
    nunca API/clima/alertas en vivo ni teselas externas. */
 'use strict';
 const CACHE='gridvision-nav-offline-v1';
-const CORE=['portal.html',
+const CORE=['portal.html','portal-salud-v1.js','portal-salud-v1.css',
   'informe-meteorologico.html','informe-meteorologico-activos.js','informe-meteorologico-lineas.js','informe-meteorologico-compartir.js','informe-meteorologico-exportar-v2.js','informe-meteorologico-resumen-diario.js','informe-meteorologico-offline-v51.js',
   'gv-offline-v50.js','sitr.html','sitr-tabla.js','sitr-tabla.css',
   'portal-alertas-pfv-v49.js',

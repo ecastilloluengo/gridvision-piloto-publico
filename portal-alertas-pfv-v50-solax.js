@@ -703,12 +703,23 @@
     }
   }
 
+  // Observación pasiva de la salud: no influye en las consultas, alarmas ni reconocimientos.
+  function registrarSaludPFV(id, datos) {
+    try {
+      const ahora = Date.now();
+      const alarmaHasta = PLANTAS[id].tipo === 'santa' ? santaVigencia(datos, ahora) :
+        PLANTAS[id].tipo === 'fusion' ? window.GVFusionAlarmas?.leer(datos, ahora)?.vence :
+        window.GVSolaxAlarmas?.leer(datos, ahora)?.vence;
+      window.GVSaludPortal?.registrarPFV(id, datos, alarmaHasta);
+    } catch (_) { /* La observación de salud nunca debe afectar el monitoreo. */ }
+  }
   // Solo Lo Aguirre recibe la respuesta compartida con su tarjeta.
   // Las demás plantas conservan leerPlanta y su ciclo original.
   function procesarLoAguirre({datos,error,verificando}) {
     const id = 'lo-aguirre', estado = estados[id];
     let avisoRecibido = false;
     if (!navigator.onLine) return;
+    registrarSaludPFV(id, error ? null : datos);
     estado.verificando = false;
     try {
       if (error || !datos || datos.error) throw error || Error('Respuesta no verificable');
@@ -752,6 +763,7 @@
     const estado = estados[id];
     const epoca = epocaConexion;
     let avisoRecibido = false;
+    let saludRegistrada = false;
 
     if (!navigator.onLine) {
       estado.sinConexion = 1;
@@ -776,6 +788,8 @@
       const datos = await respuesta.json();
 
       if (!navigator.onLine || epoca !== epocaConexion) return;
+      registrarSaludPFV(id, datos);
+      saludRegistrada = true;
       // Algunos proxies responden HTTP 200 con un JSON de error.
       if (datos && typeof datos === 'object' && datos.error) {
         throw new Error('Error de GridVision: ' + String(datos.error));
@@ -808,6 +822,7 @@
       } else actualizarCondicion(id, evaluar(id, datos));
     } catch (error) {
       if (epoca !== epocaConexion) return;
+      if (!saludRegistrada) registrarSaludPFV(id, null);
       if (!avisoRecibido) avisoPFV.recibir(id, avisoPFV.conexion());
       estado.vigenteHasta = 0;
       estado.candidato = '';
@@ -842,6 +857,7 @@
       boton.setAttribute('aria-disabled', String(audioNoCompatible));
     }
     if (sonidoHabilitado && !antes) comprobarSonido();
+    try { window.GVSaludPortal?.actualizar(); } catch (_) {}
   }
 
   function intentarHabilitarAudio(desdeInteraccion = false) {
