@@ -1,0 +1,46 @@
+{
+  "codigo": "AA215/2026",
+  "tipo": "Alerta",
+  "titulo": "Viento Moderado a Fuerte en pampa patagonica sur de la región de Magallanes",
+  "fenomeno": "Viento",
+  "emisionTexto": "Sábado 26 de diciembre del 2026 a las 14:23 hrs.",
+  "condicionSinoptica": "Jet de bajo nivel",
+  "desde": "la tarde del domingo 27 de diciembre del 2026",
+  "hasta": "la noche del domingo 27 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Magallanes (Pampa Patagonica Sur)",
+  "tablaTitulo": "Intensidad estimada del Viento en Km/h",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 2,
+        "texto": "Región: Magallanes"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 27"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Pampa Patagonica Sur"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "101-120"
+      }
+    ]
+  ]
+}
