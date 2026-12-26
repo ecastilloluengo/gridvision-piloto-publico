@@ -6,6 +6,10 @@ on:
     paths:
       - '.github/workflows/**'
       - 'scripts/control_publicacion_pages.py'
+      - 'scripts/control_dmc_automatico.py'
+      - 'scripts/sincronizar_dmc_nacional.py'
+      - 'scripts/recuperacion_gridvision.py'
+      - 'tests/test_recuperacion_gridvision.py'
       - 'scripts/push_datos_pages.sh'
       - 'tests/test_publicacion_pages.py'
 
@@ -23,4 +27,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_publicacion_pages.py -v
+      - run: python -m unittest discover -s tests -p test_recuperacion_gridvision.py -v
       - run: bash -n scripts/push_datos_pages.sh

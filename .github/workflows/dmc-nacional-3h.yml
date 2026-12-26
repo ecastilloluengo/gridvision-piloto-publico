@@ -18,7 +18,10 @@ jobs:
   sincronizar:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    # Hasta 60 minutos de recuperación de red; margen para validar y persistir.
+    timeout-minutes: 80
+    env:
+      GRIDVISION_RECOVERY_SECONDS: '3600'
     steps:
       - uses: actions/checkout@v4
         with:
