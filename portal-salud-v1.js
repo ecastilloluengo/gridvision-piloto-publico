@@ -140,30 +140,46 @@
     ...Object.entries(PFV).map(([id,x])=>[id,x.name,'#solar-'+id]),
     ['audio','Sonido de alarmas PFV',null]
   ];
-  const nodos={};
-  function crear(tag,clase,texto) {
-    const e=document.createElement(tag); if(clase)e.className=clase;if(texto)e.textContent=texto;return e;
+  // La página pública conserva solo el indicador general. El detalle se entrega
+  // al documento privado de Render, después de que Render valide la clave.
+  const origenPrivado=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?
+    location.origin:'https://gridvision-piloto-publico.onrender.com';
+  let marco=null, privadoListo=false, ultimoSnapshot=null;
+  function enviarSnapshot() {
+    if (!panel.open || !marco || !privadoListo || !ultimoSnapshot) return;
+    marco.contentWindow?.postMessage({tipo:'gv-estado-datos-v1',...ultimoSnapshot},origenPrivado);
   }
-  const lista=$('gv-salud-lista');
-  for (const [id,name,href] of descriptores) {
-    const row=crear('article','gv-salud-fila');
-    const nombre=crear(href?'a':'strong','gv-salud-nombre',name);
-    if(href)nombre.href=href;
-    const estado=crear('span','gv-salud-chip','Pendiente');
-    const fechaEl=crear('time','gv-salud-fecha','—');
-    const detalle=crear('small','gv-salud-detalle');
-    row.append(nombre,estado,fechaEl,detalle);lista.appendChild(row);
-    nodos[id]={row,estado,fechaEl,detalle};
+  root.addEventListener('message',e=>{
+    if (!panel.open || !marco || e.origin!==origenPrivado || e.source!==marco.contentWindow) return;
+    if (e.data?.tipo==='gv-estado-autorizado-v1') {
+      privadoListo=true;
+      enviarSnapshot();
+    } else if (privadoListo && e.data?.tipo==='gv-estado-comprobar-v1') {
+      void consultarManifiesto();
+      pintar();
+    }
+  });
+  function abrirPrivado() {
+    if (panel.open) return;
+    privadoListo=false;
+    marco=document.createElement('iframe');
+    marco.title='Autenticación y detalle de Estado Portal';
+    marco.referrerPolicy='no-referrer';
+    marco.addEventListener('load',()=>{privadoListo=false;});
+    marco.src=origenPrivado+'/estado-portal';
+    $('gv-salud-marco').appendChild(marco);
+    panel.showModal();
   }
-  const fmt=new Intl.DateTimeFormat('es-CL',{timeZone:'America/Santiago',dateStyle:'short',timeStyle:'medium'});
-  function pintarFila(id,info) {
-    const n=nodos[id];
-    n.row.dataset.state=info.state;
-    n.estado.textContent=ESTADOS[info.state];
-    n.fechaEl.textContent=info.last?fmt.format(new Date(info.last)):'—';
-    if(info.last)n.fechaEl.dateTime=new Date(info.last).toISOString();else n.fechaEl.removeAttribute('datetime');
-    n.detalle.textContent=info.detail;
+  function limpiarPrivado() {
+    privadoListo=false;
+    if(marco)marco.remove();
+    marco=null;
   }
+  $('gv-salud-nav')?.addEventListener('click',abrirPrivado);
+  $('gv-salud-cerrar')?.addEventListener('click',()=>{panel.close();limpiarPrivado();});
+  panel.addEventListener('close',limpiarPrivado);
+  // Si el documento del marco navega, se requiere una nueva petición de su
+  // vista autenticada; no se mantiene una sesión en el portal.
   let pendiente=false;
   function convocarPintado() {
     if(!pendiente){pendiente=true;setTimeout(()=>{pendiente=false;pintar();},100);}
@@ -188,18 +204,14 @@
       activo?'Contexto de audio habilitado en este navegador; no confirma volumen físico.':
         'Audio pendiente de activación del navegador. Mantener el Portal abierto.');
     const r=resumen(Object.values(filas));
-    for(const [id,info] of Object.entries(filas))pintarFila(id,info);
-    panel.dataset.state=r.state;
-    $('gv-salud-resumen').textContent=r.ok+' / '+r.total+' verificaciones correctas';
-    $('gv-salud-indicador').textContent=r.state==='ok'?'Verificado':r.state==='offline'?'Sin conexión':r.state==='waiting'?'Consultando':'Revisar';
+    ultimoSnapshot={evaluado:ahora,resumen:r,filas:descriptores.map(([id,nombre])=>({nombre,...filas[id]}))};
+    enviarSnapshot();
     const sidebar=$('gv-salud-sidebar-estado');
     if(sidebar) {
       sidebar.textContent=r.state==='ok'?'Verificado':r.state==='offline'?'Sin conexión':r.state==='waiting'?'Consultando':'Revisar estado';
       sidebar.closest('.system-card')?.setAttribute('data-state',r.state);
     }
-    const badge=$('gv-salud-badge');
-    if(badge){badge.textContent=(r.total-r.ok)||'✓';badge.dataset.state=r.state;}
-    $('gv-salud-actualizado').textContent='Evaluado '+fmt.format(new Date(ahora))+' · hora de Chile';
+
   }
   async function consultarManifiesto() {
     if(manifiestoEnCurso || !navigator.onLine) return;
@@ -226,8 +238,7 @@
       if(ciclo!==generacion && navigator.onLine) void consultarManifiesto();
     }
   }
-  $('gv-salud-refrescar').addEventListener('click',()=>{void consultarManifiesto();pintar();});
-  $('gv-salud-nav')?.addEventListener('click',()=>{panel.open=true;});
+
   root.addEventListener('offline',()=>{
     generacion++; manifiestoOk=false; sitr=null; renderDisponible=false;
     Object.keys(PFV).forEach(id=>{lecturas[id]=null;});

@@ -1,6 +1,6 @@
 # Centro de Salud del Portal Pecket Energy — V1
 
-Panel plegable de diagnóstico técnico, de solo lectura. No modifica estados de planta, alarmas ni sus reconocimientos.
+Indicador general público (Estado Portal) y diagnóstico técnico privado, de solo lectura. No modifica estados de planta, alarmas ni sus reconocimientos.
 
 ## Verificaciones
 - Publicación Pages: manifiesto publicado validado por el publicador único.
@@ -23,3 +23,13 @@ node --test tests/test_portal_salud_v1.js
 node --test tests/test_solax_consultas_v1.js tests/test_solax_alarmas_v1.js tests/test_fusionsolar_alarmas_v1.js
 node --check portal-salud-v1.js
 ```
+
+
+## Acceso privado V2
+La vista de diagnóstico se entrega desde Render únicamente después de un POST autenticado a /estado-portal.
+En GitHub Pages solo se conserva el estado general en el menú; no se renderizan las doce filas.
+El propietario debe configurar **GV_ESTADO_PORTAL_CLAVE** en Environment del servicio Render con una clave exclusiva de al menos 16 caracteres, sin espacios al principio o final. No incluirla en GitHub, en la consola del navegador ni enviarla por chat.
+Guardar y desplegar; la ruta permanece cerrada (HTTP 503) si la clave está ausente o no cumple el mínimo.
+La vista pide la clave por cada apertura del detalle. Al cerrar el diálogo, el iframe se destruye. No hay cookie ni token de autorización; la respuesta autenticada es no-store. Se limita a seis intentos fallidos por cinco minutos (global al proceso del backend).
+Las observaciones técnicas se transmiten únicamente al documento de Render dentro del marco aprobado tras la autenticación; el detalle no genera nuevas consultas a fabricantes.
+**Límite de privacidad:** esta protección restringe el acceso a la vista detallada; los datos que ya estaban disponibles en las API y archivos públicos conservan su accesibilidad. No se debe incorporar información operacional confidencial hasta disponer de una fuente de datos y API privadas con control de acceso en el servidor.

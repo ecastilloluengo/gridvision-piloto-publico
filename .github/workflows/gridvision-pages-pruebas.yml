@@ -26,6 +26,9 @@ on:
       - 'portal-alertas-pfv-v50-solax.js'
       - 'portal-meteo-v46-solax.js'
       - 'tests/test_portal_salud_v1.js'
+      - 'estado_portal_privado.py'
+      - 'server.py'
+      - 'tests/test_estado_portal_privado.py'
 
 permissions:
   contents: read
@@ -45,6 +48,8 @@ jobs:
       - run: python -m unittest discover -s tests -p test_recuperacion_gridvision.py -v
       - run: python -m unittest discover -s tests -p test_recuperacion_fuentes.py -v
       - run: python -m unittest discover -s tests -p test_gridvision_watchdog.py -v
+      - run: python -m unittest discover -s tests -p test_estado_portal_privado.py -v
+      - run: python -m py_compile estado_portal_privado.py server.py
       - run: python scripts/actualizar_estados_volcanicos.py --autoprueba
       - run: bash -n scripts/push_datos_pages.sh
       - uses: actions/setup-node@v4

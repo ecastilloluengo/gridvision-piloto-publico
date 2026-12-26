@@ -74,35 +74,40 @@ test('SITR: vigencia, dato anterior, consulta incompleta y global no normal',()=
   assert.equal(resumen([{state:'ok'},{state:'ok'}]).state,'ok');
 });
 
-test('integración DOM simulada: inicialización, observaciones pasivas, resumen y desconexión',async ()=>{
+test('DOM público: resumen privado, el detalle requiere marco autorizado y se reinicia al cerrar',async ()=>{
   const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+  const enviados=[];
   class El {
-    constructor(){this.children=[];this.dataset={};this.textContent='';this.listeners={};this.classList={contains:k=>k==='activado'&&this.audio===true};}
+    constructor(){this.children=[];this.dataset={};this.textContent='';this.listeners={};this.open=false;this.classList={contains:k=>k==='activado'&&this.audio===true};this.contentWindow={postMessage:(msg,origin)=>enviados.push({msg,origin})};}
     append(...items){this.children.push(...items)}
-    appendChild(e){this.children.push(e);return e}
+    appendChild(e){this.children.push(e);e.parent=this;return e}
     addEventListener(n,f){this.listeners[n]=f}
     setAttribute(n,v){this[n]=v}
     removeAttribute(n){delete this[n]}
     closest(){return this;}
+    showModal(){this.open=true}
+    close(){this.open=false;this.listeners.close?.()}
+    remove(){if(this.parent)this.parent.children=this.parent.children.filter(x=>x!==this);}
   }
-  const ids=['gv-salud-portal','gv-salud-lista','gv-salud-nav','gv-salud-refrescar','gv-salud-resumen','gv-salud-indicador','gv-salud-sidebar-estado','gv-salud-badge','gv-salud-actualizado','pfv-activar-audio'];
+  const ids=['gv-salud-portal','gv-salud-marco','gv-salud-nav','gv-salud-cerrar','gv-salud-sidebar-estado','pfv-activar-audio'];
   const dom=Object.fromEntries(ids.map(id=>[id,new El()]));
   dom['pfv-activar-audio'].audio=true;
   const document={getElementById:id=>dom[id]||null,createElement:()=>new El(),addEventListener(){},hidden:false};
   const listeners={};const window={addEventListener:(n,f)=>listeners[n]=f};
-  const navigator={onLine:true};
+  const navigator={onLine:true},location={hostname:'ecastilloluengo.github.io',origin:'https://ecastilloluengo.github.io'};
   const current=Date.now(), shift=current-now;
   const m=manifest();m.preparadoEn=iso(Date.parse(m.preparadoEn)+shift);
   Object.values(m.fuentes).forEach(x=>x.consultaExitosa=iso(Date.parse(x.consultaExitosa)+shift));
   let consultas=[];
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../portal-salud-v1.js'),'utf8'),{
-    window,document,navigator,Date,Intl,AbortController,setTimeout,clearTimeout,setInterval:()=>{},
+    window,document,navigator,location,Date,Intl,AbortController,setTimeout,clearTimeout,setInterval:()=>{},
     fetch:async url=>{consultas.push(url);return {ok:true,json:async()=>m};}
   });
   await new Promise(r=>setTimeout(r,150));
-  assert.equal(dom['gv-salud-lista'].children.length,12);
   assert.deepEqual(consultas,['data/estado_publicacion_pages.json']);
-  const renovar = x=>({...x,actualizado_en:iso(current-M),alarmas:{consulta_ms:current-M}});
+  assert.equal(dom['gv-salud-marco'].children.length,0);
+  assert.equal(enviados.length,0);
+  const renovar=x=>({...x,actualizado_en:iso(current-M),alarmas:{consulta_ms:current-M}});
   const sol=solax();sol.inversores.forEach(x=>x.ultimo_dato=iso(current-M));sol.alarmas.consulta_ms=current-M;
   window.GVSaludPortal.registrarPFV('lo-aguirre',sol,current+2*M);
   window.GVSaludPortal.registrarPFV('techo',renovar(fusion()),current+30*M);
@@ -111,11 +116,25 @@ test('integración DOM simulada: inicialización, observaciones pasivas, resumen
   window.GVSaludPortal.registrarPFV('santa-berta',{...renovar(fusion(2)),inventario_configurado:true},current+3*M);
   listeners['gv:sitr:lectura-v4']({detail:{ok:true,fuente:current-M}});
   await new Promise(r=>setTimeout(r,150));
-  assert.equal(dom['gv-salud-resumen'].textContent,'10 / 12 verificaciones correctas');
-  assert.equal(dom['gv-salud-indicador'].textContent,'Revisar');
-  assert.equal(consultas.length,1,'Las observaciones no hacen consultas adicionales a fabricantes');
-  dom['gv-salud-nav'].listeners.click();assert.equal(dom['gv-salud-portal'].open,true);
+  assert.equal(dom['gv-salud-sidebar-estado'].textContent,'Revisar estado');
+  assert.equal(consultas.length,1);
+  dom['gv-salud-nav'].listeners.click();
+  let marco=dom['gv-salud-marco'].children[0];
+  const origen='https://gridvision-piloto-publico.onrender.com',tipo='gv-estado-autorizado-v1';
+  assert.equal(marco.src,origen+'/estado-portal');
+  listeners.message({source:marco.contentWindow,origin:'https://otro.example',data:{tipo}});
+  listeners.message({source:{},origin:origen,data:{tipo}});
+  assert.equal(enviados.length,0,'No se envían filas a marcos u orígenes desconocidos');
+  listeners.message({source:marco.contentWindow,origin:origen,data:{tipo}});
+  assert.equal(enviados.length,1);
+  assert.equal(enviados[0].msg.filas.length,12);
+  assert.equal(enviados[0].msg.resumen.ok,10);
+  dom['gv-salud-cerrar'].listeners.click();
+  assert.equal(dom['gv-salud-marco'].children.length,0);
+  dom['gv-salud-nav'].listeners.click();
+  const nuevo=dom['gv-salud-marco'].children[0];assert.notEqual(marco,nuevo);
+  listeners.message({source:marco.contentWindow,origin:origen,data:{tipo}});
+  assert.equal(enviados.length,1,'La autorización de la vista anterior no persiste');
   navigator.onLine=false;listeners.offline();
-  assert.equal(dom['gv-salud-indicador'].textContent,'Sin conexión');
-  assert.equal(dom['gv-salud-resumen'].textContent,'1 / 12 verificaciones correctas');
+  assert.equal(dom['gv-salud-sidebar-estado'].textContent,'Sin conexión');
 });

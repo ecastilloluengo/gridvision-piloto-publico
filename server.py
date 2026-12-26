@@ -17,6 +17,7 @@ import urllib.request
 
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
+from estado_portal_privado import handle as handle_estado_portal_privado
 
 
 # ============================================================
@@ -1135,6 +1136,8 @@ class GridVisionHandler(SimpleHTTPRequestHandler):
         self.end_headers()
 
     def do_POST(self):
+        if handle_estado_portal_privado(self, 'POST'):
+            return
         # R7C: solo vista previa local; produccion deshabilitada.
         from solax_routes_v52 import handle as handle_solax_v52
         if handle_solax_v52(self, 'POST'):
@@ -1236,6 +1239,8 @@ class GridVisionHandler(SimpleHTTPRequestHandler):
             "Ruta no encontrada"
         )
     def do_GET(self):
+        if handle_estado_portal_privado(self, 'GET'):
+            return
         # R7C: solo vista previa local; produccion deshabilitada.
         from solax_routes_v52 import handle as handle_solax_v52
         if handle_solax_v52(self, 'GET'):
