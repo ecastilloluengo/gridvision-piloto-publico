@@ -27,6 +27,71 @@ def es_transitorio(exc):
                             http.client.IncompleteRead, json.JSONDecodeError))
 
 
+def es_transitorio_requests(exc):
+    """Clasifica fallos HTTP de Requests sin confundir permisos o TLS con red."""
+    from requests import exceptions as req
+    if isinstance(exc, req.SSLError):
+        return False
+    if isinstance(exc, req.HTTPError):
+        respuesta = exc.response
+        return respuesta is not None and respuesta.status_code in HTTP_TRANSITORIOS
+    return isinstance(exc, (req.Timeout, req.ConnectionError,
+                            req.ChunkedEncodingError)) or es_transitorio(exc)
+
+
+def es_transitorio_senapred(exc):
+    """Cognito/AppSync: renovar credenciales sólo ante errores temporales."""
+    from botocore import exceptions as aws
+    if isinstance(exc, aws.SSLError):
+        return False
+    if isinstance(exc, aws.ClientError):
+        respuesta = exc.response
+        estado = respuesta.get("ResponseMetadata", {}).get("HTTPStatusCode")
+        codigo = respuesta.get("Error", {}).get("Code")
+        if estado in (401, 403):
+            return False
+        return estado in HTTP_TRANSITORIOS or codigo in {
+            "Throttling", "ThrottlingException", "TooManyRequestsException",
+            "RequestTimeout", "RequestTimeoutException", "ServiceUnavailable",
+            "ServiceUnavailableException", "InternalError", "InternalServerError",
+            "InternalServerErrorException"
+        }
+    if isinstance(exc, (aws.EndpointConnectionError, aws.ConnectTimeoutError,
+                        aws.ReadTimeoutError, aws.ConnectionClosedError,
+                        aws.ProxyConnectionError)):
+        return True
+    return es_transitorio_requests(exc)
+
+
+def es_transitorio_sitr(exc):
+    """Reintentar sólo una nueva lectura, nunca una transición o correo SITR."""
+    import websocket
+    if isinstance(exc, websocket.WebSocketBadStatusException):
+        return exc.status_code in HTTP_TRANSITORIOS
+    if isinstance(exc, (websocket.WebSocketTimeoutException,
+                        websocket.WebSocketConnectionClosedException,
+                        websocket.WebSocketAddressException)):
+        return True
+    return es_transitorio_requests(exc)
+
+
+def diagnostico_red(exc):
+    """Resumen sin URL, cabeceras, cookies ni tokens de sesiones remotas."""
+    detalle = type(exc).__name__
+    respuesta = getattr(exc, "response", None)
+    estado = getattr(exc, "status_code", None)
+    if isinstance(respuesta, dict):
+        estado = respuesta.get("ResponseMetadata", {}).get("HTTPStatusCode")
+        codigo = respuesta.get("Error", {}).get("Code")
+        if isinstance(codigo, str) and codigo.replace("_", "").isalnum():
+            detalle += f" ({codigo[:80]})"
+    elif respuesta is not None:
+        estado = getattr(respuesta, "status_code", estado)
+    if isinstance(estado, int):
+        detalle += f" HTTP {estado}"
+    return detalle
+
+
 def _texto(exc):
     return f"{type(exc).__name__}: {exc}".replace("\r", " ").replace("\n", " ")[:300]
 
@@ -75,7 +140,7 @@ class Ventana:
 
 
 def reintentar(operacion, etiqueta, *, ventana=None, recuperable=es_transitorio,
-              pausas=PAUSAS, segundos_defecto=120):
+              pausas=PAUSAS, segundos_defecto=120, describir=_texto):
     """Devuelve sólo un resultado real; agota la ventana o propaga fallos no recuperables."""
     ventana = ventana if ventana is not None else Ventana.desde_entorno(segundos_defecto)
     intentos = 0
@@ -86,7 +151,7 @@ def reintentar(operacion, etiqueta, *, ventana=None, recuperable=es_transitorio,
         try:
             resultado = operacion()
         except Exception as exc:
-            causa = _texto(exc)
+            causa = describir(exc)
             causa_inicial = causa_inicial or causa
             if not recuperable(exc):
                 _resumen(f"{etiqueta}: DETENIDO tras {intentos} intento(s). "

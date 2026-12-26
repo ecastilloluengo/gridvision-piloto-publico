@@ -25,6 +25,9 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-latest
+    # SITR opera cada 15 minutos: limitar la recuperación a 5 minutos.
+    env:
+      GRIDVISION_RECOVERY_SECONDS: '300'
 
     steps:
       - name: Descargar GridVision

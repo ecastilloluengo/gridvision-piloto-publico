@@ -93,8 +93,12 @@ def _rpc(
 
 
 def consultar_sitr():
+    # Cada reintento abre una sesión y la cierra aunque falle el WebSocket.
+    with requests.Session() as sesion:
+        return _consultar_sitr_sesion(sesion)
 
-    sesion = requests.Session()
+
+def _consultar_sitr_sesion(sesion):
 
     sesion.headers.update({
         "User-Agent": "Mozilla/5.0"
@@ -127,6 +131,7 @@ def consultar_sitr():
         timeout=20
     )
 
+    respuesta_csrf.raise_for_status()
     if respuesta_csrf.status_code != 204:
         raise RuntimeError(
             f"Qlik CSRF HTTP "

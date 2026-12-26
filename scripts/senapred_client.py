@@ -7,6 +7,11 @@ import requests
 from botocore.auth import SigV4Auth
 from botocore.awsrequest import AWSRequest
 from botocore.credentials import Credentials
+from botocore.config import Config
+
+from recuperacion_gridvision import (
+    reintentar, es_transitorio_senapred, diagnostico_red,
+)
 
 
 # ============================================================
@@ -79,7 +84,9 @@ def obtener_credenciales_temporales():
 
     cognito = boto3.client(
         "cognito-identity",
-        region_name=AWS_REGION
+        region_name=AWS_REGION,
+        config=Config(connect_timeout=15, read_timeout=30,
+                      retries={"mode": "standard", "total_max_attempts": 2})
     )
 
     identidad = cognito.get_id(
@@ -108,6 +115,16 @@ def obtener_credenciales_temporales():
 # ============================================================
 
 def ejecutar_graphql(query, variables):
+    # Sólo consultas de lectura. Cada intento obtiene y firma credenciales nuevas.
+    return reintentar(
+        lambda: _ejecutar_graphql_una_vez(query, variables),
+        "SENAPRED: consulta Cognito/AppSync",
+        recuperable=es_transitorio_senapred,
+        describir=diagnostico_red,
+    )
+
+
+def _ejecutar_graphql_una_vez(query, variables):
 
     credenciales = obtener_credenciales_temporales()
 

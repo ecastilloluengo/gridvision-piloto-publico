@@ -17,7 +17,10 @@ jobs:
   actualizar:
     if: github.ref == 'refs/heads/main'
     runs-on: windows-latest
-    timeout-minutes: 15
+    # Ventana compartida para la página y las imágenes oficiales.
+    timeout-minutes: 90
+    env:
+      GRIDVISION_RECOVERY_SECONDS: '3600'
     steps:
       - name: Obtener rama principal
         uses: actions/checkout@v4
