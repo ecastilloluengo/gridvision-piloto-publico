@@ -1,0 +1,48 @@
+name: GridVision - Supervisor de autorrecuperacion
+
+on:
+  schedule:
+    - cron: '6,16,26,36,46,56 * * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["DMC nacional - vigilancia automatica V14 (30 min)"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: write
+  issues: write
+
+concurrency:
+  group: gridvision-watchdog-main
+  cancel-in-progress: false
+
+jobs:
+  supervisar:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Revisar ejecuciones y recuperar modulos atrasados
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GRIDVISION_WATCHDOG_STATE: ${{ runner.temp }}/gridvision-watchdog/estado.json
+        run: python3 scripts/gridvision_watchdog.py
+      - name: Conservar registro de intentos para el proximo ciclo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gridvision-watchdog-state
+          path: ${{ runner.temp }}/gridvision-watchdog/estado.json
+          retention-days: 3
+          overwrite: true
+          if-no-files-found: ignore
