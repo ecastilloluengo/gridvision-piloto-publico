@@ -39,7 +39,7 @@ jobs:
         run: python3 scripts/gridvision_watchdog.py
       - name: Conservar registro de intentos para el proximo ciclo
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: gridvision-watchdog-state
           path: ${{ runner.temp }}/gridvision-watchdog/estado.json
