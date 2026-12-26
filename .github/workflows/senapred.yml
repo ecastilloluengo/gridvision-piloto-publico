@@ -19,7 +19,10 @@ jobs:
   actualizar:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    # Ventana compartida de recuperación: dos ciclos de consulta como máximo.
+    timeout-minutes: 45
+    env:
+      GRIDVISION_RECOVERY_SECONDS: '1800'
 
     steps:
 

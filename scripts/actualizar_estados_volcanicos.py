@@ -19,6 +19,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
+from recuperacion_gridvision import reintentar
 
 SOURCE = 'https://www.sernageomin.cl/alertas-volcanicas/'
 HOSTS = {'www.sernageomin.cl', 'sernageomin.cl'}
@@ -43,6 +44,14 @@ def secure_url(url, image=False):
 
 
 def download(url, timeout, max_bytes, image=False):
+    etiqueta = 'VULCANO: imagen EAV oficial' if image else 'VULCANO: página oficial'
+    return reintentar(
+        lambda: _download_once(url, timeout, max_bytes, image),
+        etiqueta,
+    )
+
+
+def _download_once(url, timeout, max_bytes, image=False):
     secure_url(url, image)
     req = Request(url, headers={
         'User-Agent': 'GridVisionVulcano/0.2 (+consulta informativa de fuente publica)',
