@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-25 20:00",
+  "catalogoActualizadoEn": "2026-12-25 22:26",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-26T01:20:27+00:00",
+  "ultimaConsultaExitosa": "2026-12-26T01:30:35+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "20bbaf096e5e0c69fc68cc7927b57d3c50d617994c3f34009e4fbb007b1b24a3",
-    "bytes": 401680
+    "sha256": "f5b64b9ec8b68ceaa146a39aa07a1572d23cd5ecf2b1747c5a10335b0c2a5299",
+    "bytes": 353254
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -154,32 +154,7 @@
       "archivoImpactos": "data/dmc/A719_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A719_2026_documento.json"
-    },
-    {
-      "codigo": "A699-3/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Viento",
-      "titulo": "Viento Normal a Moderado en cordillera desde la región de Valparaíso a la región del Biobío",
-      "desdeTexto": "la tarde del miércoles 23 de diciembre del 2026",
-      "hastaTexto": "la noche del viernes 25 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-23",
-      "fechaFinDia": "2026-12-25",
-      "fechaEmision": "2026-12-23T15:17:00-03:00",
-      "regiones": [
-        "Biobío",
-        "Maule",
-        "Metropolitana",
-        "O’Higgins",
-        "Valparaíso",
-        "Ñuble"
-      ],
-      "numeroPoligonos": 6,
-      "archivoGeojson": "data/dmc/A699-3_2026.geojson",
-      "archivoCobertura": "data/dmc/A699-3_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A699-3_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A699-3_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-25T20:00:39.325633-03:00"
+  "generadoEn": "2026-12-25T22:30:35.680973-03:00"
 }
