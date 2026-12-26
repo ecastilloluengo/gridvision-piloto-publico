@@ -34,6 +34,8 @@
   let epocaConexion = 0;
   let contextoAudio = null;
   let sonidoHabilitado = false;
+  let intentoAutoPendiente = null;
+  let audioNoCompatible = false;
   const estados = {};
   for (const id of Object.keys(PLANTAS)) {
     estados[id] = { candidato: '', repetidas: 0, activa: '', mensaje: '',
@@ -491,12 +493,11 @@
         // Explicitly test the existing internal toast and the existing alarm tone.
         mostrar('santa-berta', resultado('falla', 'PRUEBA LOCAL: aviso interno simulado. No corresponde a una alarma real.'), true, true);
         try {
-          if (!contextoAudio) contextoAudio = new (window.AudioContext || window.webkitAudioContext)();
-          await contextoAudio.resume();
-          sonidoHabilitado = contextoAudio.state === 'running';
-          audio.textContent = sonidoHabilitado ? '\ud83d\udd0a Sonido activado' : '\ud83d\udd07 Activar sonido';
-          audio.classList.toggle('activado', sonidoHabilitado);
-          if (!sonidoHabilitado) throw new Error('AudioContext: ' + contextoAudio.state);
+          await Promise.race([
+            intentarHabilitarAudio(true),
+            new Promise(resolve => setTimeout(resolve, 1500))
+          ]);
+          if (!sonidoHabilitado) throw new Error('Audio pendiente de permiso del navegador');
           emitirTresPitidos();
           res.textContent = 'Audio ejecutado (3 pitidos). Comprueba si lo escuchas y si aparece el aviso interno.';
         } catch (e) {
@@ -824,6 +825,60 @@
     await Promise.allSettled(Object.keys(PLANTAS).map(id => leerPlanta(id)));
   }
 
+  // El sonido PFV queda siempre solicitado, no existe un interruptor global de silencio.
+  // El navegador puede exigir una interacción real antes de reproducir audio.
+  function actualizarEstadoAudio() {
+    const antes = sonidoHabilitado;
+    sonidoHabilitado = contextoAudio?.state === 'running';
+    const boton = document.getElementById('pfv-activar-audio');
+    if (boton) {
+      boton.textContent = sonidoHabilitado ? '🔊 Sonido activado' :
+        audioNoCompatible ? '🔇 Audio no compatible' : '🔔 Sonido pendiente';
+      boton.title = sonidoHabilitado ? 'Avisos sonoros PFV habilitados en este navegador' :
+        audioNoCompatible ? 'Este navegador no admite Web Audio' :
+        'Sonido habilitado por defecto. Si el navegador lo bloquea, pulsa aquí o interactúa con el Portal.';
+      boton.classList.toggle('activado', sonidoHabilitado);
+      boton.classList.toggle('pendiente', !sonidoHabilitado);
+      boton.setAttribute('aria-disabled', String(audioNoCompatible));
+    }
+    if (sonidoHabilitado && !antes) comprobarSonido();
+  }
+
+  function intentarHabilitarAudio(desdeInteraccion = false) {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) {
+      audioNoCompatible = true;
+      actualizarEstadoAudio();
+      return Promise.resolve(false);
+    }
+    try {
+      if (!contextoAudio || contextoAudio.state === 'closed') {
+        contextoAudio = new Audio();
+        intentoAutoPendiente = null;
+        const contexto = contextoAudio;
+        contexto.addEventListener('statechange', () => {
+          if (contextoAudio === contexto) actualizarEstadoAudio();
+        });
+      }
+      const contexto = contextoAudio;
+      actualizarEstadoAudio();
+      if (sonidoHabilitado) return Promise.resolve(true);
+      // resume() puede quedar pendiente por autoplay. No acumular intentos automáticos;
+      // una interacción de usuario sí debe poder reintentarlo inmediatamente.
+      if (!desdeInteraccion && intentoAutoPendiente === contexto) return Promise.resolve(false);
+      const intento = contexto.resume();
+      if (!desdeInteraccion) intentoAutoPendiente = contexto;
+      return Promise.resolve(intento).catch(() => false).then(() => {
+        if (!desdeInteraccion && intentoAutoPendiente === contexto) intentoAutoPendiente = null;
+        if (contextoAudio === contexto) actualizarEstadoAudio();
+        return sonidoHabilitado;
+      });
+    } catch (_) {
+      actualizarEstadoAudio();
+      return Promise.resolve(false);
+    }
+  }
+
   function emitirTresPitidos() {
     if (!sonidoHabilitado || !contextoAudio || contextoAudio.state !== 'running') return;
     const ahora = contextoAudio.currentTime + 0.03;
@@ -862,19 +917,11 @@
       boton.type = 'button';
       boton.id = 'pfv-activar-audio';
       boton.className = 'pfv-audio-toggle';
-      boton.textContent = '🔊 Activar sonido';
-      boton.title = 'Habilitar los avisos sonoros en este computador';
+      boton.textContent = '🔔 Sonido pendiente';
+      boton.title = 'El Portal intenta habilitar el sonido automáticamente';
+      boton.setAttribute('aria-live', 'polite');
       titulo.appendChild(boton);
-      boton.addEventListener('click', async () => {
-        try {
-          if (!contextoAudio) contextoAudio = new (window.AudioContext || window.webkitAudioContext)();
-          await contextoAudio.resume();
-          sonidoHabilitado = contextoAudio.state === 'running';
-          boton.textContent = sonidoHabilitado ? '🔊 Sonido activado' : '🔇 Activar sonido';
-          boton.classList.toggle('activado', sonidoHabilitado);
-          if (sonidoHabilitado) comprobarSonido();
-        } catch (_) { boton.textContent = 'Audio bloqueado por navegador'; }
-      });
+      boton.addEventListener('click', () => { void intentarHabilitarAudio(true); });
     }
 
     for (const [id, planta] of Object.entries(PLANTAS)) {
@@ -909,6 +956,7 @@
     .solar-section-title strong{display:inline-flex;align-items:center;gap:10px}
     .solar-section-title .pfv-audio-toggle{margin:0 8px;flex-shrink:0;cursor:pointer;background:#15354b;border:1px solid #3c6d84;color:#e6f7ff;border-radius:7px;font:600 11px system-ui;padding:6px 10px}
     .solar-section-title .pfv-audio-toggle.activado{border-color:#9be000;color:#baf466}
+    .solar-section-title .pfv-audio-toggle.pendiente{border-color:#f5b948;color:#ffe1a3}
     .pfv-alerta-integrada{margin-top:10px;border-radius:8px;border:1px solid #314f5c;background:rgba(12,43,56,.7);padding:8px 10px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between}
     .pfv-alerta-integrada[data-nivel="alarma"]{border-color:#ff6565;background:rgba(153,35,47,.24);box-shadow:inset 3px 0 #ff5d65}
     .pfv-alerta-integrada[data-nivel="aviso"]{border-color:#f5b948;background:rgba(148,99,21,.19);box-shadow:inset 3px 0 #f5b948}
@@ -929,6 +977,21 @@
   document.head.appendChild(css);
   montar();
   avisoPFV.montar();
+  // Intentar al abrir/recargar y desbloquear con cualquier clic o tecla reales,
+  // sin exigir que el operador pulse específicamente el botón Sonido.
+  void intentarHabilitarAudio();
+  const reactivarPorInteraccion = evento => {
+    if (!evento.isTrusted || evento.repeat || sonidoHabilitado) return;
+    if (evento.type === 'click' && evento.target?.closest?.('#pfv-activar-audio,[data-prueba-local]')) return;
+    void intentarHabilitarAudio(true);
+  };
+  document.addEventListener('click', reactivarPorInteraccion, true);
+  document.addEventListener('keydown', reactivarPorInteraccion, true);
+  window.addEventListener('pageshow', () => { void intentarHabilitarAudio(); });
+  window.addEventListener('focus', () => { void intentarHabilitarAudio(); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) void intentarHabilitarAudio();
+  });
 
   window.addEventListener('offline', () => {
 
@@ -957,7 +1020,10 @@
   }
   window.GVSolaxConsulta.suscribir('lo-aguirre', procesarLoAguirre);
   cicloConsulta();
-  setInterval(comprobarSonido, PITIDOS_MS);
+  setInterval(() => {
+    comprobarSonido();
+    if (!sonidoHabilitado) void intentarHabilitarAudio();
+  }, PITIDOS_MS);
   window.addEventListener('storage', evento => {
     if (evento.key?.startsWith(PREFIJO)) {
       const id = evento.key.slice(PREFIJO.length);
