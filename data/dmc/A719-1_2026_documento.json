@@ -1,0 +1,89 @@
+{
+  "codigo": "A719-1/2026",
+  "tipo": "Aviso",
+  "titulo": "Altas Temperaturas en Litoral sector Mejillones, Región de Antofagasta",
+  "fenomeno": "Altas Temperaturas",
+  "emisionTexto": "Sábado 26 de diciembre del 2026 a las 16:38 hrs.",
+  "condicionSinoptica": "Alta presión cálida",
+  "desde": "la tarde del sábado 26 de diciembre del 2026",
+  "hasta": "la noche del jueves 31 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Litoral sector Mejillones, Región de Antofagasta",
+  "tablaTitulo": "Valores estimados de temperatura en grados Celsius (°C)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Área"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "sábado 26"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 27"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 28"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 29"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "miércoles 30"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "jueves 31"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Litoral sector Mejillones, Región de Antofagasta"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "29-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "29-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "29-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "29-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "29-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "29-30"
+      }
+    ]
+  ]
+}
