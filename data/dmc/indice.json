@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-26 05:51",
+  "catalogoActualizadoEn": "2026-12-26 11:53",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-26T14:50:27+00:00",
+  "ultimaConsultaExitosa": "2026-12-26T15:00:36+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "696a6d485f0608224cf5b97dca2f9a9f32ed769582252d8339e96db5f9818167",
-    "bytes": 407959
+    "sha256": "9bc1421167d00bb2fac48106a94cceee6702dd0563e607f3bdfbf457bf669a58",
+    "bytes": 439838
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -34,27 +34,28 @@
       "archivoDocumento": "data/dmc/A695-2_2026_documento.json"
     },
     {
-      "codigo": "A715-1/2026",
+      "codigo": "A715-2/2026",
       "tipo": "Aviso",
       "fenomeno": "Altas Temperaturas",
-      "titulo": "Altas Temperaturas en zonas desde la región de Coquimbo a la región de O'Higgins",
+      "titulo": "Altas Temperaturas en zonas desde la región de Coquimbo a la región del Maule",
       "desdeTexto": "la tarde del sábado 26 de diciembre del 2026",
       "hastaTexto": "la tarde del lunes 28 de diciembre del 2026",
       "fechaInicioDia": "2026-12-26",
       "fechaFinDia": "2026-12-28",
-      "fechaEmision": "2026-12-25T12:26:00-03:00",
+      "fechaEmision": "2026-12-26T11:48:00-03:00",
       "regiones": [
         "Coquimbo",
+        "Maule",
         "Metropolitana",
         "O’Higgins",
         "Valparaíso"
       ],
-      "numeroPoligonos": 9,
-      "archivoGeojson": "data/dmc/A715-1_2026.geojson",
-      "archivoCobertura": "data/dmc/A715-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A715-1_2026_impactos.json",
+      "numeroPoligonos": 11,
+      "archivoGeojson": "data/dmc/A715-2_2026.geojson",
+      "archivoCobertura": "data/dmc/A715-2_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A715-2_2026_impactos.json",
       "observacion": "",
-      "archivoDocumento": "data/dmc/A715-1_2026_documento.json"
+      "archivoDocumento": "data/dmc/A715-2_2026_documento.json"
     },
     {
       "codigo": "A717/2026",
@@ -180,5 +181,5 @@
       "archivoDocumento": "data/dmc/A719_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-26T06:00:36.491907-03:00"
+  "generadoEn": "2026-12-26T12:00:36.601519-03:00"
 }
