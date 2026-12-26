@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-25 22:26",
+  "catalogoActualizadoEn": "2026-12-26 05:51",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-26T08:50:28+00:00",
+  "ultimaConsultaExitosa": "2026-12-26T09:00:36+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "f5b64b9ec8b68ceaa146a39aa07a1572d23cd5ecf2b1747c5a10335b0c2a5299",
-    "bytes": 353254
+    "sha256": "696a6d485f0608224cf5b97dca2f9a9f32ed769582252d8339e96db5f9818167",
+    "bytes": 407959
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -136,6 +136,30 @@
       "archivoDocumento": "data/dmc/A716_2026_documento.json"
     },
     {
+      "codigo": "A721/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Viento",
+      "titulo": "Viento Normal a Moderado en litoral de las regiones de Valparaíso, O'Higgins, Maule, Ñuble y Biobío",
+      "desdeTexto": "la tarde del sábado 26 de diciembre del 2026",
+      "hastaTexto": "la noche del sábado 26 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-26",
+      "fechaFinDia": "2026-12-26",
+      "fechaEmision": "2026-12-26T05:46:00-03:00",
+      "regiones": [
+        "Biobío",
+        "Maule",
+        "O’Higgins",
+        "Valparaíso",
+        "Ñuble"
+      ],
+      "numeroPoligonos": 5,
+      "archivoGeojson": "data/dmc/A721_2026.geojson",
+      "archivoCobertura": "data/dmc/A721_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A721_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A721_2026_documento.json"
+    },
+    {
       "codigo": "A719/2026",
       "tipo": "Aviso",
       "fenomeno": "Altas Temperaturas",
@@ -156,5 +180,5 @@
       "archivoDocumento": "data/dmc/A719_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-25T22:30:35.680973-03:00"
+  "generadoEn": "2026-12-26T06:00:36.491907-03:00"
 }
