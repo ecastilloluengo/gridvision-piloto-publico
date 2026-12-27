@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-27 11:41",
+  "catalogoActualizadoEn": "2026-12-27 11:55",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-27T14:50:30+00:00",
+  "ultimaConsultaExitosa": "2026-12-27T15:00:37+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "ebc03ef649bba527b2615c156c3b9ee76d13ad77ebd7c55ecb08f1aee7d7adb0",
-    "bytes": 500948
+    "sha256": "9eb24ca1852d7288f579488cd35641f2e4c1d0f666032c1c8737061cf97f866d",
+    "bytes": 576567
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -30,6 +30,71 @@
       "archivoImpactos": "data/dmc/A719-1_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A719-1_2026_documento.json"
+    },
+    {
+      "codigo": "A695-3/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de Arica y Parinacota, Tarapacá y Antofagasta",
+      "desdeTexto": "la tarde del domingo 27 de diciembre del 2026",
+      "hastaTexto": "la noche del martes 29 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-27",
+      "fechaFinDia": "2026-12-29",
+      "fechaEmision": "2026-12-27T11:48:00-03:00",
+      "regiones": [
+        "Antofagasta",
+        "Arica y Parinacota",
+        "Tarapacá"
+      ],
+      "numeroPoligonos": 8,
+      "archivoGeojson": "data/dmc/A695-3_2026.geojson",
+      "archivoCobertura": "data/dmc/A695-3_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A695-3_2026_impactos.json",
+      "observacion": "Preferentemente durante la tarde-noche, con precipitaciones aisladas",
+      "archivoDocumento": "data/dmc/A695-3_2026_documento.json"
+    },
+    {
+      "codigo": "AA216/2026",
+      "tipo": "Alerta",
+      "fenomeno": "Precipitaciones",
+      "titulo": "Precipitaciones Moderadas a Fuertes en precordillera de las regiones de Arica y Parinacota y Tarapacá",
+      "desdeTexto": "la tarde del domingo 27 de diciembre del 2026",
+      "hastaTexto": "la madrugada del lunes 28 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-27",
+      "fechaFinDia": "2026-12-28",
+      "fechaEmision": "2026-12-27T11:50:00-03:00",
+      "regiones": [
+        "Arica y Parinacota",
+        "Tarapacá"
+      ],
+      "numeroPoligonos": 2,
+      "archivoGeojson": "data/dmc/AA216_2026.geojson",
+      "archivoCobertura": "data/dmc/AA216_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/AA216_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/AA216_2026_documento.json"
+    },
+    {
+      "codigo": "A712-3/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Precipitaciones",
+      "titulo": "Precipitaciones Normales a Moderadas en zonas de las regiones de Arica y Parinacota, Tarapacá y Antofagasta",
+      "desdeTexto": "la tarde del domingo 27 de diciembre del 2026",
+      "hastaTexto": "la mañana del lunes 28 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-27",
+      "fechaFinDia": "2026-12-28",
+      "fechaEmision": "2026-12-27T11:49:00-03:00",
+      "regiones": [
+        "Antofagasta",
+        "Arica y Parinacota",
+        "Tarapacá"
+      ],
+      "numeroPoligonos": 9,
+      "archivoGeojson": "data/dmc/A712-3_2026.geojson",
+      "archivoCobertura": "data/dmc/A712-3_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A712-3_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A712-3_2026_documento.json"
     },
     {
       "codigo": "A722/2026",
@@ -96,28 +161,6 @@
       "archivoDocumento": "data/dmc/A716-1_2026_documento.json"
     },
     {
-      "codigo": "A712-2/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Precipitaciones",
-      "titulo": "Precipitaciones Normales a Moderadas en zonas de las regiones de Arica y Parinacota, Tarapacá y Antofagasta",
-      "desdeTexto": "la tarde del sábado 26 de diciembre del 2026",
-      "hastaTexto": "la mañana del lunes 28 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-26",
-      "fechaFinDia": "2026-12-28",
-      "fechaEmision": "2026-12-26T13:17:00-03:00",
-      "regiones": [
-        "Antofagasta",
-        "Arica y Parinacota",
-        "Tarapacá"
-      ],
-      "numeroPoligonos": 9,
-      "archivoGeojson": "data/dmc/A712-2_2026.geojson",
-      "archivoCobertura": "data/dmc/A712-2_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A712-2_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A712-2_2026_documento.json"
-    },
-    {
       "codigo": "A717/2026",
       "tipo": "Aviso",
       "fenomeno": "Viento",
@@ -158,5 +201,5 @@
       "archivoDocumento": "data/dmc/AA215_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-27T11:50:30.633755-03:00"
+  "generadoEn": "2026-12-27T12:00:36.871666-03:00"
 }

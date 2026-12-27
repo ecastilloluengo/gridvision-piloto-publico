@@ -1,0 +1,77 @@
+{
+  "codigo": "AA216/2026",
+  "tipo": "Alerta",
+  "titulo": "Precipitaciones Moderadas a Fuertes en precordillera de las regiones de Arica y Parinacota y Tarapacá",
+  "fenomeno": "Precipitaciones",
+  "emisionTexto": "Domingo 27 de diciembre del 2026 a las 11:50 hrs.",
+  "condicionSinoptica": "Inestabilidad atmosférica",
+  "desde": "la tarde del domingo 27 de diciembre del 2026",
+  "hasta": "la madrugada del lunes 28 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Arica y Parinacota (Precordillera)\nTarapacá (Precordillera)",
+  "tablaTitulo": "Montos estimados de precipitaciones en milímetros (mm)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 2,
+        "texto": "Región: Arica y Parinacota"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 27"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Precordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "20-30"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 2,
+        "texto": "Región: Tarapacá"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 27"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Precordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "20-30"
+      }
+    ]
+  ]
+}
