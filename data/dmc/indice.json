@@ -1,16 +1,41 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-27 11:55",
+  "catalogoActualizadoEn": "2026-12-27 12:55",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-27T15:50:23+00:00",
+  "ultimaConsultaExitosa": "2026-12-27T16:00:47+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "9eb24ca1852d7288f579488cd35641f2e4c1d0f666032c1c8737061cf97f866d",
-    "bytes": 576567
+    "sha256": "e40f2fffc84c8215057019db1f643ffb131087e97c46ad8bf385c37ce1e36c74",
+    "bytes": 617823
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
+    {
+      "codigo": "A715-5/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Altas Temperaturas en zonas desde la región de Coquimbo a la región de Ñuble",
+      "desdeTexto": "la tarde del domingo 27 de diciembre del 2026",
+      "hastaTexto": "la tarde del jueves 31 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-27",
+      "fechaFinDia": "2026-12-31",
+      "fechaEmision": "2026-12-27T12:50:00-03:00",
+      "regiones": [
+        "Coquimbo",
+        "Maule",
+        "Metropolitana",
+        "O’Higgins",
+        "Valparaíso",
+        "Ñuble"
+      ],
+      "numeroPoligonos": 17,
+      "archivoGeojson": "data/dmc/A715-5_2026.geojson",
+      "archivoCobertura": "data/dmc/A715-5_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A715-5_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A715-5_2026_documento.json"
+    },
     {
       "codigo": "A719-1/2026",
       "tipo": "Aviso",
@@ -117,30 +142,6 @@
       "archivoDocumento": "data/dmc/A722_2026_documento.json"
     },
     {
-      "codigo": "A715-4/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Altas Temperaturas",
-      "titulo": "Altas Temperaturas en zonas desde la región de Coquimbo a la región del Maule",
-      "desdeTexto": "la tarde del domingo 27 de diciembre del 2026",
-      "hastaTexto": "la tarde del lunes 28 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-27",
-      "fechaFinDia": "2026-12-28",
-      "fechaEmision": "2026-12-27T08:12:00-03:00",
-      "regiones": [
-        "Coquimbo",
-        "Maule",
-        "Metropolitana",
-        "O’Higgins",
-        "Valparaíso"
-      ],
-      "numeroPoligonos": 12,
-      "archivoGeojson": "data/dmc/A715-4_2026.geojson",
-      "archivoCobertura": "data/dmc/A715-4_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A715-4_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A715-4_2026_documento.json"
-    },
-    {
       "codigo": "A716-1/2026",
       "tipo": "Aviso",
       "fenomeno": "Precipitaciones",
@@ -201,5 +202,5 @@
       "archivoDocumento": "data/dmc/AA215_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-27T12:00:36.871666-03:00"
+  "generadoEn": "2026-12-27T13:00:47.597625-03:00"
 }
