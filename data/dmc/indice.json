@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-27 12:55",
+  "catalogoActualizadoEn": "2026-12-27 18:03",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-27T21:03:02+00:00",
+  "ultimaConsultaExitosa": "2026-12-27T21:10:30+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "e40f2fffc84c8215057019db1f643ffb131087e97c46ad8bf385c37ce1e36c74",
-    "bytes": 617823
+    "sha256": "e648f049804fcfdec6f3b1161779e10dc523d5dbf94cb85db24dad6e31fe5411",
+    "bytes": 719432
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -77,6 +77,26 @@
       "archivoImpactos": "data/dmc/A695-3_2026_impactos.json",
       "observacion": "Preferentemente durante la tarde-noche, con precipitaciones aisladas",
       "archivoDocumento": "data/dmc/A695-3_2026_documento.json"
+    },
+    {
+      "codigo": "A723/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en la región de Magallanes",
+      "desdeTexto": "la mañana del lunes 28 de diciembre del 2026",
+      "hastaTexto": "la noche del lunes 28 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-28",
+      "fechaFinDia": "2026-12-28",
+      "fechaEmision": "2026-12-27T17:58:00-03:00",
+      "regiones": [
+        "Magallanes"
+      ],
+      "numeroPoligonos": 2,
+      "archivoGeojson": "data/dmc/A723_2026.geojson",
+      "archivoCobertura": "data/dmc/A723_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A723_2026_impactos.json",
+      "observacion": "Probabilidad de precipitaciones fuertes en un corto período de tiempo",
+      "archivoDocumento": "data/dmc/A723_2026_documento.json"
     },
     {
       "codigo": "AA216/2026",
@@ -202,5 +222,5 @@
       "archivoDocumento": "data/dmc/AA215_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-27T13:00:47.597625-03:00"
+  "generadoEn": "2026-12-27T18:10:30.219537-03:00"
 }

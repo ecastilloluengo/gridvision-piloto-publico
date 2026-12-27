@@ -1,0 +1,14 @@
+{
+  "codigo": "A723/2026",
+  "tipo": "Aviso",
+  "titulo": "Probables Tormentas Eléctricas en la región de Magallanes",
+  "fenomeno": "Tormentas Eléctricas",
+  "emisionTexto": "Domingo 27 de diciembre del 2026 a las 17:58 hrs.",
+  "condicionSinoptica": "Inestabilidad atmosférica",
+  "desde": "la mañana del lunes 28 de diciembre del 2026",
+  "hasta": "la noche del lunes 28 de diciembre del 2026",
+  "observacion": "Probabilidad de precipitaciones fuertes en un corto período de tiempo",
+  "textoZonaAfecta": "Magallanes",
+  "tablaTitulo": "",
+  "tablaFilas": []
+}
