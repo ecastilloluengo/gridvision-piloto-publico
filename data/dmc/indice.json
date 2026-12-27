@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-26 16:43",
+  "catalogoActualizadoEn": "2026-12-27 06:39",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-27T09:30:26+00:00",
+  "ultimaConsultaExitosa": "2026-12-27T09:40:33+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "24ba450f6cd79747006e4ca4af137f286a2cfe87d87ab05bd2aa47905f6d4cf5",
-    "bytes": 570573
+    "sha256": "8afc90e7e22670fc942f31e4d8a66f5ef045d6747e0f149e1c4b8ca62af8d21b",
+    "bytes": 508088
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -158,49 +158,7 @@
       "archivoImpactos": "data/dmc/AA215_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/AA215_2026_documento.json"
-    },
-    {
-      "codigo": "A718/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Precipitaciones",
-      "titulo": "Precipitaciones Normales a Moderadas en Isla de Pascua",
-      "desdeTexto": "la madrugada del sábado 26 de diciembre del 2026",
-      "hastaTexto": "la madrugada del domingo 27 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-26",
-      "fechaFinDia": "2026-12-27",
-      "fechaEmision": "2026-12-24T14:36:00-03:00",
-      "regiones": [],
-      "numeroPoligonos": 1,
-      "archivoGeojson": "data/dmc/A718_2026.geojson",
-      "archivoCobertura": "data/dmc/A718_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A718_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A718_2026_documento.json"
-    },
-    {
-      "codigo": "A721/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Viento",
-      "titulo": "Viento Normal a Moderado en litoral de las regiones de Valparaíso, O'Higgins, Maule, Ñuble y Biobío",
-      "desdeTexto": "la tarde del sábado 26 de diciembre del 2026",
-      "hastaTexto": "la noche del sábado 26 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-26",
-      "fechaFinDia": "2026-12-26",
-      "fechaEmision": "2026-12-26T05:46:00-03:00",
-      "regiones": [
-        "Biobío",
-        "Maule",
-        "O’Higgins",
-        "Valparaíso",
-        "Ñuble"
-      ],
-      "numeroPoligonos": 5,
-      "archivoGeojson": "data/dmc/A721_2026.geojson",
-      "archivoCobertura": "data/dmc/A721_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A721_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A721_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-26T16:43:42.455239-03:00"
+  "generadoEn": "2026-12-27T06:40:33.168134-03:00"
 }
