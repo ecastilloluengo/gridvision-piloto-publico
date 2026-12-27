@@ -842,16 +842,20 @@
 
   // El sonido PFV queda siempre solicitado, no existe un interruptor global de silencio.
   // El navegador puede exigir una interacción real antes de reproducir audio.
+  function esInterfazTactil() {
+    return window.matchMedia?.('(any-pointer: coarse)')?.matches === true;
+  }
   function actualizarEstadoAudio() {
     const antes = sonidoHabilitado;
     sonidoHabilitado = contextoAudio?.state === 'running';
     const boton = document.getElementById('pfv-activar-audio');
     if (boton) {
       boton.textContent = sonidoHabilitado ? '🔊 Sonido activado' :
-        audioNoCompatible ? '🔇 Audio no compatible' : '🔔 Sonido pendiente';
+        audioNoCompatible ? '🔇 Audio no compatible' :
+          esInterfazTactil() ? '🔔 Toca para activar sonido' : '🔔 Sonido pendiente';
       boton.title = sonidoHabilitado ? 'Avisos sonoros PFV habilitados en este navegador' :
         audioNoCompatible ? 'Este navegador no admite Web Audio' :
-        'Sonido habilitado por defecto. Si el navegador lo bloquea, pulsa aquí o interactúa con el Portal.';
+        'Sonido habilitado por defecto. Si el navegador lo bloquea, toca o pulsa aquí para activarlo.';
       boton.classList.toggle('activado', sonidoHabilitado);
       boton.classList.toggle('pendiente', !sonidoHabilitado);
       boton.setAttribute('aria-disabled', String(audioNoCompatible));
@@ -933,7 +937,7 @@
       boton.type = 'button';
       boton.id = 'pfv-activar-audio';
       boton.className = 'pfv-audio-toggle';
-      boton.textContent = '🔔 Sonido pendiente';
+      boton.textContent = esInterfazTactil() ? '🔔 Toca para activar sonido' : '🔔 Sonido pendiente';
       boton.title = 'El Portal intenta habilitar el sonido automáticamente';
       boton.setAttribute('aria-live', 'polite');
       titulo.appendChild(boton);
@@ -967,6 +971,30 @@
     }
   }
 
+  function instalarActivacionAudio() {
+    // El desbloqueo automático puede quedar pendiente por la política de autoplay.
+    void intentarHabilitarAudio();
+    const reactivar = evento => {
+      if (!evento.isTrusted || evento.repeat) return;
+      if (contextoAudio?.state === 'running') return;
+      if (evento.type === 'pointerup' && evento.pointerType === 'mouse') return;
+      if (evento.target?.closest?.('[data-prueba-local]')) return;
+      if (evento.type === 'click' && evento.target?.closest?.('#pfv-activar-audio')) return;
+      // Ejecutar resume() sin esperar promesas dentro del gesto táctil real.
+      void intentarHabilitarAudio(true);
+    };
+    // Chrome/Edge Android admiten pointerup táctil; touchend cubre otros motores.
+    document.addEventListener('pointerup', reactivar, {capture:true, passive:true});
+    document.addEventListener('touchend', reactivar, {capture:true, passive:true});
+    document.addEventListener('click', reactivar, true);
+    document.addEventListener('keydown', reactivar, true);
+    window.addEventListener('pageshow', () => { void intentarHabilitarAudio(); });
+    window.addEventListener('focus', () => { void intentarHabilitarAudio(); });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) void intentarHabilitarAudio();
+    });
+  }
+
   const css = document.createElement('style');
   css.textContent = `
     .solar-section-title strong{display:inline-flex;align-items:center;gap:10px}
@@ -988,26 +1016,12 @@
     .pfv-aviso-acciones [hidden]{display:none!important}
     .pfv-aviso-acciones a:hover,.pfv-aviso-acciones button:hover{filter:brightness(1.2)}
     .solar-card:has(.pfv-alerta-integrada[data-nivel="alarma"]){border-color:#ff5d65}
-    @media(max-width:900px){.solar-section-title .pfv-audio-toggle{font-size:10px;padding:5px 7px}}
+    @media(max-width:900px){.solar-section-title .pfv-audio-toggle{font-size:11px;padding:5px 8px;min-height:44px;max-width:100%;white-space:normal}}
   `;
   document.head.appendChild(css);
   montar();
   avisoPFV.montar();
-  // Intentar al abrir/recargar y desbloquear con cualquier clic o tecla reales,
-  // sin exigir que el operador pulse específicamente el botón Sonido.
-  void intentarHabilitarAudio();
-  const reactivarPorInteraccion = evento => {
-    if (!evento.isTrusted || evento.repeat || sonidoHabilitado) return;
-    if (evento.type === 'click' && evento.target?.closest?.('#pfv-activar-audio,[data-prueba-local]')) return;
-    void intentarHabilitarAudio(true);
-  };
-  document.addEventListener('click', reactivarPorInteraccion, true);
-  document.addEventListener('keydown', reactivarPorInteraccion, true);
-  window.addEventListener('pageshow', () => { void intentarHabilitarAudio(); });
-  window.addEventListener('focus', () => { void intentarHabilitarAudio(); });
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) void intentarHabilitarAudio();
-  });
+  instalarActivacionAudio();
 
   window.addEventListener('offline', () => {
 
