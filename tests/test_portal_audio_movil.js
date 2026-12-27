@@ -5,14 +5,14 @@ const anchor = "  const css = document.createElement('style');\n  css.textConten
 assert.equal(source.split(anchor).length,2);
 const isolated = source.replace(anchor,"  globalThis.api={instalarActivacionAudio,intentarHabilitarAudio,emitirTresPitidos,estados};return;\n"+anchor);
 
-function setup(coarse=true) {
+function setup(coarse=true, automatico=false) {
   let gesture=false, calls=0, ctx, beeps=0;
   const events={}, windowEvents={}, classes=new Set();
   const boton={textContent:'',classList:{toggle(k,v){v?classes.add(k):classes.delete(k);}},setAttribute(){}};
   class Audio {
     constructor(){this.state='suspended';this.currentTime=0;this.destination={};ctx=this;}
     addEventListener(name,fn){this.changed=fn;}
-    resume(){calls++; if(gesture){this.state='running';this.changed();return Promise.resolve();} return new Promise(()=>{});}
+    resume(){calls++; if(gesture||automatico){this.state='running';this.changed();return Promise.resolve();} return new Promise(()=>{});}
     suspendTest(){this.state='suspended';this.changed();}
     createOscillator(){return {frequency:{},connect(){},start(){beeps++;},stop(){}};}
     createGain(){return {gain:{exponentialRampToValueAtTime(){}},connect(){}};}
@@ -32,7 +32,7 @@ function setup(coarse=true) {
     suspend:()=>ctx.suspendTest(),testTone:()=>sandbox.api.emitirTresPitidos()};
 }
 let s=setup();
-assert.match(s.boton.textContent,/Toca para activar/);
+assert.match(s.boton.textContent,/Sonido pendiente/);
 assert.equal(s.calls,1);
 s.dispatch('pointerup',{isTrusted:false});
 assert.equal(s.calls,1,'No desbloquear con eventos artificiales');
@@ -42,9 +42,13 @@ s.testTone();assert.equal(s.beeps,3);
 s.dispatch('touchend');assert.equal(s.calls,2,'No reintentar si ya está habilitado');
 s.suspend();assert.ok(s.classes.has('pendiente'));
 s.dispatch('touchend');assert.ok(s.classes.has('activado'),'Touchend recupera audio suspendido');
+s.suspend();const prev=s.calls;s.windowEvents.focus();assert.equal(s.calls,prev+1,'El primer intento bloqueado no impide volver a solicitar audio automáticamente al regresar');
 s=setup();s.dispatch('touchend');assert.ok(s.classes.has('activado'),'Touchend como primer gesto');
 s=setup(false);assert.match(s.boton.textContent,/Sonido pendiente/);
 s.dispatch('pointerup',{pointerType:'mouse'});assert.equal(s.calls,1);
 s.dispatch('click');assert.ok(s.classes.has('activado'),'Clic de escritorio intacto');
 s=setup(false);s.dispatch('keydown');assert.ok(s.classes.has('activado'),'Teclado intacto');
-console.log('Audio: activación táctil, primer toque, suspensión, 3 pitidos, teclado y clic; OK.');
+s=setup(true,true);assert.ok(s.classes.has('activado'),'Navegador que permite autoplay: habilitado al entrar, sin gesto');
+s.suspend();s.windowEvents.focus();assert.ok(s.classes.has('activado'),'Recuperación automática si navegador permite audio');
+assert.ok(source.includes('font-size:10px;padding:5px 7px'),'Recuperar tamaño compacto original');
+console.log('Audio: autoplay permitido, bloqueo realista, toque, recuperación, 3 pitidos, teclado y clic; OK.');

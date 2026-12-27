@@ -842,20 +842,19 @@
 
   // El sonido PFV queda siempre solicitado, no existe un interruptor global de silencio.
   // El navegador puede exigir una interacción real antes de reproducir audio.
-  function esInterfazTactil() {
-    return window.matchMedia?.('(any-pointer: coarse)')?.matches === true;
-  }
   function actualizarEstadoAudio() {
     const antes = sonidoHabilitado;
     sonidoHabilitado = contextoAudio?.state === 'running';
+    // Un intento bloqueado no debe impedir la recuperación después de que
+    // el navegador realmente haya habilitado el contexto.
+    if (sonidoHabilitado) intentoAutoPendiente = null;
     const boton = document.getElementById('pfv-activar-audio');
     if (boton) {
       boton.textContent = sonidoHabilitado ? '🔊 Sonido activado' :
-        audioNoCompatible ? '🔇 Audio no compatible' :
-          esInterfazTactil() ? '🔔 Toca para activar sonido' : '🔔 Sonido pendiente';
+        audioNoCompatible ? '🔇 Audio no compatible' : '🔔 Sonido pendiente';
       boton.title = sonidoHabilitado ? 'Avisos sonoros PFV habilitados en este navegador' :
         audioNoCompatible ? 'Este navegador no admite Web Audio' :
-        'Sonido habilitado por defecto. Si el navegador lo bloquea, toca o pulsa aquí para activarlo.';
+        'Sonido siempre habilitado en el Portal. El navegador aún debe permitir la reproducción; cualquier toque válido puede desbloquearla.';
       boton.classList.toggle('activado', sonidoHabilitado);
       boton.classList.toggle('pendiente', !sonidoHabilitado);
       boton.setAttribute('aria-disabled', String(audioNoCompatible));
@@ -885,11 +884,18 @@
       if (sonidoHabilitado) return Promise.resolve(true);
       // resume() puede quedar pendiente por autoplay. No acumular intentos automáticos;
       // una interacción de usuario sí debe poder reintentarlo inmediatamente.
-      if (!desdeInteraccion && intentoAutoPendiente === contexto) return Promise.resolve(false);
-      const intento = contexto.resume();
-      if (!desdeInteraccion) intentoAutoPendiente = contexto;
+      if (!desdeInteraccion && intentoAutoPendiente?.contexto === contexto) return Promise.resolve(false);
+      // Identidad por intento: un resume anterior no puede borrar otro posterior.
+      const solicitud = desdeInteraccion ? null : {contexto};
+      if (solicitud) intentoAutoPendiente = solicitud;
+      let intento;
+      try { intento = contexto.resume(); }
+      catch (error) {
+        if (solicitud && intentoAutoPendiente === solicitud) intentoAutoPendiente = null;
+        throw error;
+      }
       return Promise.resolve(intento).catch(() => false).then(() => {
-        if (!desdeInteraccion && intentoAutoPendiente === contexto) intentoAutoPendiente = null;
+        if (solicitud && intentoAutoPendiente === solicitud) intentoAutoPendiente = null;
         if (contextoAudio === contexto) actualizarEstadoAudio();
         return sonidoHabilitado;
       });
@@ -937,7 +943,7 @@
       boton.type = 'button';
       boton.id = 'pfv-activar-audio';
       boton.className = 'pfv-audio-toggle';
-      boton.textContent = esInterfazTactil() ? '🔔 Toca para activar sonido' : '🔔 Sonido pendiente';
+      boton.textContent = '🔔 Sonido pendiente';
       boton.title = 'El Portal intenta habilitar el sonido automáticamente';
       boton.setAttribute('aria-live', 'polite');
       titulo.appendChild(boton);
@@ -978,12 +984,14 @@
       if (!evento.isTrusted || evento.repeat) return;
       if (contextoAudio?.state === 'running') return;
       if (evento.type === 'pointerup' && evento.pointerType === 'mouse') return;
+      if (evento.type === 'pointerdown' && evento.pointerType !== 'mouse') return;
       if (evento.target?.closest?.('[data-prueba-local]')) return;
       if (evento.type === 'click' && evento.target?.closest?.('#pfv-activar-audio')) return;
       // Ejecutar resume() sin esperar promesas dentro del gesto táctil real.
       void intentarHabilitarAudio(true);
     };
     // Chrome/Edge Android admiten pointerup táctil; touchend cubre otros motores.
+    document.addEventListener('pointerdown', reactivar, {capture:true, passive:true});
     document.addEventListener('pointerup', reactivar, {capture:true, passive:true});
     document.addEventListener('touchend', reactivar, {capture:true, passive:true});
     document.addEventListener('click', reactivar, true);
@@ -1016,7 +1024,7 @@
     .pfv-aviso-acciones [hidden]{display:none!important}
     .pfv-aviso-acciones a:hover,.pfv-aviso-acciones button:hover{filter:brightness(1.2)}
     .solar-card:has(.pfv-alerta-integrada[data-nivel="alarma"]){border-color:#ff5d65}
-    @media(max-width:900px){.solar-section-title .pfv-audio-toggle{font-size:11px;padding:5px 8px;min-height:44px;max-width:100%;white-space:normal}}
+    @media(max-width:900px){.solar-section-title .pfv-audio-toggle{font-size:10px;padding:5px 7px}}
   `;
   document.head.appendChild(css);
   montar();
