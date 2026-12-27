@@ -1,9 +1,9 @@
 {
   "fuente": "SENAPRED",
   "sistema": "GridVision Chile",
-  "generadoEn": "2026-12-27T11:30:57.349212-03:00",
+  "generadoEn": "2026-12-27T12:11:14.214124-03:00",
   "diasConsulta": 60,
-  "totalAlertasSenapred": 15,
+  "totalAlertasSenapred": 14,
   "totalAlertasRelevantes": 3,
   "alertas": [
     {
