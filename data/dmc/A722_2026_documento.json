@@ -1,0 +1,58 @@
+{
+  "codigo": "A722/2026",
+  "tipo": "Aviso",
+  "titulo": "Viento Normal a Moderado en zonas de la región de Aysén",
+  "fenomeno": "Viento",
+  "emisionTexto": "Domingo 27 de diciembre del 2026 a las 11:36 hrs.",
+  "condicionSinoptica": "Jet de bajo nivel",
+  "desde": "la mañana del lunes 28 de diciembre del 2026",
+  "hasta": "la noche del lunes 28 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Aysén (Patagonia Subandina Norte, Patagonia Subandina Sur)",
+  "tablaTitulo": "Intensidad estimada del Viento en Km/h",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 2,
+        "texto": "Región: Aysén"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 28"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Patagonia Subandina Norte"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "80-100"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Patagonia Subandina Sur"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "80-100"
+      }
+    ]
+  ]
+}

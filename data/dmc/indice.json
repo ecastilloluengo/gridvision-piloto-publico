@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-27 08:17",
+  "catalogoActualizadoEn": "2026-12-27 11:41",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-27T14:40:27+00:00",
+  "ultimaConsultaExitosa": "2026-12-27T14:50:30+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "2a1a06a53a452ed000c73798c60b9291db1750b142af0bb227bffcecdd67b8df",
-    "bytes": 519627
+    "sha256": "ebc03ef649bba527b2615c156c3b9ee76d13ad77ebd7c55ecb08f1aee7d7adb0",
+    "bytes": 500948
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -32,26 +32,24 @@
       "archivoDocumento": "data/dmc/A719-1_2026_documento.json"
     },
     {
-      "codigo": "A695-2/2026",
+      "codigo": "A722/2026",
       "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de Arica y Parinacota, Tarapacá y Antofagasta",
-      "desdeTexto": "la tarde del jueves 24 de diciembre del 2026",
-      "hastaTexto": "la noche del martes 29 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-24",
-      "fechaFinDia": "2026-12-29",
-      "fechaEmision": "2026-12-24T15:16:00-03:00",
+      "fenomeno": "Viento",
+      "titulo": "Viento Normal a Moderado en zonas de la región de Aysén",
+      "desdeTexto": "la mañana del lunes 28 de diciembre del 2026",
+      "hastaTexto": "la noche del lunes 28 de diciembre del 2026",
+      "fechaInicioDia": "2026-12-28",
+      "fechaFinDia": "2026-12-28",
+      "fechaEmision": "2026-12-27T11:36:00-03:00",
       "regiones": [
-        "Antofagasta",
-        "Arica y Parinacota",
-        "Tarapacá"
+        "Aysén"
       ],
-      "numeroPoligonos": 5,
-      "archivoGeojson": "data/dmc/A695-2_2026.geojson",
-      "archivoCobertura": "data/dmc/A695-2_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A695-2_2026_impactos.json",
-      "observacion": "Preferentemente durante la tarde-noche, con precipitaciones aisladas",
-      "archivoDocumento": "data/dmc/A695-2_2026_documento.json"
+      "numeroPoligonos": 2,
+      "archivoGeojson": "data/dmc/A722_2026.geojson",
+      "archivoCobertura": "data/dmc/A722_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A722_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A722_2026_documento.json"
     },
     {
       "codigo": "A715-4/2026",
@@ -160,5 +158,5 @@
       "archivoDocumento": "data/dmc/AA215_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-27T08:20:31.192324-03:00"
+  "generadoEn": "2026-12-27T11:50:30.633755-03:00"
 }
