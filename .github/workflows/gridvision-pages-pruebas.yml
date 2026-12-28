@@ -28,6 +28,10 @@ on:
       - 'tests/test_historial_senapred*'
       - 'portal-alertas-pfv-v50-solax.js'
       - 'portal-meteo-v46-solax.js'
+      - 'portal-solax-estado-v1.js'
+      - 'portal-solax-diagnostico-potencias.js'
+      - 'portal-resumen-pfv-v43.js'
+      - 'tests/test_solax_coherencia_v1.js'
       - 'tests/test_portal_salud_v1.js'
       - 'estado_portal_privado.py'
       - 'server.py'
@@ -60,5 +64,5 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/test_historial_senapred.js
-      - run: node --test tests/test_portal_salud_v1.js tests/test_solax_consultas_v1.js tests/test_solax_alarmas_v1.js tests/test_fusionsolar_alarmas_v1.js
+      - run: node --test tests/test_portal_salud_v1.js tests/test_solax_consultas_v1.js tests/test_solax_coherencia_v1.js tests/test_solax_alarmas_v1.js tests/test_fusionsolar_alarmas_v1.js
       - run: node --check portal-alertas-pfv-v50-solax.js && node --check portal-meteo-v46-solax.js

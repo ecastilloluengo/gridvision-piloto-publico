@@ -262,7 +262,7 @@ window.GVPortalContadoresOffline = {
       const nombres = {
         power: historico ? 'Potencia registrada' : 'Potencia actual',
         energy: historico ? 'Energia registrada' : 'Energ\u00EDa hoy',
-        inverters: historico
+        inverters: id === 'lo-aguirre' ? 'Operativos confirmados' : historico
           ? 'Ultimo conteo'
           : 'Inversores'
       };
@@ -675,6 +675,14 @@ window.GVPortalContadoresOffline = {
         elemento.dataset.gvSolarHistorico = 'true';
       }
 
+      if (id === 'lo-aguirre') {
+        const elemento = el(id, 'inverters');
+        if (elemento) {
+          elemento.textContent = '-- / 3';
+          elemento.title = 'Estado operacional actual no verificable';
+        }
+      }
+
       if (['techo','paidahuen'].includes(id)) {
         etiquetas(id, false);
         for (const [campo, texto] of Object.entries({power:'No verificable',energy:'-- kWh',inverters:'-- / 4'})) {
@@ -812,14 +820,15 @@ window.GVPortalContadoresOffline = {
 
         inversores.textContent = conteo;
 
-        inversores.title =
-          'Inversores con telemetria en la consulta actual';
+        inversores.title = id === 'lo-aguirre'
+          ? 'Inversores operativos confirmados'
+          : 'Inversores con telemetria en la consulta actual';
 
         const etiqueta =
           inversores.parentElement?.querySelector('span');
 
         if (etiqueta) {
-          etiqueta.textContent = ['techo','paidahuen'].includes(id) ? 'Inversores informados' : 'Inversores';
+          etiqueta.textContent = id === 'lo-aguirre' ? 'Operativos confirmados' : ['techo','paidahuen'].includes(id) ? 'Inversores informados' : 'Inversores';
         }
       }
     }
@@ -1701,32 +1710,50 @@ async function cargarClima(id, zona) {
   }
 
 
-  function potenciaSolaxAKw(valor) {
-
-  if (!solarOffline.valido(valor)) return null;
-
-  const numero = Number(valor);
-
-  if (!Number.isFinite(numero)) {
-    return null;
-  }
-
-  // SolaX entrega acpower en W.
-  // GridVision y el Portal muestran potencia en kW.
-  return numero / 1000;
-}
-
-
   function cargarSolarLoAguirre(retorno = false) {
     return window.GVSolaxConsulta.solicitar('lo-aguirre', {retorno});
   }
 
-  function pintarSolarLoAguirre({datos, error, verificando}) {
+  // Se publica el registro solo después de actualizar la tarjeta y las filas.
+  let ultimaRespuestaLoAguirre = null, timerVigenciaLoAguirre = null;
+  function publicarEstadoLoAguirre(modelo, respuesta = null) {
+    clearTimeout(timerVigenciaLoAguirre);
+    timerVigenciaLoAguirre = null;
+    ultimaRespuestaLoAguirre = respuesta;
+    window.__gvSolaxLoAguirreEstado = modelo;
+    // Compatibilidad con módulos anteriores: nunca publicar identificadores de comunicación.
+    window.__gvSolaxLoAguirreSnapshot = modelo?.filas ?? [];
+    window.dispatchEvent(new CustomEvent('gv:solax:lo-aguirre-actualizado', {
+      detail: window.__gvSolaxLoAguirreSnapshot
+    }));
+    if (modelo?.venceEn != null && respuesta) {
+      timerVigenciaLoAguirre = setTimeout(revisarVigenciaLoAguirre,
+        Math.max(1, modelo.venceEn - Date.now()));
+    }
+  }
+  function revisarVigenciaLoAguirre() {
+    const vence = window.__gvSolaxLoAguirreEstado?.venceEn;
+    if (!navigator.onLine || !ultimaRespuestaLoAguirre || vence == null) return;
+    if (Date.now() >= vence) {
+      // Reinterpretación local, sin llamadas adicionales al fabricante.
+      pintarSolarLoAguirre(ultimaRespuestaLoAguirre);
+    } else {
+      clearTimeout(timerVigenciaLoAguirre);
+      timerVigenciaLoAguirre = setTimeout(revisarVigenciaLoAguirre, Math.max(1, vence - Date.now()));
+    }
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) revisarVigenciaLoAguirre();
+  });
 
+  function pintarSolarLoAguirre(respuesta) {
+
+    const {datos, error, verificando} = respuesta;
     const id = "lo-aguirre";
 
     if (!navigator.onLine) {
       solarOffline.restaurar(id);
+      publicarEstadoLoAguirre(null);
       return;
     }
 
@@ -1738,104 +1765,17 @@ async function cargarClima(id, zona) {
 
       solarOffline.normal(id);
 
+      const inversores = Array.isArray(datos.inversores) ? datos.inversores.filter(Boolean) : [];
+      const ahoraSolax = Date.now();
+      const modelo = window.GVSolaxEstado.crear(inversores, ahoraSolax);
+      const {total:totalInversores, operativos, fallasConocidas, fallasVigentes,
+        enEspera, sinVerificar, conTelemetria, potenciaTotalKw, ultimaFuente} = modelo;
+      solarOffline.guardarEnergiaSolax(inversores, ahoraSolax);
 
-      const inversores =
-        Array.isArray(datos.inversores)
-          ? datos.inversores
-          : [];
-      // Diagnostico Lo Aguirre: expone solo telemetria publica del inversor,
-      // sin una consulta extra a SolaX ni informacion de autenticacion.
-      window.__gvSolaxLoAguirreSnapshot = inversores.map(inversor => ({
-        nombre: inversor.nombre,
-        estado: inversor.estado,
-        nivel: inversor.nivel,
-        ultimo_dato: inversor.ultimo_dato,
-        potencia_ac: inversor.potencia_ac,
-        potencia_nominal_kw: inversor.potencia_nominal_kw
-      }));
-      window.dispatchEvent(new CustomEvent('gv:solax:lo-aguirre-actualizado', {
-        detail: window.__gvSolaxLoAguirreSnapshot
-      }));
-
-      // Mismo criterio utilizado por GridVision:
-      // un dato SolaX con m?s de 10 minutos
-      // se considera desactualizado.
-      const UMBRAL_DATO_SOLAX_MS =
-        10 * 60 * 1000;
-
-      const ahoraSolax =
-        Date.now();
-
-      solarOffline.guardarEnergiaSolax(
-        inversores, ahoraSolax
-      );
-
-      function datoSolaxVigente(
-        inversor
-      ) {
-
-        if (
-          !inversor
-          || !inversor.ultimo_dato
-        ) {
-          return false;
-        }
-
-        const textoFecha =
-          String(
-            inversor.ultimo_dato
-          ).replace(
-            " ",
-            "T"
-          );
-
-        const fechaDato =
-          new Date(textoFecha);
-
-        if (
-          Number.isNaN(
-            fechaDato.getTime()
-          )
-        ) {
-          return false;
-        }
-
-        const edad =
-          ahoraSolax
-          - fechaDato.getTime();
-
-        return (
-          edad >= -120000
-          && edad <= UMBRAL_DATO_SOLAX_MS
-        );
-      }
-
-      // GRIDVISION SOLAX COMPACTO V3
-      // Estado conocido y dato vigente son conceptos diferentes.
-      const totalInversores = 3;
-      const vigentes = inversores.filter(
-        inversor => inversor && datoSolaxVigente(inversor)
-      );
-      const operativos = vigentes.filter(
-        inversor => inversor.nivel === "ok"
-      ).length;
-      const fallasConocidas = inversores.filter(
-        inversor => inversor && inversor.nivel === "falla"
-      ).length;
-      const fallasVigentes = vigentes.filter(
-        inversor => inversor.nivel === "falla"
-      ).length;
-      const enEspera = vigentes.filter(
-        inversor => inversor.nivel === "espera"
-      ).length;
-      const sinVerificar = totalInversores - vigentes.length;
-      // GV INDICADORES PFV V21555
-      const conTelemetria = vigentes.filter(
-        i => solarOffline.valido(i.potencia_ac)
-          && i.nivel !== "sin_datos"
-      ).length;
-
-      actualizarInversoresSolar(id, conTelemetria, 3);
+      actualizarInversoresSolar(id, operativos, totalInversores);
+      const indicadorOperativos = document.getElementById('solar-inverters-' + id);
+      if (indicadorOperativos) indicadorOperativos.title =
+        'Inversores confirmados en estado OK con lectura vigente';
 
       // GRIDVISION SOLAX DISENO V5: resumen discreto + diagnostico modal.
       const detalle = document.getElementById("solar-inverters-detail-lo-aguirre");
@@ -1879,7 +1819,8 @@ async function cargarClima(id, zona) {
             " \u00B7 Revisar estados SolaX";
         }
 
-        resumen.textContent = mensajeOperacional;
+        resumen.textContent = mensajeOperacional +
+          ` · ${conTelemetria}/${totalInversores} con telemetría de potencia vigente`;
         const botonDetalle = document.createElement("button");
         botonDetalle.type = "button";
         botonDetalle.className = "gv-solax-v5-abrir";
@@ -1915,12 +1856,15 @@ async function cargarClima(id, zona) {
           });
         }
 
+        const notaDiag = dialogo.querySelector(".gv-solax-v5-nota");
+        notaDiag.textContent = "Estado comunicado por SolaX. Una lectura antigua no confirma el estado actual." +
+          (enEspera ? ` ${enEspera}/${totalInversores} en espera.` : "");
         const indicadores = dialogo.querySelector("#gv-solax-v5-indicadores");
         indicadores.replaceChildren();
         for (const [titulo, valor, clase] of [
           ["Operativos confirmados", `${operativos}/${totalInversores}`, "ok"],
           ["Fallas vigentes", `${fallasVigentes}/${totalInversores}`, fallasVigentes ? "falla" : "vigente"],
-          ["Sin datos vigentes", `${sinVerificar}/${totalInversores}`, sinVerificar ? "antiguo" : "vigente"]
+          ["Sin estado vigente", `${sinVerificar}/${totalInversores}`, sinVerificar ? "antiguo" : "vigente"]
         ]) {
           const bloque = document.createElement("div");
           bloque.className = "gv-solax-v5-indicador " + clase;
@@ -1934,9 +1878,8 @@ async function cargarClima(id, zona) {
 
         const filas = dialogo.querySelector("#gv-solax-v5-filas");
         filas.replaceChildren();
-        for (const inversor of inversores) {
-          if (!inversor) continue;
-          const vigente = datoSolaxVigente(inversor);
+        for (const inversor of modelo.filas) {
+          const vigente = inversor.vigente;
           const fila = document.createElement("div");
           fila.className = "gv-solax-v5-fila";
           const izquierda = document.createElement("div");
@@ -1945,7 +1888,7 @@ async function cargarClima(id, zona) {
           nombre.textContent = String(inversor.nombre || "Inversor");
           const fecha = document.createElement("small");
           fecha.textContent = inversor.ultimo_dato
-            ? `Ultima lectura: ${String(inversor.ultimo_dato)}`
+            ? `Última lectura eléctrica: ${String(inversor.ultimo_dato)}`
             : "Sin fecha de lectura";
           izquierda.append(nombre, fecha);
           const derecha = document.createElement("div");
@@ -1972,69 +1915,21 @@ async function cargarClima(id, zona) {
         botonDetalle.addEventListener("click", evento => {
           evento.preventDefault();
           evento.stopPropagation();
-          if (!dialogo.open) dialogo.showModal();
+          revisarVigenciaLoAguirre();
+          if (navigator.onLine && !dialogo.open && window.__gvSolaxLoAguirreEstado) dialogo.showModal();
         });
       }
-      let potenciaTotalKw = 0;
       let energiaHoyKwh = 0;
-
-      let tienePotencia = false;
       let tieneEnergia = false;
-
-      const fechas = [];
-
       for (const inversor of inversores) {
-
-        const potenciaKw =
-          potenciaSolaxAKw(
-            inversor.potencia_ac
-          );
-
-        // Solo sumar potencia instant?nea
-        // cuando la telemetr?a est? vigente.
-        if (
-          potenciaKw !== null
-          && inversor.nivel !== "sin_datos"
-          && datoSolaxVigente(inversor)
-        ) {
-          potenciaTotalKw += potenciaKw;
-          tienePotencia = true;
-        }
-
-        const energia =
-          solarOffline.energiaDiaSolax(
-            inversor, ahoraSolax
-          )?.valor ?? null;
-
+        const energia = solarOffline.energiaDiaSolax(inversor, ahoraSolax)?.valor ?? null;
         if (energia !== null) {
           energiaHoyKwh += energia;
           tieneEnergia = true;
         }
-
-        if (inversor.ultimo_dato) {
-          fechas.push(
-            String(inversor.ultimo_dato)
-          );
-        }
       }
-
-      let estado =
-        String(
-          datos.estado_general
-          || "DESCONOCIDO"
-        ).toUpperCase();
-
-      if (fallasVigentes > 0) {
-        estado = "FALLA";
-      } else if (conTelemetria === 0) {
-        estado = "SIN DATOS VIGENTES";
-      } else if (conTelemetria < totalInversores) {
-        estado = "COMUNICACIÓN PARCIAL";
-      } else if (operativos === totalInversores) {
-        estado = "OK";
-      } else if (enEspera > 0) {
-        estado = "ESPERA";
-      }
+      const tienePotencia = potenciaTotalKw !== null;
+      const estado = modelo.estado;
 
       let clase = "estado-espera";
 
@@ -2056,24 +1951,11 @@ async function cargarClima(id, zona) {
         clase
       );
 
-      const ultimaFuente =
-        fechas.length
-          ? fechas.sort().at(-1)
-          : null;
-
       actualizarValoresSolar(
-        id,
-        tienePotencia
-          ? potenciaTotalKw
-          : null,
-        tieneEnergia
-          ? energiaHoyKwh
-          : null,
-        ultimaFuente
-          ? `\u00DAltimo dato SolaX: ${ultimaFuente}`
-          : `\u00DAltima consulta: ${horaConsultaPortal()}`
+        id, potenciaTotalKw, tieneEnergia ? energiaHoyKwh : null, modelo.textoLectura
       );
-
+      const potenciaEl = document.getElementById('solar-power-' + id);
+      if (potenciaEl) potenciaEl.textContent = modelo.potenciaTexto;
 
       // Guardar solo una lectura completa y vigente.
       const lecturaCompleta =
@@ -2099,9 +1981,7 @@ async function cargarClima(id, zona) {
         const potencia = document.getElementById('solar-power-' + id);
         if (potencia) {
           delete potencia.dataset.gvSolarHistorico;
-          potencia.textContent = tienePotencia
-            ? formatearNumeroPortal(potenciaTotalKw, 2) + ' kW'
-            : 'No verificable';
+          potencia.textContent = modelo.potenciaTexto;
           potencia.title = 'Suma de lecturas vigentes: ' + conTelemetria
             + '/3 inversores.' + (conTelemetria < 3 ? ' Total de planta no confirmado.' : '');
           const etiqueta = potencia.parentElement?.querySelector('span');
@@ -2118,10 +1998,14 @@ async function cargarClima(id, zona) {
         if (actualizacion) {
           delete actualizacion.dataset.gvSolarHistorico;
           actualizacion.removeAttribute('title');
-          actualizacion.textContent = conTelemetria + '/3 inversores con potencia vigente'
-            + (conTelemetria < 3 ? ' | Total no confirmado' : '')
-            + ' | Energía según lecturas disponibles';
+          actualizacion.textContent = modelo.textoLectura +
+            (conTelemetria < 3 ? ' | Total no confirmado' : '') +
+            ' | Energía según lecturas disponibles';
         }
+      }
+      if (indicadorOperativos) {
+        delete indicadorOperativos.dataset.gvSolarHistorico;
+        indicadorOperativos.title = 'Inversores confirmados en estado OK con lectura vigente';
       }
       // La etiqueta tecnica no cambia potencia, energia, conteo ni captura offline.
       const alarmasFabricante = window.GVSolaxAlarmas?.leer(datos);
@@ -2129,6 +2013,7 @@ async function cargarClima(id, zona) {
         if (!alarmasFabricante) actualizarEstadoSolar(id, verificando ? "VERIFICANDO" : "SIN VERIFICAR", "estado-espera");
         else if (alarmasFabricante.cantidad > 0) actualizarEstadoSolar(id, "ALARMA ACTIVA", "estado-espera");
       }
+      publicarEstadoLoAguirre(modelo, respuesta);
 
     } catch (error) {
 
@@ -2138,6 +2023,7 @@ async function cargarClima(id, zona) {
       );
 
       solarOffline.restaurar(id);
+      publicarEstadoLoAguirre(null);
     }
   }
 
@@ -3139,6 +3025,7 @@ window.addEventListener('online', actualizarSenapredPortal);
   window.addEventListener('offline', () => {
     meteoOffline.restaurarTodo();
     solarOffline.restaurarTodo();
+    publicarEstadoLoAguirre(null);
   });
 
   window.addEventListener('online', () => {

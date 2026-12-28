@@ -42,18 +42,17 @@
       const vigente=online&&estado?.classList.contains('estado-ok')&&/^ok$/i.test(estadoTexto)&&!estado.dataset?.gvSolarHistorico;
       if(vigente)ok++;
       const cuentaParcial=online&&inv?.title==='Inversores con telemetria en la consulta actual'&&/^(PARCIAL|FALLA)$/.test(estadoTexto)&&/^Consulta parcial:/.test(fuente);
-      const solaxActual=online&&id==='lo-aguirre'&&!estado?.dataset?.gvSolarHistorico&&!/HIST[ÓO]RICO|SIN RESPALDO/i.test(estadoTexto)&&(/inversores con potencia vigente/.test(fuente)||/^Último dato SolaX:/.test(fuente));
-      // ESPERA y FALLA pueden informar datos validos. Verificar el timestamp de cada inversor.
-      const solaxDatos=Array.isArray(window.__gvSolaxLoAguirreSnapshot)?window.__gvSolaxLoAguirreSnapshot:[];
-      const solaxVigentes=solaxActual?solaxDatos.filter(x=>{
-        const t=Date.parse(String(x?.ultimo_dato||'').replace(' ','T'));
-        return x?.nivel!=='sin_datos'&&x?.potencia_ac!=null&&String(x.potencia_ac).trim()!==''&&Number.isFinite(Number(x.potencia_ac))&&Number.isFinite(t)&&Date.now()-t>=-120000&&Date.now()-t<=600000;
-      }):[];
-      const solaxCuenta=solaxActual&&solaxDatos.length<=3&&new Set(solaxDatos.map(x=>x?.nombre)).size===solaxDatos.length?solaxVigentes.length:null;
+      // En Lo Aguirre el contador visible es operacional. El consolidado cuenta
+      // telemetría y suma la potencia del mismo registro, incluso con una falla vigente.
+      const solaxModelo = id==='lo-aguirre' ? window.__gvSolaxLoAguirreEstado : null;
+      const solaxActual = online && !!solaxModelo && !estado?.dataset?.gvSolarHistorico;
+      const solaxCuenta = solaxActual ? solaxModelo.conTelemetria : null;
       const santaActual=online&&id.startsWith('santa-')&&/^(FALLA|DATOS PARCIALES)$/.test(estadoTexto)&&/^FusionSolar · consulta /.test(fuente);
-      const i=id==='lo-aguirre'?(solaxCuenta!==null&&solaxCuenta===conteo(inv,total)?solaxCuenta:null):(vigente||cuentaParcial||santaActual)?conteo(inv,total):null;
+      const i=id==='lo-aguirre'?solaxCuenta:(vigente||cuentaParcial||santaActual)?conteo(inv,total):null;
       if(i!==null){oper+=i;ni++;}
-      let p=(id==='lo-aguirre'?solaxActual&&i!==null&&i>0:vigente||santaActual)&&!power?.dataset?.gvSolarHistorico?leer(power,'kW'):null;
+      let p=id==='lo-aguirre'?(solaxActual && Number.isFinite(solaxModelo.potenciaTotalKw) &&
+        solaxModelo.potenciaTotalKw>=0 ? solaxModelo.potenciaTotalKw : null):
+        (vigente||santaActual)&&!power?.dataset?.gvSolarHistorico?leer(power,'kW'):null;
       let est=false,parcial=p!==null&&i!==total;
       // No inferir un cero nocturno cuando falta una lectura.
       if(p!==null){pot+=p;np++;if(est)estimadas++;else if(!parcial)npc++;}
@@ -109,7 +108,7 @@
     let pendiente=false;
     const actualizar=()=>{if(pendiente)return;pendiente=true;setTimeout(()=>{pendiente=false;pintar();},100);};
     for(const [id] of plantas){const c=$('solar-'+id);if(c)new MutationObserver(actualizar).observe(c,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']});}
-    window.addEventListener('online',actualizar);window.addEventListener('offline',actualizar);pintar();setInterval(pintar,15000);
+    window.addEventListener('online',actualizar);window.addEventListener('offline',actualizar);window.addEventListener('gv:solax:lo-aguirre-actualizado',pintar);pintar();setInterval(pintar,15000);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});else iniciar();
 })();
