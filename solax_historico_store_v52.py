@@ -16,7 +16,10 @@ EQUIPOS = frozenset(('INV 60 kW', 'INV 40 kW', 'INV 50 kW'))
 FIELDS = ('inverterTemperature', 'totalActivePower', 'acPower1', 'acPower2', 'acPower3',
           'acVoltage1', 'acVoltage2', 'acVoltage3', 'acCurrent1', 'acCurrent2', 'acCurrent3',
           'gridFrequency', 'acFrequency1', 'acFrequency2', 'acFrequency3', 'totalPowerFactor', 'potencia_kw')
-COUNTERS = ('sin_fecha', 'fuera_intervalo', 'duplicados_conflictivos')
+LEGACY_COUNTERS = ('sin_fecha', 'fuera_intervalo', 'duplicados_conflictivos')
+TIME_COUNTERS = ('horas_corregidas', 'horas_sin_local', 'horas_no_verificables')
+COUNTERS = LEGACY_COUNTERS + TIME_COUNTERS
+TIME_ORIGINS = ('local_coincidente','local_corregida','utc_sin_local')
 
 
 def zero_unverified(row):
@@ -39,7 +42,7 @@ def _validate(days, start_ms, end_ms, blocks, rows, counters):
         raise ValueError('Consulta incompleta: no se reemplaza respaldo')
     if not isinstance(rows,list) or not 0 < len(rows) <= 10000:
         raise ValueError('Cantidad de registros invalida')
-    if not isinstance(counters,dict) or set(counters) != set(COUNTERS) or any(type(v) is not int or v < 0 for v in counters.values()):
+    if not isinstance(counters,dict) or set(counters) not in (set(LEGACY_COUNTERS),set(COUNTERS)) or any(type(v) is not int or v < 0 for v in counters.values()):
         raise ValueError('Contadores de calidad invalidos')
     clean=[]; seen=set()
     for row in rows:
@@ -57,6 +60,19 @@ def _validate(days, start_ms, end_ms, blocks, rows, counters):
         source=row.get('origen_potencia','')
         if source not in ('','totalActivePower','suma_fases'): raise ValueError('Origen de potencia invalido')
         item={'equipo':eq,'ms':stamp,'local':local,'origen_potencia':source}
+        if set(TIME_COUNTERS).issubset(counters):
+            origin=row.get('origen_hora'); original=row.get('data_time_original')
+            if origin not in TIME_ORIGINS or not isinstance(original,str) or len(original)>40:
+                raise ValueError('Origen horario invalido')
+            original_dt=datetime.fromisoformat(original.replace('Z','+00:00'))
+            if original_dt.tzinfo is None:
+                raise ValueError('Fecha UTC original sin zona')
+            offset=int(original_dt.timestamp()*1000)-stamp
+            if offset != (3600000 if origin=='local_corregida' else 0):
+                raise ValueError('Desfase horario invalido')
+            if origin!='utc_sin_local' and not local:
+                raise ValueError('Falta fecha local')
+            item.update(origen_hora=origin,data_time_original=original)
         for k in FIELDS:
             v=row.get(k)
             if v is not None and (type(v) not in (int,float) or not math.isfinite(v)):
@@ -64,6 +80,10 @@ def _validate(days, start_ms, end_ms, blocks, rows, counters):
             item[k]=v
         # Solo campos permitidos; nunca guardar respuesta completa, cabeceras o tokens.
         clean.append(item)
+    if set(TIME_COUNTERS).issubset(counters):
+        for counter,origin in (('horas_corregidas','local_corregida'),('horas_sin_local','utc_sin_local')):
+            if counters[counter]!=sum(r['origen_hora']==origin for r in clean):
+                raise ValueError('Contador horario inconsistente')
     clean.sort(key=lambda r:(r['ms'],r['equipo']))
     return clean
 

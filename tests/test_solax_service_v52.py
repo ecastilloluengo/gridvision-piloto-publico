@@ -89,4 +89,75 @@ class Tests(unittest.TestCase):
                     self.assertEqual(call('estado',{'X-GV-History':'R7C'})[1]['state'],'idle');self.assertEqual(self.fake.calls,[])
                     self.assertEqual(call('iniciar',{'X-GV-History':'R7C'},'POST')[0],202);self.wait();self.assertEqual(call('datos',{'X-GV-History':'R7C'})[1]['blocks'],2)
             finally:server.shutdown();t.join()
+class HistoryTimingTests(unittest.TestCase):
+    def ms(self,iso):return timestamp(iso,True)
+    def sample(self,raw='2026-12-28T17:48:20Z',local='2026-12-28 13:48:20',power=0):
+        return dict(deviceSn=list(DEVICES)[-1],dataTime=raw,plantLocalTime=local,
+                    inverterTemperature=66,totalActivePower=power,acVoltage1=0,
+                    acCurrent1=0,secret='not exported')
+    def normal(self,*samples,block=None,window=None):
+        window=window or (self.ms('2026-12-28T15:00:00Z'),self.ms('2026-12-28T20:00:00Z'))
+        return normalize_history(dict(code=10000,result=list(samples)),*(block or window),window)
+    def test_observed_shift_and_zero_preserved(self):
+        rows,bad,out,u=self.normal(self.sample())
+        self.assertEqual((bad,out,u),(0,0,0))
+        self.assertEqual(rows[0]['ms'],self.ms('2026-12-28T16:48:20Z'))
+        self.assertEqual(rows[0]['origen_hora'],'local_corregida')
+        self.assertEqual(rows[0]['data_time_original'],'2026-12-28T17:48:20Z')
+        self.assertEqual(rows[0]['potencia_kw'],0)
+        self.assertEqual(rows[0]['inverterTemperature'],66)
+        self.assertNotIn('secret',rows[0])
+    def test_recovery_same_hour_and_missing_local(self):
+        sample=self.sample('2026-12-28T18:13:22Z','2026-12-28 15:13:22',49720)
+        rows,*_=self.normal(sample,self.sample('2026-12-28T18:18:22Z',None,53760))
+        self.assertEqual([r['origen_hora'] for r in rows],['local_coincidente','utc_sin_local'])
+        self.assertEqual([r['potencia_kw'] for r in rows],[49.72,53.76])
+    def test_other_discrepancies_rejected(self):
+        for local in ('2026-12-28 12:48:20','2026-12-28 15:48:20','bad','2026-12-28'):
+            with self.subTest(local=local):
+                rows,bad,out,u=self.normal(self.sample(local=local))
+                self.assertEqual((rows,bad,out,u),([],0,0,1))
+    def test_missing_utc_not_guessed(self):
+        rows,bad,out,u=self.normal(self.sample(raw='bad'))
+        self.assertEqual((rows,bad,out,u),([],1,0,0))
+    def test_cross_internal_block_accepted_but_outer_boundary_rejected(self):
+        block=(self.ms('2026-12-28T17:00:00Z'),self.ms('2026-12-28T20:00:00Z'))
+        rows,bad,out,u=self.normal(self.sample(),block=block)
+        self.assertEqual(len(rows),1);self.assertLess(rows[0]['ms'],block[0])
+        rows,bad,out,u=self.normal(self.sample(),block=block,window=block)
+        self.assertEqual((rows,bad,out,u),([],0,1,0))
+    def test_realtime_timestamp_unmodified(self):
+        rows,bad,out=normalize({'code':10000,'result':[self.sample()]},self.ms('2026-12-28T17:00:00Z'),self.ms('2026-12-28T18:00:00Z'))
+        self.assertEqual(rows[0]['ms'],self.ms('2026-12-28T17:48:20Z'))
+        self.assertNotIn('origen_hora',rows[0])
+    def test_dst_ambiguous_and_nonexistent_not_guessed(self):
+        # Chile folds 23:00 at autumn transition; only exact UTC match is safe.
+        self.assertEqual(history_time({'plantLocalTime':'2026-04-04 23:30:00'},self.ms('2026-04-05T02:30:00Z'))[1],'local_coincidente')
+        self.assertEqual(history_time({'plantLocalTime':'2026-04-04 23:30:00'},self.ms('2026-04-05T04:30:00Z')),(None,None))
+        self.assertEqual(history_time({'plantLocalTime':'2026-09-06 00:30:00'},self.ms('2026-09-06T04:30:00Z')),(None,None))
+    def test_conflicting_corrected_collision_removed(self):
+        rows,*_=self.normal(self.sample(),self.sample('2026-12-28T16:48:20Z','2026-12-28 13:48:20',1000))
+        clean,conflicts=dedup(rows)
+        self.assertEqual((clean,conflicts),([],1))
+    def test_original_and_counters_survive_store_and_csv(self):
+        import csv,io
+        from solax_report_v52 import make_outputs
+        from solax_dashboard_v2 import dashboard_html
+        rows,*_=self.normal(self.sample())
+        end=self.ms('2026-12-28T20:00:00Z')
+        with tempfile.TemporaryDirectory() as tmp:
+            store=HistoryStore(tmp,lambda:end/1000)
+            counters=dict(sin_fecha=0,fuera_intervalo=0,duplicados_conflictivos=0,horas_corregidas=1,horas_sin_local=0,horas_no_verificables=0)
+            store.save_complete(1,end-DAY_MS,end,2,rows,counters)
+            snap=store.load(1)
+            self.assertEqual(snap['rows'][0]['data_time_original'],self.sample()['dataTime'])
+            _,data=make_outputs(snap['rows'],end-DAY_MS,end,1,'Prueba')
+            r=next(csv.DictReader(io.StringIO(data.decode('utf-8-sig')),delimiter=';'))
+            self.assertEqual(r['fecha_utc'],'2026-12-28T16:48:20+00:00')
+            self.assertEqual(r['data_time_original'],self.sample()['dataTime'])
+            self.assertEqual(r['origen_hora'],'local_corregida')
+            self.assertIn('Validación horaria: fecha local contrastada con UTC.',dashboard_html(snap,1).decode())
+            with self.assertRaises(ValueError):
+                store.save_complete(1,end-DAY_MS,end,2,rows,dict(counters,horas_corregidas=0))
+
 if __name__=='__main__':unittest.main(verbosity=2)

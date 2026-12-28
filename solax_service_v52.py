@@ -2,7 +2,8 @@
 import math
 import threading
 import time
-from datetime import datetime
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from solax_developer_v52 import SolaxDeveloper, SolaxError
 from solax_historico_store_v52 import HistoryStore, RANGES, DAY_MS, FIELDS, zero_unverified
 
@@ -27,21 +28,70 @@ def timestamp(v, utc=False):
         return v
     except (ValueError,OverflowError,OSError): return None
 
-def normalize(doc, start, end):
+# Only the observed +1 h source discrepancy is eligible for correction.
+# Resolve the local wall clock through Chile's real transition rules; never
+# guess a fall-back fold or a skipped spring-forward local time.
+def history_time(raw, utc_ms):
+    local=raw.get('plantLocalTime')
+    if local is None or local=='':
+        return utc_ms,'utc_sin_local'
+    if not isinstance(local,str) or not 19<=len(local)<=40 or local[10] not in (' ','T'):
+        return None,None
+    try:
+        zone=ZoneInfo('America/Santiago')
+        dt=datetime.fromisoformat(local.replace('Z','+00:00'))
+        wall=dt.replace(tzinfo=None)
+        candidates=set()
+        for fold in (0,1):
+            candidate=wall.replace(tzinfo=zone,fold=fold)
+            if (candidate.astimezone(timezone.utc).astimezone(zone).replace(tzinfo=None)==wall
+                and (dt.tzinfo is None or candidate.utcoffset()==dt.utcoffset())):
+                candidates.add(int(candidate.timestamp()*1000))
+        if utc_ms in candidates:return utc_ms,'local_coincidente'
+        if len(candidates)==1:
+            chosen=next(iter(candidates))
+            if utc_ms-chosen==3600000:return chosen,'local_corregida'
+    except (ValueError,OverflowError,OSError,ZoneInfoNotFoundError):
+        pass
+    return None,None
+
+
+def _normalize(doc,start,end,history_window=None):
     if doc.get('code')!=10000 or not isinstance(doc.get('result'),list): raise ValueError('Respuesta no valida')
-    rows=[]; bad=outside=0
+    rows=[]; bad=outside=unverified=0
     for r in doc['result']:
         if not isinstance(r,dict) or r.get('deviceSn') not in DEVICES: continue
         stamp=timestamp(r.get('dataTime'),True)
         if stamp is None: bad+=1; continue
+        # Query boundaries are still based on the original API timestamp.
         if not start<=stamp<=end: outside+=1; continue
+        local=timestamp(r.get('plantLocalTime'))
+        provenance={}
+        if history_window is not None:
+            original=stamp
+            stamp,origin=history_time(r,original)
+            if stamp is None:unverified+=1;continue
+            # A corrected row can cross an internal block boundary; filter
+            # only against the full requested window after correction.
+            if not history_window[0]<=stamp<=history_window[1]:outside+=1;continue
+            provenance=dict(data_time_original=r['dataTime'],origen_hora=origin)
         v={k:number(r.get(k)) for k in FIELDS if k!='potencia_kw'}
         p=v['totalActivePower']; phases=[v['acPower'+str(i)] for i in (1,2,3)]
         if p is not None: p,source=p/1000,'totalActivePower'
         elif all(x is not None for x in phases): p,source=sum(phases)/1000,'suma_fases'
         else: p,source=None,''
-        rows.append(dict(v,equipo=DEVICES[r['deviceSn']],ms=stamp,local=timestamp(r.get('plantLocalTime')),potencia_kw=p,origen_potencia=source))
+        rows.append(dict(v,equipo=DEVICES[r['deviceSn']],ms=stamp,local=local,potencia_kw=p,origen_potencia=source,**provenance))
+    return rows,bad,outside,unverified
+
+
+def normalize(doc,start,end):
+    # The live freshness/state logic is deliberately unchanged.
+    rows,bad,outside,_=_normalize(doc,start,end)
     return rows,bad,outside
+
+
+def normalize_history(doc,start,end,window):
+    return _normalize(doc,start,end,window)
 
 def dedup(rows):
     by={}; conflicts=set()
@@ -116,17 +166,20 @@ class Service:
             raise
         return {'state':'running','days':days}
     def _run(self,days):
-        end=int(self.clock()*1000);start=end-days*DAY_MS;rows=[];bad=outside=done=0
+        end=int(self.clock()*1000);start=end-days*DAY_MS;rows=[];bad=outside=done=unverified=0
         try:
             for i in range(days*2):
                 a=start+i*HALF_DAY;b=a+HALF_DAY
                 doc=self.client.query(HISTORY,dict(BASE_PARAMS,startTime=a,endTime=b,timeInterval=RANGES[days]))
-                r,n,o=normalize(doc,a,b);rows.extend(r);bad+=n;outside+=o;done+=1
+                r,n,o,u=normalize_history(doc,a,b,(start,end));rows.extend(r);bad+=n;outside+=o;unverified+=u;done+=1
                 with self.lock:self.states[days]={'state':'running','blocks':done,'total_blocks':days*2}
                 if done<days*2:self.sleep(1)
             rows,conflicts=dedup(rows)
             if not rows:raise ValueError('Sin registros')
-            if not self.store.save_complete(days,start,end,done,rows,dict(sin_fecha=bad,fuera_intervalo=outside,duplicados_conflictivos=conflicts)):
+            if not self.store.save_complete(days,start,end,done,rows,dict(sin_fecha=bad,fuera_intervalo=outside,duplicados_conflictivos=conflicts,
+                    horas_corregidas=sum(r['origen_hora']=='local_corregida' for r in rows),
+                    horas_sin_local=sum(r['origen_hora']=='utc_sin_local' for r in rows),
+                    horas_no_verificables=unverified)):
                 raise ValueError('Respaldo mas reciente existente')
             with self.lock:self.states[days]={'state':'ready','blocks':done,'total_blocks':days*2}
         except Exception as e:
