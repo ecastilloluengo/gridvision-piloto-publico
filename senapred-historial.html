@@ -1,0 +1,24 @@
+<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#061322"><title>Historial SENAPRED · GridVision</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="senapred-historial.css?v=1"></head>
+<body>
+<header class="bar"><a href="portal.html" class="back">‹ Portal Pecket Energy</a><span class="brand">Grid<span>Vision</span> Chile</span><a href="index.html" class="live">Alertas vigentes</a></header>
+<main>
+  <div class="heading"><div><p class="eyebrow">SENAPRED</p><h1>Historial de alertas</h1><p class="muted">Cobertura territorial sobre PECN, PEVP, Capullo y Pulelfu.</p></div><button id="download" class="primary" disabled>↓ Descargar Excel</button></div>
+  <section class="panel filters" aria-label="Filtros del historial">
+    <div class="field"><label for="mode">Período</label><select id="mode"><option value="week">Semanal</option><option value="month">Mensual</option><option value="year">Anual</option><option value="custom">Personalizado</option></select></div>
+    <div class="field"><label for="from">Desde</label><input type="date" id="from"></div>
+    <div class="field"><label for="to">Hasta</label><input type="date" id="to"></div>
+    <div class="field"><label for="asset">Instalación</label><select id="asset"><option value="">Todas</option><option>PECN</option><option>PEVP</option><option>Capullo</option><option>Pulelfu</option></select></div>
+    <div class="period-buttons"><button id="prev" aria-label="Período anterior">‹</button><button id="next" aria-label="Período siguiente">›</button><button id="last">Última semana cerrada</button></div>
+  </section>
+  <div id="status" role="status" class="notice">Cargando registros almacenados por GridVision…</div>
+  <div id="report" hidden>
+    <div class="range"><h2 id="period-title"></h2><span id="coverage" class="muted"></span></div>
+    <section id="kpis" class="kpis" aria-label="Resumen de alertas"></section>
+    <div class="summary-line" id="breakdown"></div>
+    <section class="panel assets-panel"><h2>Alertas por instalación</h2><div class="table-wrap"><table><thead><tr><th>Instalación</th><th>Total</th><th>ATP / Verde</th><th>Amarilla</th><th>Roja</th></tr></thead><tbody id="assets"></tbody></table></div><p class="muted footnote">Cada evento se cuenta una vez por instalación y se clasifica por el mayor nivel observado en el período. El total general no suma dos veces una alerta compartida.</p></section>
+    <section class="panel"><div class="section-heading"><h2>Detalle de alertas</h2><span id="results" class="muted"></span></div><div id="events"></div></section>
+    <details class="panel"><summary>Detalle de cobertura y criterio de registro</summary><p class="muted">El historial se reconstruye a partir de las copias válidas de SENAPRED almacenadas por GridVision. No garantiza un inventario oficial exhaustivo: una alerta muy breve o una falla de consulta pueden pasar inadvertidas. Una alerta activa observada en varias fechas se cuenta una sola vez. No se deduce una cancelación por desaparición del archivo; requiere publicación explícita.</p><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Consultas</th><th>Primera</th><th>Última</th><th>Brecha máx. interna</th></tr></thead><tbody id="coverage-rows"></tbody></table></div></details>
+    <p class="muted footnote">El estado de impacto operacional se registra de forma opcional y local en este navegador. No se sincroniza con otros equipos ni se publica en GitHub. Los estados locales se incluyen al descargar el Excel.</p>
+  </div>
+  <noscript>Activa JavaScript para consultar el historial.</noscript>
+</main><script src="senapred-historial.js?v=1"></script></body></html>

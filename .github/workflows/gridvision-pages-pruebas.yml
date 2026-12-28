@@ -23,6 +23,9 @@ on:
       - 'portal-salud-v1.js'
       - 'portal-salud-v1.css'
       - 'portal.html'
+      - 'senapred-historial*'
+      - 'scripts/historial_senapred_gridvision.py'
+      - 'tests/test_historial_senapred*'
       - 'portal-alertas-pfv-v50-solax.js'
       - 'portal-meteo-v46-solax.js'
       - 'tests/test_portal_salud_v1.js'
@@ -44,6 +47,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -p test_historial_senapred.py -v
       - run: python -m unittest discover -s tests -p test_publicacion_pages.py -v
       - run: python -m unittest discover -s tests -p test_recuperacion_gridvision.py -v
       - run: python -m unittest discover -s tests -p test_recuperacion_fuentes.py -v
@@ -55,5 +59,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --test tests/test_historial_senapred.js
       - run: node --test tests/test_portal_salud_v1.js tests/test_solax_consultas_v1.js tests/test_solax_alarmas_v1.js tests/test_fusionsolar_alarmas_v1.js
       - run: node --check portal-alertas-pfv-v50-solax.js && node --check portal-meteo-v46-solax.js
