@@ -1,0 +1,46 @@
+{
+  "codigo": "A724/2026",
+  "tipo": "Aviso",
+  "titulo": "Viento Normal a Moderado en pampa patagonica sur de la región de Magallanes",
+  "fenomeno": "Viento",
+  "emisionTexto": "Lunes 28 de diciembre del 2026 a las 15:23 hrs.",
+  "condicionSinoptica": "Jet de bajo nivel",
+  "desde": "la tarde del miércoles 30 de diciembre del 2026",
+  "hasta": "la madrugada del jueves 31 de diciembre del 2026",
+  "observacion": "",
+  "textoZonaAfecta": "Magallanes (Pampa Patagonica Sur)",
+  "tablaTitulo": "Intensidad estimada del Viento en Km/h",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 2,
+        "texto": "Región: Magallanes"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "miércoles 30"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Pampa Patagonica Sur"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "60 - 90"
+      }
+    ]
+  ]
+}
