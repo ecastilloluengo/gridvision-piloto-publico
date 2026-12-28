@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-27 18:03",
+  "catalogoActualizadoEn": "2026-12-28 00:01",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-28T03:00:33+00:00",
+  "ultimaConsultaExitosa": "2026-12-28T03:10:33+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "e648f049804fcfdec6f3b1161779e10dc523d5dbf94cb85db24dad6e31fe5411",
-    "bytes": 719432
+    "sha256": "2b443d4fd04b1629f38bf57b6acd6c95c3a2918dd352095bab3528e5b66f081d",
+    "bytes": 658577
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -200,27 +200,7 @@
       "archivoImpactos": "data/dmc/A717_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A717_2026_documento.json"
-    },
-    {
-      "codigo": "AA215/2026",
-      "tipo": "Alerta",
-      "fenomeno": "Viento",
-      "titulo": "Viento Moderado a Fuerte en pampa patagonica sur de la región de Magallanes",
-      "desdeTexto": "la tarde del domingo 27 de diciembre del 2026",
-      "hastaTexto": "la noche del domingo 27 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-27",
-      "fechaFinDia": "2026-12-27",
-      "fechaEmision": "2026-12-26T14:23:00-03:00",
-      "regiones": [
-        "Magallanes"
-      ],
-      "numeroPoligonos": 1,
-      "archivoGeojson": "data/dmc/AA215_2026.geojson",
-      "archivoCobertura": "data/dmc/AA215_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/AA215_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/AA215_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-27T18:10:30.219537-03:00"
+  "generadoEn": "2026-12-28T00:10:33.487815-03:00"
 }
