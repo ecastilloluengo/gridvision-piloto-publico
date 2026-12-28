@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-28 00:01",
+  "catalogoActualizadoEn": "2026-12-28 05:07",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-28T08:00:33+00:00",
+  "ultimaConsultaExitosa": "2026-12-28T08:07:32+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "2b443d4fd04b1629f38bf57b6acd6c95c3a2918dd352095bab3528e5b66f081d",
-    "bytes": 658577
+    "sha256": "af6a258678e5aa8cbfa8a5d9c94fc7b11d88a6f31f5d8a28b5506b8c41a31d70",
+    "bytes": 648386
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -99,27 +99,6 @@
       "archivoDocumento": "data/dmc/A723_2026_documento.json"
     },
     {
-      "codigo": "AA216/2026",
-      "tipo": "Alerta",
-      "fenomeno": "Precipitaciones",
-      "titulo": "Precipitaciones Moderadas a Fuertes en precordillera de las regiones de Arica y Parinacota y Tarapacá",
-      "desdeTexto": "la tarde del domingo 27 de diciembre del 2026",
-      "hastaTexto": "la madrugada del lunes 28 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-27",
-      "fechaFinDia": "2026-12-28",
-      "fechaEmision": "2026-12-27T11:50:00-03:00",
-      "regiones": [
-        "Arica y Parinacota",
-        "Tarapacá"
-      ],
-      "numeroPoligonos": 2,
-      "archivoGeojson": "data/dmc/AA216_2026.geojson",
-      "archivoCobertura": "data/dmc/AA216_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/AA216_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/AA216_2026_documento.json"
-    },
-    {
       "codigo": "A712-3/2026",
       "tipo": "Aviso",
       "fenomeno": "Precipitaciones",
@@ -202,5 +181,5 @@
       "archivoDocumento": "data/dmc/A717_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-28T00:10:33.487815-03:00"
+  "generadoEn": "2026-12-28T05:07:32.145755-03:00"
 }
