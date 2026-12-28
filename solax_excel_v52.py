@@ -8,9 +8,9 @@ from solax_historico_store_v52 import FIELDS, RANGES, zero_unverified
 from solax_report_v52 import LABELS, TZ, TZ_LABEL, temp, pearson
 
 EXTRA = tuple(k for k in FIELDS if k not in ('inverterTemperature','potencia_kw'))
-HEADERS = ('Equipo','Fecha UTC','Fecha Chile','Fecha local SolaX (original)',
+HEADERS = ('Equipo','Fecha UTC usada','Fecha Chile usada','Fecha local SolaX (original)',
            'Temperatura reportada (°C)','Temperatura análisis (°C)','Calidad térmica',
-           'Potencia activa (kW)','Origen potencia') + EXTRA
+           'Potencia activa (kW)','Origen potencia') + EXTRA + ('dataTime original (SolaX)','Origen hora')
 COLORS = ('#2576AE','#E18125','#368C54')
 _lock=threading.Lock()
 _cache={}
@@ -61,13 +61,14 @@ def _build(snap,days):
         top(ws,'LO AGUIRRE | '+ws.name,len(HEADERS)-1)
         ws.merge_range(1,0,1,len(HEADERS)-1,'Fuente: SolaX Developer · Datos reportados; sin interpolación. Fechas UTC y zona '+TZ_LABEL,sub)
         tab(ws,HEADERS);ws.freeze_panes(4,1);ws.autofilter(3,0,3+len(rr),len(HEADERS)-1)
-        ws.set_column(0,0,15);ws.set_column(1,3,24);ws.set_column(4,5,20,num);ws.set_column(6,6,19);ws.set_column(7,7,18,num);ws.set_column(8,8,20);ws.set_column(9,len(HEADERS)-1,17,num)
+        ws.set_column(0,0,15);ws.set_column(1,3,24);ws.set_column(4,5,20,num);ws.set_column(6,6,19);ws.set_column(7,7,18,num);ws.set_column(8,8,20);ws.set_column(9,len(HEADERS)-3,17,num);ws.set_column(len(HEADERS)-2,len(HEADERS)-1,30)
         for i,r in enumerate(rr,4):
             ws.write(i,0,r['equipo']);ws.write_datetime(i,1,dt(r['ms']),dformat);ws.write_datetime(i,2,dt(r['ms'],TZ),dformat)
             ws.write(i,3,r.get('local'));ws.write(i,4,r['inverterTemperature'],num);ws.write(i,5,temp(r),num)
             state='no verificable' if zero_unverified(r) else 'sin dato' if temp(r) is None else 'reportada'
             ws.write(i,6,state);ws.write(i,7,r['potencia_kw'],num);ws.write(i,8,r.get('origen_potencia'))
             for j,k in enumerate(EXTRA,9):ws.write(i,j,r[k],num)
+            ws.write(i,len(HEADERS)-2,r.get('data_time_original'));ws.write(i,len(HEADERS)-1,r.get('origen_hora','utc_legacy'))
         if rr:ws.conditional_format(4,6,3+len(rr),6,{'type':'text','criteria':'containing','value':'no verificable','format':warning})
     dataset(data,rows)
     for label in LABELS:dataset(sheets[label],groups[label])
@@ -95,9 +96,10 @@ def _build(snap,days):
     for i,label in enumerate(LABELS,4):
         rr=groups[label];quality.write_row(i,0,[label,expected,len(rr)]);quality.write(i,3,len(rr)/expected,pct);quality.write_row(i,4,[sum(zero_unverified(r) for r in rr),sum(r['inverterTemperature'] is None for r in rr),sum(temp(r) is not None for r in rr)])
     quality.write(8,0,'Validación de consulta',label_fmt)
-    for i,(k,desc) in enumerate([('sin_fecha','Registros sin fecha válida'),('fuera_intervalo','Registros fuera de intervalo'),('duplicados_conflictivos','Duplicados conflictivos')],10):
+    for i,(k,desc) in enumerate([('sin_fecha','Registros sin fecha válida'),('fuera_intervalo','Registros fuera de intervalo'),('duplicados_conflictivos','Duplicados conflictivos'),('horas_corregidas','Horas ajustadas a fecha local'),('horas_sin_local','Registros sin fecha local'),('horas_no_verificables','Hora inconsistente descartada')],10):
         quality.merge_range(i,0,i,2,desc);quality.write(i,3,snap.get('counters',{}).get(k))
-    quality.merge_range('A16:I17','Las muestras faltantes no se completan. Un cero térmico se considera no verificable únicamente bajo el criterio eléctrico del portal. La cobertura nominal puede exceder 100% por muestreo en ambos extremos.',sub)
+    quality.merge_range('A18:I19','Horario validado con fecha local SolaX; conservar las fechas originales en DATA.' if 'horas_corregidas' in snap.get('counters',{}) else 'Respaldo anterior: sin validación comparativa de fechas SolaX; el horario puede contener desfases.',sub)
+    quality.merge_range('A20:I21','Las muestras faltantes no se completan. Un cero térmico se considera no verificable únicamente bajo el criterio eléctrico del portal. La cobertura nominal puede exceder 100% por muestreo en ambos extremos.',sub)
     top(graph,'EVOLUCIÓN TÉRMICA Y ELÉCTRICA | UTC',11);graph.set_column('A:L',12)
     graph.merge_range('A2:L2','Puntos reportados, sin unir faltantes ni interpolar. Correlación: solo pares válidos con generación positiva.',sub)
     for k,(name,col,axis) in enumerate([('Temperatura reportada',4,'Temperatura (°C)'),('Potencia activa',7,'Potencia (kW)')]):

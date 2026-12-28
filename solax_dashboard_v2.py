@@ -3,7 +3,7 @@ import html
 import json
 from pathlib import Path
 
-from solax_historico_store_v52 import RANGES, zero_unverified
+from solax_historico_store_v52 import RANGES, zero_unverified, COUNTERS
 from solax_report_v52 import LABELS, TZ, TZ_LABEL, localtime
 
 # Exclusivamente campos ya presentes en el CSV histórico. Sin SN, tokens ni respuestas API.
@@ -12,7 +12,6 @@ CHART_FIELDS = ('inverterTemperature', 'potencia_kw',
                 'acCurrent1', 'acCurrent2', 'acCurrent3',
                 'gridFrequency', 'acFrequency1', 'acFrequency2', 'acFrequency3',
                 'totalPowerFactor')
-COUNTERS = ('sin_fecha', 'fuera_intervalo', 'duplicados_conflictivos')
 
 
 def dashboard_html(snapshot, days):
@@ -36,9 +35,10 @@ def dashboard_html(snapshot, days):
         raise ValueError('Script inline invalido')
     period = '24 h' if days == 1 else f'{days} días'
     window = f"{localtime(data['start'])} — {localtime(data['end'])} · {TZ_LABEL} · {interval} min"
+    timing = ('Validación horaria: fecha local contrastada con UTC.' if 'horas_corregidas' in snapshot.get('counters',{}) else 'Advertencia: respaldo anterior sin validación horaria; puede contener desfases.')
     # No se usa format sobre JS/CSS; los reemplazos son valores controlados.
     replacements = {'@@DAYS@@': str(days), '@@PERIOD@@': period,
-                    '@@WINDOW@@': html.escape(window), '@@DATA@@': payload, '@@JS@@': script}
+                    '@@WINDOW@@': html.escape(window), '@@TIMING@@': html.escape(timing), '@@DATA@@': payload, '@@JS@@': script}
     doc = TEMPLATE
     for key, value in replacements.items():
         doc = doc.replace(key, value)
@@ -146,7 +146,7 @@ main{max-width:1760px}
 @media screen and (max-width:900px){#chart-layout,label[for="chart-layout"]{display:none}}
 @media print{.mobile-only{display:none!important}}
 </style></head><body><main>
-<header><div class="head"><div><div class="brand">PECKET ENERGY · DIAGNÓSTICO PFV</div><h1>Lo Aguirre <span style="color:#a4cbdc">/</span> Histórico térmico y eléctrico</h1><p class="sub">@@WINDOW@@ · SolaX Developer</p><span class="status">Último respaldo completo de @@PERIOD@@ · no es telemetría en vivo</span></div><div class="actions"><a href="@@DAYS@@.html">Informe clásico</a><a href="@@DAYS@@.csv">CSV completo</a><a href="@@DAYS@@.xlsx">Excel completo</a><button id="print-pdf" class="primary">Guardar PDF</button></div></div>
+<header><div class="head"><div><div class="brand">PECKET ENERGY · DIAGNÓSTICO PFV</div><h1>Lo Aguirre <span style="color:#a4cbdc">/</span> Histórico térmico y eléctrico</h1><p class="sub">@@WINDOW@@ · SolaX Developer</p><p class="sub">@@TIMING@@</p><span class="status">Último respaldo completo de @@PERIOD@@ · no es telemetría en vivo</span></div><div class="actions"><a href="@@DAYS@@.html">Informe clásico</a><a href="@@DAYS@@.csv">CSV completo</a><a href="@@DAYS@@.xlsx">Excel completo</a><button id="print-pdf" class="primary">Guardar PDF</button></div></div>
 <nav class="nav" aria-label="Secciones"><a href="#resumen">Resumen</a><a href="#tendencias">Tendencias</a><a href="#correlaciones">Correlaciones</a><a href="#calidad">Calidad de datos</a></nav><p class="print-note screen-only">PDF: informe completo con los filtros y zoom temporales aplicados, en formato de impresión. CSV y Excel: respaldo íntegro.</p></header>
 <noscript>Activa JavaScript para explorar los gráficos. El informe clásico y las descargas siguen disponibles.</noscript>
 <section class="panel" aria-labelledby="filtertitle"><div class="panel-head"><div><h2 id="filtertitle">Explorar el respaldo</h2><p class="sub">El zoom visual cambia el tamaño de los gráficos sin alterar el período. Los filtros de fecha y los zoom temporales actúan sobre los datos.</p></div><button id="reset">Restablecer filtros</button></div>
