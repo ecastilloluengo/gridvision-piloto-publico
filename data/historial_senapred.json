@@ -10,56 +10,148 @@
     "Pulelfu"
   ],
   "cobertura": {
+    "2026-08-10": {
+      "consultas": 2,
+      "primera": "2026-08-10T02:40:29.825998-04:00",
+      "ultima": "2026-08-10T12:12:55.245214-04:00",
+      "maxBrechaMin": 572
+    },
+    "2026-12-17": {
+      "consultas": 4,
+      "primera": "2026-12-17T10:33:11.740177-03:00",
+      "ultima": "2026-12-17T22:42:35.892593-03:00",
+      "maxBrechaMin": 304
+    },
+    "2026-12-18": {
+      "consultas": 5,
+      "primera": "2026-12-18T04:20:50.761087-03:00",
+      "ultima": "2026-12-18T22:37:57.409832-03:00",
+      "maxBrechaMin": 405
+    },
+    "2026-12-19": {
+      "consultas": 6,
+      "primera": "2026-12-19T04:02:30.208555-03:00",
+      "ultima": "2026-12-19T23:18:26.798700-03:00",
+      "maxBrechaMin": 364
+    },
+    "2026-12-20": {
+      "consultas": 5,
+      "primera": "2026-12-20T05:25:35.566708-03:00",
+      "ultima": "2026-12-20T22:21:52.709105-03:00",
+      "maxBrechaMin": 381
+    },
     "2026-12-21": {
-      "consultas": 1,
-      "primera": "2026-12-21T20:39:24.843502-03:00",
+      "consultas": 3,
+      "primera": "2026-12-21T04:26:30.981733-03:00",
       "ultima": "2026-12-21T20:39:24.843502-03:00",
-      "maxBrechaMin": 0
+      "maxBrechaMin": 582
     },
     "2026-12-22": {
-      "consultas": 1,
-      "primera": "2026-12-22T20:53:26.625863-03:00",
+      "consultas": 4,
+      "primera": "2026-12-22T01:23:12.095548-03:00",
       "ultima": "2026-12-22T20:53:26.625863-03:00",
-      "maxBrechaMin": 0
+      "maxBrechaMin": 456
     },
     "2026-12-23": {
-      "consultas": 1,
-      "primera": "2026-12-23T20:46:54.540952-03:00",
+      "consultas": 4,
+      "primera": "2026-12-23T02:49:15.124948-03:00",
       "ultima": "2026-12-23T20:46:54.540952-03:00",
-      "maxBrechaMin": 0
+      "maxBrechaMin": 416
     },
     "2026-12-24": {
-      "consultas": 1,
-      "primera": "2026-12-24T23:39:08.764335-03:00",
+      "consultas": 5,
+      "primera": "2026-12-24T00:44:37.903637-03:00",
       "ultima": "2026-12-24T23:39:08.764335-03:00",
-      "maxBrechaMin": 0
+      "maxBrechaMin": 434
     },
     "2026-12-25": {
-      "consultas": 1,
-      "primera": "2026-12-25T22:51:08.142818-03:00",
+      "consultas": 4,
+      "primera": "2026-12-25T06:34:17.420841-03:00",
       "ultima": "2026-12-25T22:51:08.142818-03:00",
-      "maxBrechaMin": 0
+      "maxBrechaMin": 435
     },
     "2026-12-26": {
-      "consultas": 1,
-      "primera": "2026-12-26T23:35:28.268257-03:00",
+      "consultas": 17,
+      "primera": "2026-12-26T04:52:40.083181-03:00",
       "ultima": "2026-12-26T23:35:28.268257-03:00",
-      "maxBrechaMin": 0
+      "maxBrechaMin": 398
     },
     "2026-12-27": {
-      "consultas": 1,
-      "primera": "2026-12-27T23:41:12.776344-03:00",
+      "consultas": 36,
+      "primera": "2026-12-27T00:11:21.505432-03:00",
       "ultima": "2026-12-27T23:41:12.776344-03:00",
-      "maxBrechaMin": 0
+      "maxBrechaMin": 59
     },
     "2026-12-28": {
-      "consultas": 1,
-      "primera": "2026-12-28T10:31:13.841407-03:00",
+      "consultas": 16,
+      "primera": "2026-12-28T00:21:38.058221-03:00",
       "ultima": "2026-12-28T10:31:13.841407-03:00",
-      "maxBrechaMin": 0
+      "maxBrechaMin": 49
     }
   },
   "eventos": {
+    "ee7366f0a45a3686ab12b1df": {
+      "inicio": "2026-07-17",
+      "region": "Región de los Lagos",
+      "regionClave": "region de los lagos",
+      "enlaces": [
+        "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-heladas-2026-07-17-19-22-59"
+      ],
+      "publicaciones": {
+        "5ea7f963eebbf1eba77c857e": {
+          "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Los Lagos por evento meteorológico",
+          "fecha": "2026-08-08T15:31:00-04:00",
+          "nivel": "ATP",
+          "estado": "VIGENTE",
+          "riesgo": "Evento meteorológico",
+          "riesgoClave": "evento meteorologico",
+          "activos": [
+            "Capullo",
+            "Pulelfu"
+          ],
+          "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-heladas-2026-07-17-19-22-59",
+          "primeraObservacion": "2026-08-10T02:40:29.825998-04:00",
+          "ultimaObservacion": "2026-08-10T12:12:55.245214-04:00"
+        }
+      },
+      "dias": {
+        "2026-08-10": {
+          "Capullo": "ATP",
+          "Pulelfu": "ATP"
+        }
+      }
+    },
+    "3be8c8eaec530b91a1ac2757": {
+      "inicio": "2026-12-07",
+      "region": "Región de Magallanes y de la Antártica Chilena",
+      "regionClave": "region de magallanes y de la antartica chilena",
+      "enlaces": [
+        "se-declara-alerta-temprana-preventiva-para-la-provincia-de-ultima-esperanza-por-tormentas-electricas-2026-12-07-11-25-34"
+      ],
+      "publicaciones": {
+        "b4beb774d617999c8011e58e": {
+          "titulo": "Se modifica Alerta Temprana Preventiva para la provincia de Última Esperanza y comunas de Punta Arenas y Río Verde por evento meteorológico",
+          "fecha": "2026-12-15T20:09:00-03:00",
+          "nivel": "ATP",
+          "estado": "VIGENTE_ACTUALIZADA",
+          "riesgo": "Evento meteorológico",
+          "riesgoClave": "evento meteorologico",
+          "activos": [
+            "PECN",
+            "PEVP"
+          ],
+          "url": "se-declara-alerta-temprana-preventiva-para-la-provincia-de-ultima-esperanza-por-tormentas-electricas-2026-12-07-11-25-34",
+          "primeraObservacion": "2026-12-17T10:33:11.740177-03:00",
+          "ultimaObservacion": "2026-12-17T10:33:11.740177-03:00"
+        }
+      },
+      "dias": {
+        "2026-12-17": {
+          "PECN": "ATP",
+          "PEVP": "ATP"
+        }
+      }
+    },
     "59adff41f8c140881ba231b1": {
       "inicio": "2026-12-16",
       "region": "Región de los Lagos",
@@ -68,6 +160,111 @@
         "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-evento-meteorologico-2026-12-16-15-38-18"
       ],
       "publicaciones": {
+        "577cbb706bfdb059b4de181c": {
+          "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Los Lagos por evento meteorológico",
+          "fecha": "2026-12-16T18:12:22.222200-03:00",
+          "nivel": "ATP",
+          "estado": "VIGENTE",
+          "riesgo": "Evento meteorológico",
+          "riesgoClave": "evento meteorologico",
+          "activos": [
+            "Capullo",
+            "Pulelfu"
+          ],
+          "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-evento-meteorologico-2026-12-16-15-38-18",
+          "primeraObservacion": "2026-12-17T10:33:11.740177-03:00",
+          "ultimaObservacion": "2026-12-17T10:33:11.740177-03:00"
+        },
+        "096163a118a1f213ce663e60": {
+          "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Los Lagos por evento meteorológico",
+          "fecha": "2026-12-17T15:01:52.525200-03:00",
+          "nivel": "ATP",
+          "estado": "VIGENTE",
+          "riesgo": "Evento meteorológico",
+          "riesgoClave": "evento meteorologico",
+          "activos": [
+            "Capullo",
+            "Pulelfu"
+          ],
+          "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-evento-meteorologico-2026-12-16-15-38-18",
+          "primeraObservacion": "2026-12-17T15:37:23.396520-03:00",
+          "ultimaObservacion": "2026-12-17T15:37:23.396520-03:00"
+        },
+        "8fc70e4849163f70ccfe3006": {
+          "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Los Lagos por evento meteorológico",
+          "fecha": "2026-12-17T18:43:23.232300-03:00",
+          "nivel": "ATP",
+          "estado": "VIGENTE",
+          "riesgo": "Evento meteorológico",
+          "riesgoClave": "evento meteorologico",
+          "activos": [
+            "Capullo",
+            "Pulelfu"
+          ],
+          "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-evento-meteorologico-2026-12-16-15-38-18",
+          "primeraObservacion": "2026-12-17T19:28:16.092254-03:00",
+          "ultimaObservacion": "2026-12-18T11:06:35.476814-03:00"
+        },
+        "42dc1bf24947c782ba7630a1": {
+          "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Los Lagos por evento meteorológico",
+          "fecha": "2026-12-18T14:52:01.011000-03:00",
+          "nivel": "ATP",
+          "estado": "VIGENTE",
+          "riesgo": "Evento meteorológico",
+          "riesgoClave": "evento meteorologico",
+          "activos": [
+            "Capullo",
+            "Pulelfu"
+          ],
+          "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-evento-meteorologico-2026-12-16-15-38-18",
+          "primeraObservacion": "2026-12-18T15:50:21.901486-03:00",
+          "ultimaObservacion": "2026-12-19T10:06:56.148418-03:00"
+        },
+        "790735849a880a24149d529f": {
+          "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Los Lagos por evento meteorológico",
+          "fecha": "2026-12-19T11:59:00-03:00",
+          "nivel": "ATP",
+          "estado": "VIGENTE",
+          "riesgo": "Evento meteorológico",
+          "riesgoClave": "evento meteorologico",
+          "activos": [
+            "Capullo",
+            "Pulelfu"
+          ],
+          "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-evento-meteorologico-2026-12-16-15-38-18",
+          "primeraObservacion": "2026-12-19T14:35:42.900943-03:00",
+          "ultimaObservacion": "2026-12-20T11:47:13.391996-03:00"
+        },
+        "ae4089bfe66743bbdbb2a8e5": {
+          "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Los Lagos por evento meteorológico",
+          "fecha": "2026-12-20T14:47:00-03:00",
+          "nivel": "ATP",
+          "estado": "VIGENTE",
+          "riesgo": "Evento meteorológico",
+          "riesgoClave": "evento meteorologico",
+          "activos": [
+            "Capullo",
+            "Pulelfu"
+          ],
+          "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-evento-meteorologico-2026-12-16-15-38-18",
+          "primeraObservacion": "2026-12-20T15:55:01.484287-03:00",
+          "ultimaObservacion": "2026-12-21T04:26:30.981733-03:00"
+        },
+        "a94fc18180d9dc2116853aa3": {
+          "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Los Lagos por evento meteorológico",
+          "fecha": "2026-12-21T09:05:00-03:00",
+          "nivel": "ATP",
+          "estado": "VIGENTE",
+          "riesgo": "Evento meteorológico",
+          "riesgoClave": "evento meteorologico",
+          "activos": [
+            "Capullo",
+            "Pulelfu"
+          ],
+          "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-evento-meteorologico-2026-12-16-15-38-18",
+          "primeraObservacion": "2026-12-21T14:09:00.749621-03:00",
+          "ultimaObservacion": "2026-12-21T14:09:00.749621-03:00"
+        },
         "64042c5fc6558d2529e02b43": {
           "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Los Lagos por evento meteorológico",
           "fecha": "2026-12-21T16:07:00-03:00",
@@ -81,7 +278,7 @@
           ],
           "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-evento-meteorologico-2026-12-16-15-38-18",
           "primeraObservacion": "2026-12-21T20:39:24.843502-03:00",
-          "ultimaObservacion": "2026-12-21T20:39:24.843502-03:00"
+          "ultimaObservacion": "2026-12-22T01:23:12.095548-03:00"
         },
         "6f353920f88cb388c7453c89": {
           "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Los Lagos por evento meteorológico",
@@ -95,8 +292,23 @@
             "Pulelfu"
           ],
           "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-evento-meteorologico-2026-12-16-15-38-18",
-          "primeraObservacion": "2026-12-22T20:53:26.625863-03:00",
-          "ultimaObservacion": "2026-12-22T20:53:26.625863-03:00"
+          "primeraObservacion": "2026-12-22T09:00:07.586181-03:00",
+          "ultimaObservacion": "2026-12-23T09:45:21.910291-03:00"
+        },
+        "d1a1624ea1372f787f9109ab": {
+          "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Los Lagos por evento meteorológico",
+          "fecha": "2026-12-23T13:15:43.434300-03:00",
+          "nivel": "ATP",
+          "estado": "VIGENTE",
+          "riesgo": "Evento meteorológico",
+          "riesgoClave": "evento meteorologico",
+          "activos": [
+            "Capullo",
+            "Pulelfu"
+          ],
+          "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-evento-meteorologico-2026-12-16-15-38-18",
+          "primeraObservacion": "2026-12-23T16:21:52.132738-03:00",
+          "ultimaObservacion": "2026-12-23T16:21:52.132738-03:00"
         },
         "c28a7fa08bf1bb29aa9934b0": {
           "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Los Lagos por evento meteorológico",
@@ -111,7 +323,22 @@
           ],
           "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-evento-meteorologico-2026-12-16-15-38-18",
           "primeraObservacion": "2026-12-23T20:46:54.540952-03:00",
-          "ultimaObservacion": "2026-12-23T20:46:54.540952-03:00"
+          "ultimaObservacion": "2026-12-24T07:58:41.927832-03:00"
+        },
+        "49f602417712cf95cdf1ac9e": {
+          "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Los Lagos por evento meteorológico",
+          "fecha": "2026-12-24T08:54:30.303000-03:00",
+          "nivel": "ATP",
+          "estado": "VIGENTE",
+          "riesgo": "Evento meteorológico",
+          "riesgoClave": "evento meteorologico",
+          "activos": [
+            "Capullo",
+            "Pulelfu"
+          ],
+          "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-evento-meteorologico-2026-12-16-15-38-18",
+          "primeraObservacion": "2026-12-24T14:39:34.797956-03:00",
+          "ultimaObservacion": "2026-12-24T14:39:34.797956-03:00"
         },
         "eb071336402fb69eeb31681c": {
           "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Los Lagos por evento meteorológico",
@@ -125,8 +352,8 @@
             "Pulelfu"
           ],
           "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-evento-meteorologico-2026-12-16-15-38-18",
-          "primeraObservacion": "2026-12-24T23:39:08.764335-03:00",
-          "ultimaObservacion": "2026-12-24T23:39:08.764335-03:00"
+          "primeraObservacion": "2026-12-24T19:14:07.532425-03:00",
+          "ultimaObservacion": "2026-12-25T06:34:17.420841-03:00"
         },
         "586fc6f8770da1be75af34ca": {
           "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Los Lagos por evento meteorológico",
@@ -140,11 +367,27 @@
             "Pulelfu"
           ],
           "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-evento-meteorologico-2026-12-16-15-38-18",
-          "primeraObservacion": "2026-12-25T22:51:08.142818-03:00",
-          "ultimaObservacion": "2026-12-25T22:51:08.142818-03:00"
+          "primeraObservacion": "2026-12-25T13:49:19.121038-03:00",
+          "ultimaObservacion": "2026-12-26T04:52:40.083181-03:00"
         }
       },
       "dias": {
+        "2026-12-17": {
+          "Capullo": "ATP",
+          "Pulelfu": "ATP"
+        },
+        "2026-12-18": {
+          "Capullo": "ATP",
+          "Pulelfu": "ATP"
+        },
+        "2026-12-19": {
+          "Capullo": "ATP",
+          "Pulelfu": "ATP"
+        },
+        "2026-12-20": {
+          "Capullo": "ATP",
+          "Pulelfu": "ATP"
+        },
         "2026-12-21": {
           "Capullo": "ATP",
           "Pulelfu": "ATP"
@@ -164,6 +407,76 @@
         "2026-12-25": {
           "Capullo": "ATP",
           "Pulelfu": "ATP"
+        },
+        "2026-12-26": {
+          "Capullo": "ATP",
+          "Pulelfu": "ATP"
+        }
+      }
+    },
+    "e6967ac759407d3a9e68c92b": {
+      "inicio": "2026-12-17",
+      "region": "Región de Magallanes y de la Antártica Chilena",
+      "regionClave": "region de magallanes y de la antartica chilena",
+      "enlaces": [
+        "se-declara-alerta-temprana-preventiva-para-la-provincia-de-ultima-esperanza-por-tormentas-electricas-2026-12-17-17-38-21"
+      ],
+      "publicaciones": {
+        "440ef6e8945eaca6a5ddf376": {
+          "titulo": "Se modifica cobertura Alerta Temprana Preventiva para las provincias de Magallanes, Tierra del Fuego y Última Esperanza por tormentas eléctricas",
+          "fecha": "2026-12-18T14:30:00-03:00",
+          "nivel": "ATP",
+          "estado": "VIGENTE_ACTUALIZADA",
+          "riesgo": "Tormentas eléctricas",
+          "riesgoClave": "tormentas electricas",
+          "activos": [
+            "PECN",
+            "PEVP"
+          ],
+          "url": "se-declara-alerta-temprana-preventiva-para-la-provincia-de-ultima-esperanza-por-tormentas-electricas-2026-12-17-17-38-21",
+          "primeraObservacion": "2026-12-18T15:50:21.901486-03:00",
+          "ultimaObservacion": "2026-12-19T23:18:26.798700-03:00"
+        }
+      },
+      "dias": {
+        "2026-12-18": {
+          "PECN": "ATP",
+          "PEVP": "ATP"
+        },
+        "2026-12-19": {
+          "PECN": "ATP",
+          "PEVP": "ATP"
+        }
+      }
+    },
+    "1fb6e990776599018232f67a": {
+      "inicio": "2026-12-22",
+      "region": "Región de Magallanes y de la Antártica Chilena",
+      "regionClave": "region de magallanes y de la antartica chilena",
+      "enlaces": [
+        "se-declara-alerta-temprana-preventiva-para-la-comuna-de-punta-arenas-por-precipitaciones-2026-12-22-23-53-31"
+      ],
+      "publicaciones": {
+        "513cfe1846b071cfdef22873": {
+          "titulo": "Se declara Alerta Temprana Preventiva para la comuna de Punta Arenas por precipitaciones",
+          "fecha": "2026-12-22T23:52:04.044000-03:00",
+          "nivel": "ATP",
+          "estado": "VIGENTE",
+          "riesgo": "Precipitaciones - Sistema frontal",
+          "riesgoClave": "precipitaciones - sistema frontal",
+          "activos": [
+            "PECN",
+            "PEVP"
+          ],
+          "url": "se-declara-alerta-temprana-preventiva-para-la-comuna-de-punta-arenas-por-precipitaciones-2026-12-22-23-53-31",
+          "primeraObservacion": "2026-12-23T02:49:15.124948-03:00",
+          "ultimaObservacion": "2026-12-23T09:45:21.910291-03:00"
+        }
+      },
+      "dias": {
+        "2026-12-23": {
+          "PECN": "ATP",
+          "PEVP": "ATP"
         }
       }
     },
@@ -188,8 +501,8 @@
             "PEVP"
           ],
           "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-magallanes-y-de-la-antartica-chilena-por-tormentas-electricas-2026-12-23-13-42-07",
-          "primeraObservacion": "2026-12-23T20:46:54.540952-03:00",
-          "ultimaObservacion": "2026-12-23T20:46:54.540952-03:00"
+          "primeraObservacion": "2026-12-23T16:21:52.132738-03:00",
+          "ultimaObservacion": "2026-12-24T14:39:34.797956-03:00"
         },
         "a739061fe0d6aae1a27859ed": {
           "titulo": "Se modifica evento de Alerta Temprana Preventiva para la Región de Magallanes y de la Antártica Chilena por evento meteorológico",
@@ -203,8 +516,8 @@
             "PEVP"
           ],
           "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-magallanes-y-de-la-antartica-chilena-por-tormentas-electricas-2026-12-23-13-42-07",
-          "primeraObservacion": "2026-12-24T23:39:08.764335-03:00",
-          "ultimaObservacion": "2026-12-24T23:39:08.764335-03:00"
+          "primeraObservacion": "2026-12-24T19:14:07.532425-03:00",
+          "ultimaObservacion": "2026-12-25T13:49:19.121038-03:00"
         },
         "9d95fe6eec49060287a96778": {
           "titulo": "Monitoreo Alerta Temprana Preventiva para la región de Magallanes y de la Antártica Chilena por evento meteorológico",
@@ -218,7 +531,7 @@
             "PEVP"
           ],
           "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-magallanes-y-de-la-antartica-chilena-por-tormentas-electricas-2026-12-23-13-42-07",
-          "primeraObservacion": "2026-12-25T22:51:08.142818-03:00",
+          "primeraObservacion": "2026-12-25T18:41:06.528334-03:00",
           "ultimaObservacion": "2026-12-28T10:31:13.841407-03:00"
         },
         "24d79314a59f2334cd6d9d67": {
@@ -233,8 +546,23 @@
             "PEVP"
           ],
           "url": "monitoreo-alerta-temprana-preventiva-para-la-region-de-magallanes-y-de-la-antartica-chilena-por-evento-meteorologico-2026-12-26-16-32-01",
-          "primeraObservacion": "2026-12-26T23:35:28.268257-03:00",
-          "ultimaObservacion": "2026-12-26T23:35:28.268257-03:00"
+          "primeraObservacion": "2026-12-26T16:41:04.414654-03:00",
+          "ultimaObservacion": "2026-12-27T13:21:21.646622-03:00"
+        },
+        "ff0aa358096f3a123e74d3ed": {
+          "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Magallanes por evento meteorológico",
+          "fecha": "2026-12-27T14:10:00-03:00",
+          "nivel": "ATP",
+          "estado": "VIGENTE",
+          "riesgo": "Evento meteorológico",
+          "riesgoClave": "evento meteorologico",
+          "activos": [
+            "PECN",
+            "PEVP"
+          ],
+          "url": "monitoreo-alerta-temprana-preventiva-para-la-region-de-magallanes-y-de-la-antartica-chilena-por-evento-meteorologico-2026-12-26-16-32-01",
+          "primeraObservacion": "2026-12-27T14:20:51.088212-03:00",
+          "ultimaObservacion": "2026-12-27T18:31:16.647483-03:00"
         },
         "62f7c7e119f9a4c51e56078e": {
           "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Magallanes por evento meteorológico",
@@ -248,7 +576,7 @@
             "PEVP"
           ],
           "url": "monitoreo-alerta-temprana-preventiva-para-la-region-de-magallanes-y-de-la-antartica-chilena-por-evento-meteorologico-2026-12-26-16-32-01",
-          "primeraObservacion": "2026-12-27T23:41:12.776344-03:00",
+          "primeraObservacion": "2026-12-27T19:10:49.475601-03:00",
           "ultimaObservacion": "2026-12-28T10:31:13.841407-03:00"
         }
       },
@@ -280,7 +608,7 @@
       }
     }
   },
-  "ultimoCommit": null,
+  "ultimoCommit": "d49d0fa8741ae47d3bf58a16f323f57fc08ea1f2",
   "ultimaConsulta": "2026-12-28T10:31:13.841407-03:00",
   "omitidas": 0
 }
