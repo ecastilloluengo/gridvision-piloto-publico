@@ -3,26 +3,8 @@
   'use strict';
   const ID = 'gv-solax-v7-potencias';
   const URL_SOLAX = 'https://global.solaxcloud.com/user-center/';
-  const UMBRAL_MS = 10 * 60 * 1000;
-  let ultimaLectura = Array.isArray(window.__gvSolaxLoAguirreSnapshot)
-    ? window.__gvSolaxLoAguirreSnapshot : [];
-
-  function horaYVigencia(equipo) {
-    const fecha = equipo && equipo.ultimo_dato
-      ? new Date(String(equipo.ultimo_dato).replace(' ', 'T')) : null;
-    if (!fecha || !Number.isFinite(fecha.getTime())) return { vigente: false, mensaje: 'Sin fecha verificable' };
-    const edad = Date.now() - fecha.getTime();
-    const vigente = edad >= -120000 && edad <= UMBRAL_MS;
-    const minutos = Math.max(0, Math.floor(edad / 60000));
-    const antiguedad = minutos < 60 ? `hace ${minutos} min` : `hace ${Math.floor(minutos / 60)} h ${minutos % 60} min`;
-    return { vigente, mensaje: `${String(equipo.ultimo_dato)} · ${antiguedad}` };
-  }
-  function kw(equipo) {
-    if (!equipo || equipo.nivel === 'sin_datos' || equipo.potencia_ac == null || String(equipo.potencia_ac).trim() === '') return null;
-    const vatios = Number(equipo.potencia_ac);
-    return Number.isFinite(vatios) ? vatios / 1000 : null;
-  }
-  const formato = v => v.toLocaleString('es-CL', {minimumFractionDigits: 1, maximumFractionDigits: 2}) + ' kW';
+  // Sin caché ni cálculo propios: leer el registro ya aplicado a la tarjeta.
+  const formato = valor => window.GVSolaxEstado.formato(valor);
 
   function crear() {
     const dlg = document.getElementById('gv-solax-v5-dialogo');
@@ -42,11 +24,10 @@
     const destino = crear();
     if (!destino) return;
     destino.replaceChildren();
-    const equipos = ultimaLectura;
-    const datos = equipos.map(e => ({...e, control: horaYVigencia(e), potencia: kw(e)}));
-    const completos = equipos.length === 3 && datos.every(e => e.control.vigente && e.potencia !== null);
-    const suma = datos.filter(e => e.control.vigente && e.potencia !== null).reduce((acc, e) => acc + e.potencia, 0);
-    const validos = datos.filter(e => e.control.vigente && e.potencia !== null).length;
+    const modelo = window.__gvSolaxLoAguirreEstado;
+    const datos = modelo?.filas ?? [];
+    const validos = modelo?.conTelemetria ?? 0;
+    const completos = validos === 3;
 
     const titulo = document.createElement('div');
     titulo.className = 'gv-solax-v7-head';
@@ -54,14 +35,16 @@
     const etiqueta = document.createElement('span');
     etiqueta.textContent = completos ? 'POTENCIA INSTANTÁNEA TOTAL' : 'POTENCIA INSTANTÁNEA REPORTADA';
     const valor = document.createElement('strong');
-    valor.textContent = validos > 0 ? formato(suma) : 'No verificable';
+    valor.textContent = modelo?.potenciaTexto ?? 'No verificable';
     const nota = document.createElement('small');
     nota.textContent = completos
       ? 'Suma de los 3 inversores · lecturas vigentes'
       : validos > 0
         ? `Lectura parcial · ${validos}/3 inversores con potencia vigente. Total no confirmado.`
         : 'Sin potencia vigente de los inversores. Total no verificable.';
-    bloque.append(etiqueta, valor, nota);
+    const fecha = document.createElement('small');
+    fecha.textContent = modelo?.textoLectura ?? 'Sin lectura eléctrica vigente';
+    bloque.append(etiqueta, valor, nota, fecha);
     const enlace = document.createElement('a');
     enlace.textContent = 'Abrir SolaX Cloud';
     enlace.href = URL_SOLAX;
@@ -76,7 +59,7 @@
     const filas = document.querySelectorAll('#gv-solax-v5-filas .gv-solax-v5-fila');
     filas.forEach((fila, i) => {
       const e = datos[i];
-      if (!e) return;
+
       let marcador = fila.querySelector('.gv-solax-v7-kw');
       if (!marcador) {
         marcador = document.createElement('strong');
@@ -84,16 +67,14 @@
         const contenedor = fila.querySelector('.gv-solax-v5-estados') || fila;
         contenedor.appendChild(marcador);
       }
-      marcador.textContent = e.control.vigente && e.potencia !== null
-        ? formato(e.potencia) : 'Potencia no verificable';
-      marcador.title = e.control.mensaje;
+      marcador.textContent = e?.potenciaKw != null
+        ? formato(e.potenciaKw) : 'Potencia no verificable';
+      marcador.title = e?.ultimo_dato ?? 'Sin fecha verificable';
     });
   }
   function preparar() { if (document.getElementById('gv-solax-v5-dialogo')) renderizar(); }
-  window.addEventListener('gv:solax:lo-aguirre-actualizado', e => {
-    ultimaLectura = Array.isArray(e.detail) ? e.detail : [];
-    queueMicrotask(preparar);
-  });
+  window.addEventListener('gv:solax:lo-aguirre-actualizado', preparar);
+  preparar();
   document.addEventListener('click', e => {
     if (e.target.closest('.gv-solax-v5-abrir')) queueMicrotask(preparar);
   }, true);
