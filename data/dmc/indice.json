@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-28 15:28",
+  "catalogoActualizadoEn": "2026-12-28 22:56",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-29T01:50:27+00:00",
+  "ultimaConsultaExitosa": "2026-12-29T01:59:08+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "ff7df157dbd09aa6f559ab82de0968f43d4a4368d8332374a12cd3ab88e0620f",
-    "bytes": 915433
+    "sha256": "f79ce75d06517c6dab3912761785cae249a3639f56cda0230202050075ffb4e9",
+    "bytes": 904315
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -165,27 +165,7 @@
       "archivoImpactos": "data/dmc/A723_2026_impactos.json",
       "observacion": "Probabilidad de precipitaciones fuertes en un corto período de tiempo",
       "archivoDocumento": "data/dmc/A723_2026_documento.json"
-    },
-    {
-      "codigo": "A722/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Viento",
-      "titulo": "Viento Normal a Moderado en zonas de la región de Aysén",
-      "desdeTexto": "la mañana del lunes 28 de diciembre del 2026",
-      "hastaTexto": "la noche del lunes 28 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-28",
-      "fechaFinDia": "2026-12-28",
-      "fechaEmision": "2026-12-27T11:36:00-03:00",
-      "regiones": [
-        "Aysén"
-      ],
-      "numeroPoligonos": 2,
-      "archivoGeojson": "data/dmc/A722_2026.geojson",
-      "archivoCobertura": "data/dmc/A722_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A722_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A722_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-28T15:30:37.033259-03:00"
+  "generadoEn": "2026-12-28T22:59:07.833067-03:00"
 }
