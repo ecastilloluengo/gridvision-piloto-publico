@@ -1,16 +1,61 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-29 12:22",
+  "catalogoActualizadoEn": "2026-12-29 14:22",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-29T17:20:29+00:00",
+  "ultimaConsultaExitosa": "2026-12-29T17:30:38+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "7eda0fbf6818f3a166b49d7471e0c62ac0bca8906b75a454e4835f9939c37f0a",
-    "bytes": 803076
+    "sha256": "bdc5cebb34d0349d41f6dda5e104e75cbc2da4a1846b63ea0215f4f6ce1689d1",
+    "bytes": 1002983
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
+    {
+      "codigo": "A726/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Altas Temperaturas en zonas desde la región de La Araucanía a la región de Aysén",
+      "desdeTexto": "la madrugada del sábado 02 de enero del 2027",
+      "hastaTexto": "la noche del domingo 03 de enero del 2027",
+      "fechaInicioDia": "2027-01-02",
+      "fechaFinDia": "2027-01-03",
+      "fechaEmision": "2026-12-29T14:17:00-03:00",
+      "regiones": [
+        "Aysén",
+        "La Araucanía",
+        "Los Lagos",
+        "Los Ríos"
+      ],
+      "numeroPoligonos": 9,
+      "archivoGeojson": "data/dmc/A726_2026.geojson",
+      "archivoCobertura": "data/dmc/A726_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A726_2026_impactos.json",
+      "observacion": "Este evento también afectará la comuna de Valdivia",
+      "archivoDocumento": "data/dmc/A726_2026_documento.json"
+    },
+    {
+      "codigo": "AA218/2026",
+      "tipo": "Alerta",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Evento de Altas Temperaturas Extremas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
+      "desdeTexto": "la madrugada del viernes 01 de enero del 2027",
+      "hastaTexto": "la noche del viernes 01 de enero del 2027",
+      "fechaInicioDia": "2027-01-01",
+      "fechaFinDia": "2027-01-01",
+      "fechaEmision": "2026-12-29T14:17:00-03:00",
+      "regiones": [
+        "La Araucanía",
+        "Los Lagos",
+        "Los Ríos"
+      ],
+      "numeroPoligonos": 7,
+      "archivoGeojson": "data/dmc/AA218_2026.geojson",
+      "archivoCobertura": "data/dmc/AA218_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/AA218_2026_impactos.json",
+      "observacion": "Este evento también afectará la comuna de Valdivia",
+      "archivoDocumento": "data/dmc/AA218_2026_documento.json"
+    },
     {
       "codigo": "AA217-1/2026",
       "tipo": "Alerta",
@@ -167,5 +212,5 @@
       "archivoDocumento": "data/dmc/A712-4_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-29T12:30:55.831319-03:00"
+  "generadoEn": "2026-12-29T14:30:38.486100-03:00"
 }
