@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-28 22:56",
+  "catalogoActualizadoEn": "2026-12-28 23:58",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-29T02:50:24+00:00",
+  "ultimaConsultaExitosa": "2026-12-29T03:00:53+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "f79ce75d06517c6dab3912761785cae249a3639f56cda0230202050075ffb4e9",
-    "bytes": 904315
+    "sha256": "058e3bfbba40b178c83a3bd076c76159aaac057903a06fbd82dc79d8197a063c",
+    "bytes": 802706
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -145,27 +145,7 @@
       "archivoImpactos": "data/dmc/A712-4_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A712-4_2026_documento.json"
-    },
-    {
-      "codigo": "A723/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en la región de Magallanes",
-      "desdeTexto": "la mañana del lunes 28 de diciembre del 2026",
-      "hastaTexto": "la noche del lunes 28 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-28",
-      "fechaFinDia": "2026-12-28",
-      "fechaEmision": "2026-12-27T17:58:00-03:00",
-      "regiones": [
-        "Magallanes"
-      ],
-      "numeroPoligonos": 2,
-      "archivoGeojson": "data/dmc/A723_2026.geojson",
-      "archivoCobertura": "data/dmc/A723_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A723_2026_impactos.json",
-      "observacion": "Probabilidad de precipitaciones fuertes en un corto período de tiempo",
-      "archivoDocumento": "data/dmc/A723_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-28T22:59:07.833067-03:00"
+  "generadoEn": "2026-12-29T00:00:52.855120-03:00"
 }
