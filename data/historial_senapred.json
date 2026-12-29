@@ -83,9 +83,9 @@
       "maxBrechaMin": 59
     },
     "2026-12-28": {
-      "consultas": 16,
+      "consultas": 31,
       "primera": "2026-12-28T00:21:38.058221-03:00",
-      "ultima": "2026-12-28T10:31:13.841407-03:00",
+      "ultima": "2026-12-28T20:41:29.910365-03:00",
       "maxBrechaMin": 49
     }
   },
@@ -532,7 +532,7 @@
           ],
           "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-magallanes-y-de-la-antartica-chilena-por-tormentas-electricas-2026-12-23-13-42-07",
           "primeraObservacion": "2026-12-25T18:41:06.528334-03:00",
-          "ultimaObservacion": "2026-12-28T10:31:13.841407-03:00"
+          "ultimaObservacion": "2026-12-28T20:41:29.910365-03:00"
         },
         "24d79314a59f2334cd6d9d67": {
           "titulo": "Monitoreo Alerta Temprana Preventiva para la región de Magallanes y de la Antártica Chilena por evento meteorológico",
@@ -577,7 +577,22 @@
           ],
           "url": "monitoreo-alerta-temprana-preventiva-para-la-region-de-magallanes-y-de-la-antartica-chilena-por-evento-meteorologico-2026-12-26-16-32-01",
           "primeraObservacion": "2026-12-27T19:10:49.475601-03:00",
-          "ultimaObservacion": "2026-12-28T10:31:13.841407-03:00"
+          "ultimaObservacion": "2026-12-28T18:41:20.830882-03:00"
+        },
+        "ded748ce1a9a89eee9786bf9": {
+          "titulo": "Monitoreo Alerta Temprana Preventiva para la Región de Magallanes por evento meteorológico",
+          "fecha": "2026-12-28T18:25:00-03:00",
+          "nivel": "ATP",
+          "estado": "VIGENTE",
+          "riesgo": "Evento meteorológico",
+          "riesgoClave": "evento meteorologico",
+          "activos": [
+            "PECN",
+            "PEVP"
+          ],
+          "url": "monitoreo-alerta-temprana-preventiva-para-la-region-de-magallanes-y-de-la-antartica-chilena-por-evento-meteorologico-2026-12-26-16-32-01",
+          "primeraObservacion": "2026-12-28T19:21:36.211982-03:00",
+          "ultimaObservacion": "2026-12-28T20:41:29.910365-03:00"
         }
       },
       "dias": {
@@ -608,7 +623,7 @@
       }
     }
   },
-  "ultimoCommit": "d49d0fa8741ae47d3bf58a16f323f57fc08ea1f2",
-  "ultimaConsulta": "2026-12-28T10:31:13.841407-03:00",
+  "ultimoCommit": "7e23e3c68a978113b9298e9cd3f5d8e3750234c4",
+  "ultimaConsulta": "2026-12-28T20:41:29.910365-03:00",
   "omitidas": 0
 }
