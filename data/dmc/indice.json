@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-29 14:22",
+  "catalogoActualizadoEn": "2026-12-29 17:14",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-29T20:10:25+00:00",
+  "ultimaConsultaExitosa": "2026-12-29T20:20:53+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "bdc5cebb34d0349d41f6dda5e104e75cbc2da4a1846b63ea0215f4f6ce1689d1",
-    "bytes": 1002983
+    "sha256": "6541e2c08045a1a14a4b8ae283391bf7d8f4a35fedbb0ae79931b0ad123326b6",
+    "bytes": 1037715
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -33,6 +33,26 @@
       "archivoImpactos": "data/dmc/A726_2026_impactos.json",
       "observacion": "Este evento también afectará la comuna de Valdivia",
       "archivoDocumento": "data/dmc/A726_2026_documento.json"
+    },
+    {
+      "codigo": "A727/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Altas Temperaturas en zonas de la región de Atacama",
+      "desdeTexto": "la tarde del miércoles 30 de diciembre del 2026",
+      "hastaTexto": "la noche del viernes 01 de enero del 2027",
+      "fechaInicioDia": "2026-12-30",
+      "fechaFinDia": "2027-01-01",
+      "fechaEmision": "2026-12-29T17:09:00-03:00",
+      "regiones": [
+        "Atacama"
+      ],
+      "numeroPoligonos": 2,
+      "archivoGeojson": "data/dmc/A727_2026.geojson",
+      "archivoCobertura": "data/dmc/A727_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A727_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A727_2026_documento.json"
     },
     {
       "codigo": "AA218/2026",
@@ -212,5 +232,5 @@
       "archivoDocumento": "data/dmc/A712-4_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-29T14:30:38.486100-03:00"
+  "generadoEn": "2026-12-29T17:20:52.993771-03:00"
 }
