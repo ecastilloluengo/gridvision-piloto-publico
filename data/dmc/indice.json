@@ -1,16 +1,38 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-30 11:54",
+  "catalogoActualizadoEn": "2026-12-30 14:47",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-30T17:40:28+00:00",
+  "ultimaConsultaExitosa": "2026-12-30T17:50:50+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "eb73ff59ed99b3f00489a504dfdf25418d400efb45cb2a6fa8de5dbd85c133e9",
-    "bytes": 922630
+    "sha256": "fafabe8b42c6bf3cbf5334263f78803bf039ad8bd7c7ebc8b89f8d277ff0a09b",
+    "bytes": 953211
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
+    {
+      "codigo": "A728/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de Arica y Parinacota, Tarapacá y Antofagasta",
+      "desdeTexto": "la tarde del jueves 31 de diciembre del 2026",
+      "hastaTexto": "la noche del domingo 03 de enero del 2027",
+      "fechaInicioDia": "2026-12-31",
+      "fechaFinDia": "2027-01-03",
+      "fechaEmision": "2026-12-30T14:42:00-03:00",
+      "regiones": [
+        "Antofagasta",
+        "Arica y Parinacota",
+        "Tarapacá"
+      ],
+      "numeroPoligonos": 6,
+      "archivoGeojson": "data/dmc/A728_2026.geojson",
+      "archivoCobertura": "data/dmc/A728_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A728_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A728_2026_documento.json"
+    },
     {
       "codigo": "A726/2026",
       "tipo": "Aviso",
@@ -189,5 +211,5 @@
       "archivoDocumento": "data/dmc/A725_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-30T12:00:38.316500-03:00"
+  "generadoEn": "2026-12-30T14:50:50.721189-03:00"
 }
