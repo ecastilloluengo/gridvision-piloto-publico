@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-29 17:14",
+  "catalogoActualizadoEn": "2026-12-29 23:53",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-30T02:50:24+00:00",
+  "ultimaConsultaExitosa": "2026-12-30T03:00:40+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "6541e2c08045a1a14a4b8ae283391bf7d8f4a35fedbb0ae79931b0ad123326b6",
-    "bytes": 1037715
+    "sha256": "94d963f224e4efeed6fac1728002802167e4806856ebbd5fb97b245103160344",
+    "bytes": 966525
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -208,29 +208,7 @@
       "archivoImpactos": "data/dmc/A695-4_2026_impactos.json",
       "observacion": "Preferentemente durante la tarde-noche, con precipitaciones aisladas",
       "archivoDocumento": "data/dmc/A695-4_2026_documento.json"
-    },
-    {
-      "codigo": "A712-4/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Precipitaciones",
-      "titulo": "Precipitaciones Normales a Moderadas en zonas de las regiones de Arica y Parinacota, Tarapacá y Antofagasta",
-      "desdeTexto": "la tarde del lunes 28 de diciembre del 2026",
-      "hastaTexto": "la noche del martes 29 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-28",
-      "fechaFinDia": "2026-12-29",
-      "fechaEmision": "2026-12-28T12:53:00-03:00",
-      "regiones": [
-        "Antofagasta",
-        "Arica y Parinacota",
-        "Tarapacá"
-      ],
-      "numeroPoligonos": 9,
-      "archivoGeojson": "data/dmc/A712-4_2026.geojson",
-      "archivoCobertura": "data/dmc/A712-4_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A712-4_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A712-4_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-29T17:20:52.993771-03:00"
+  "generadoEn": "2026-12-30T00:00:40.002879-03:00"
 }
