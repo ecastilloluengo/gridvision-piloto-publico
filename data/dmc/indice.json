@@ -2,7 +2,7 @@
   "alcanceCatalogo": "DECLARADO_COMPLETO",
   "catalogoActualizadoEn": "2026-12-30 16:39",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-30T22:10:28+00:00",
+  "ultimaConsultaExitosa": "2026-12-30T22:20:26+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
     "sha256": "b7ad65f7d64cd070e929da1e431431ae76189608642fd44b9ec91d241bf5fc23",
