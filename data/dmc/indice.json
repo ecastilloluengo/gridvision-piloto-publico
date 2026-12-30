@@ -1,16 +1,39 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-30 14:47",
+  "catalogoActualizadoEn": "2026-12-30 16:39",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-30T19:30:29+00:00",
+  "ultimaConsultaExitosa": "2026-12-30T19:40:28+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "fafabe8b42c6bf3cbf5334263f78803bf039ad8bd7c7ebc8b89f8d277ff0a09b",
-    "bytes": 953211
+    "sha256": "b7ad65f7d64cd070e929da1e431431ae76189608642fd44b9ec91d241bf5fc23",
+    "bytes": 953301
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
+    {
+      "codigo": "A726-1/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Altas Temperaturas en zonas desde la región de La Araucanía a la región de Aysén",
+      "desdeTexto": "la madrugada del sábado 02 de enero del 2027",
+      "hastaTexto": "la noche del domingo 03 de enero del 2027",
+      "fechaInicioDia": "2027-01-02",
+      "fechaFinDia": "2027-01-03",
+      "fechaEmision": "2026-12-30T16:34:00-03:00",
+      "regiones": [
+        "Aysén",
+        "La Araucanía",
+        "Los Lagos",
+        "Los Ríos"
+      ],
+      "numeroPoligonos": 9,
+      "archivoGeojson": "data/dmc/A726-1_2026.geojson",
+      "archivoCobertura": "data/dmc/A726-1_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A726-1_2026_impactos.json",
+      "observacion": "Este evento también afectará la comuna de Valdivia",
+      "archivoDocumento": "data/dmc/A726-1_2026_documento.json"
+    },
     {
       "codigo": "A728/2026",
       "tipo": "Aviso",
@@ -32,29 +55,6 @@
       "archivoImpactos": "data/dmc/A728_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A728_2026_documento.json"
-    },
-    {
-      "codigo": "A726/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Altas Temperaturas",
-      "titulo": "Altas Temperaturas en zonas desde la región de La Araucanía a la región de Aysén",
-      "desdeTexto": "la madrugada del sábado 02 de enero del 2027",
-      "hastaTexto": "la noche del domingo 03 de enero del 2027",
-      "fechaInicioDia": "2027-01-02",
-      "fechaFinDia": "2027-01-03",
-      "fechaEmision": "2026-12-29T14:17:00-03:00",
-      "regiones": [
-        "Aysén",
-        "La Araucanía",
-        "Los Lagos",
-        "Los Ríos"
-      ],
-      "numeroPoligonos": 9,
-      "archivoGeojson": "data/dmc/A726_2026.geojson",
-      "archivoCobertura": "data/dmc/A726_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A726_2026_impactos.json",
-      "observacion": "Este evento también afectará la comuna de Valdivia",
-      "archivoDocumento": "data/dmc/A726_2026_documento.json"
     },
     {
       "codigo": "A715-8/2026",
@@ -211,5 +211,5 @@
       "archivoDocumento": "data/dmc/A725_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-30T14:50:50.721189-03:00"
+  "generadoEn": "2026-12-30T16:40:28.429192-03:00"
 }
