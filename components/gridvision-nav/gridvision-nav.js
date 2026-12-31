@@ -3,7 +3,7 @@
   'use strict';
   const scriptURL = document.currentScript?.src || location.href;
   function iniciarNavegacion() {
-  const VERSION = 'gv-nav-rendimiento-v1-20261223'; // GV_PERSISTENCIA_OFFLINE_V2
+  const VERSION = 'gv-nav-offline-incremental-v2-20261231'; // GV_PERSISTENCIA_OFFLINE_V2
   const CACHE = 'gridvision-nav-offline-v1';
   const METADATA = '__gv-nav-offline-ready-v1.json';
   const ROOT = new URL('../../', scriptURL);
@@ -216,7 +216,7 @@
         setAttr(storageEl,'data-kind',state.listo?'ok':'warning');
       }
       if(offlineMenuBtn){setText(offlineMenuBtn,state.listo?'SEN offline ✓':'SEN offline');setAttr(offlineMenuBtn,'data-ready',String(state.listo));}
-      setText(downloadBtn,state.listo?'✓ Verificar / completar offline':'⬇ Preparar SEN + mapa offline');
+      setText(downloadBtn,state.listo?'✓ Verificar datos guardados':'⬇ Completar datos offline');
       window.GVOfflineStorageState={...state,persistent:!!persistent};
     }catch(e){
       if(seq!==stateSequence||preparing)return;
@@ -225,7 +225,7 @@
       window.GVOfflineStorageState={listo:false,error:String(e.message||e)};
     }
   }
-  async function gatherFiles(cache, cachedOnly=false) {
+  async function gatherFiles(cache, cachedOnly=false, downloadedPages=new Set()) {
     const pages=['index.html','gridvision-fire.html','gridvision-vulcano.html'];
     const targets=new Set([
       ...pages,'vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css',
@@ -246,7 +246,9 @@
     ]);
     for (const page of pages) {
       let r=await cache.match(absolute(page));
-      if(!cachedOnly){try{const fresh=await fetch(absolute(page),{cache:'no-store'});if(fresh.ok){await cache.put(absolute(page),fresh.clone());r=fresh;}}catch(_){}}
+      if(!cachedOnly && !r?.ok){
+        try{const fresh=await fetch(absolute(page),{cache:'no-store'});if(fresh.ok){await cache.put(absolute(page),fresh.clone());r=fresh;downloadedPages.add(page);}}catch(_){}
+      }
       if(!r?.ok){if(cachedOnly)continue;throw new Error('No fue posible cargar '+page);}
       const doc=new DOMParser().parseFromString(await r.text(),'text/html');
       for (const el of doc.querySelectorAll('script[src],link[rel="stylesheet"][href],link[rel="icon"][href]')) {
@@ -262,16 +264,27 @@
   }
   async function prepareOffline() {
     if(preparing)return;
-    if (!navigator.onLine) {await refreshOfflineState();status('Sin internet: se conservan los archivos ya descargados.','warning');return;}
     if (!('serviceWorker' in navigator) || !('caches' in window)) {
       status('El navegador no permite almacenamiento offline en este contexto.','warning');return;
     }
     downloadBtn.disabled=true;preparing=true;++stateSequence;
     try {
+      // Comprobar el inventario real antes de pedir red, incluso sin conexión.
+      const before=await readyState();
+      if(before?.listo){
+        window.GVOfflineLastPreparation={reused:before.archivos,downloaded:0,total:before.archivos};
+        status('Datos guardados completos · 0 archivos por descargar.','ok');
+        return;
+      }
+      if(!navigator.onLine){
+        status('Sin internet · hay '+(before?.missing?.length??'algunos')+' archivos pendientes; se conservan los guardados.','warning');
+        return;
+      }
       await navigator.serviceWorker.register(absolute('gridvision-sw.js'),{scope:ROOT.pathname});
       await navigator.serviceWorker.ready;
       const cache=await caches.open(CACHE);
-      const files=await gatherFiles(cache);
+      const downloadedPages=new Set();
+      const files=await gatherFiles(cache,false,downloadedPages);
       let complete=0, reused=0, downloaded=0;
       const failed=[];
       // Secuencial: evita sobrecargar el móvil y permite mostrar progreso real.
@@ -283,12 +296,12 @@
           if(valid && name==='data/offline/base-chile-v2.geojson'){
             try{const d=await response.clone().json();valid=d.type==='FeatureCollection'&&d.metadata?.schema==='gv-base-chile-v2'&&Array.isArray(d.features)&&['pais','region','lago','rio','camino','localidad'].every(x=>d.features.some(f=>f.properties?.capa===x));}catch(_){valid=false;}
           }
-          if(valid && name!=='data/processed/pfv_netbilling.geojson' && !/\.(js|css)$/i.test(name)){complete++;reused++;status('Verificando SEN offline: '+(complete+failed.length)+'/'+files.length+' archivos…');continue;}
+          if(valid){complete++;if(downloadedPages.has(name))downloaded++;else reused++;continue;}
           response=await fetch(url,{cache:'no-store'});
           if (!response.ok) throw new Error('HTTP '+response.status);
           if(name==='data/offline/base-chile-v2.geojson'){
             const baseData=await response.clone().json();
-            if(baseData.metadata?.schema!=='gv-base-chile-v2'||baseData.type!=='FeatureCollection'||!baseData.features?.length)throw new Error('Cartografía nacional inválida');
+            if(baseData.metadata?.schema!=='gv-base-chile-v2'||baseData.type!=='FeatureCollection'||!Array.isArray(baseData.features)||!['pais','region','lago','rio','camino','localidad'].every(x=>baseData.features.some(f=>f.properties?.capa===x)))throw new Error('Cartografía nacional inválida');
           }
           await cache.put(clean(url),response.clone());
           const saved=await cache.match(clean(url));
@@ -451,7 +464,7 @@
       const close=makeButton(head,'×','Cerrar panel de navegación',()=>dialog.close());
       close.className='gv-nav-dialog-close';head.prepend(title);
       const note=document.createElement('p');note.textContent='Descarga el SEN y el mapa nacional de referencia antes de salir. Caminos principales, localidades, hidrografía y límites generales; sin detalle rural ni alertas en vivo.';
-      note.textContent='Prepara una vez este dispositivo. Los mapas guardados se conservan; solo se descargan archivos faltantes. Sin detalle rural ni alertas en vivo.';
+      note.textContent='Los mapas guardados se conservan. Verificar solo revisa el almacenamiento; completar descarga únicamente los archivos pendientes. Sin detalle rural ni alertas en vivo.';
       dialog.append(head,note,storageEl,statusEl,downloadBtn,baseBtn);
       if(viewId==='vulcano-map')installVulcanoOffline(dialog);
       document.body.append(dialog);
