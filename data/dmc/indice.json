@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-31 13:24",
+  "catalogoActualizadoEn": "2026-12-31 16:43",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-31T19:40:23+00:00",
+  "ultimaConsultaExitosa": "2026-12-31T19:50:31+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "1190a544e5b4afb6b08746f7acdf495303caa9a8ab26cde33ad535903064138e",
-    "bytes": 834183
+    "sha256": "0bfb3ac0a5a2209760af223b76f7e76932a6ba9558df898f92d449ec373ec9e0",
+    "bytes": 862045
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -35,6 +35,26 @@
       "archivoDocumento": "data/dmc/A726-2_2026_documento.json"
     },
     {
+      "codigo": "A719-2/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Altas Temperaturas en litoral de la región de Antofagasta",
+      "desdeTexto": "la tarde del viernes 01 de enero del 2027",
+      "hastaTexto": "la tarde del domingo 03 de enero del 2027",
+      "fechaInicioDia": "2027-01-01",
+      "fechaFinDia": "2027-01-03",
+      "fechaEmision": "2026-12-31T16:36:00-03:00",
+      "regiones": [
+        "Antofagasta"
+      ],
+      "numeroPoligonos": 1,
+      "archivoGeojson": "data/dmc/A719-2_2026.geojson",
+      "archivoCobertura": "data/dmc/A719-2_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A719-2_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A719-2_2026_documento.json"
+    },
+    {
       "codigo": "A728/2026",
       "tipo": "Aviso",
       "fenomeno": "Tormentas Eléctricas",
@@ -55,6 +75,27 @@
       "archivoImpactos": "data/dmc/A728_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A728_2026_documento.json"
+    },
+    {
+      "codigo": "A729/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Precipitaciones",
+      "titulo": "Precipitaciones Normales a Moderadas en zonas de las regiones de Arica y Parinacota y Tarapacá",
+      "desdeTexto": "la tarde del viernes 01 de enero del 2027",
+      "hastaTexto": "la noche del sábado 02 de enero del 2027",
+      "fechaInicioDia": "2027-01-01",
+      "fechaFinDia": "2027-01-02",
+      "fechaEmision": "2026-12-31T16:38:00-03:00",
+      "regiones": [
+        "Arica y Parinacota",
+        "Tarapacá"
+      ],
+      "numeroPoligonos": 4,
+      "archivoGeojson": "data/dmc/A729_2026.geojson",
+      "archivoCobertura": "data/dmc/A729_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A729_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A729_2026_documento.json"
     },
     {
       "codigo": "A715-8/2026",
@@ -148,27 +189,7 @@
       "archivoImpactos": "data/dmc/AA217-1_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/AA217-1_2026_documento.json"
-    },
-    {
-      "codigo": "A719-1/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Altas Temperaturas",
-      "titulo": "Altas Temperaturas en Litoral sector Mejillones, Región de Antofagasta",
-      "desdeTexto": "la tarde del sábado 26 de diciembre del 2026",
-      "hastaTexto": "la noche del jueves 31 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-26",
-      "fechaFinDia": "2026-12-31",
-      "fechaEmision": "2026-12-26T16:38:00-03:00",
-      "regiones": [
-        "Antofagasta"
-      ],
-      "numeroPoligonos": 1,
-      "archivoGeojson": "data/dmc/A719-1_2026.geojson",
-      "archivoCobertura": "data/dmc/A719-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A719-1_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A719-1_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-31T13:30:42.023412-03:00"
+  "generadoEn": "2026-12-31T16:50:30.883506-03:00"
 }

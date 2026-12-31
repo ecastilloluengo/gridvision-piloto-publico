@@ -1,0 +1,66 @@
+{
+  "codigo": "A719-2/2026",
+  "tipo": "Aviso",
+  "titulo": "Altas Temperaturas en litoral de la región de Antofagasta",
+  "fenomeno": "Altas Temperaturas",
+  "emisionTexto": "Jueves 31 de diciembre del 2026 a las 16:36 hrs.",
+  "condicionSinoptica": "Alta presión cálida",
+  "desde": "la tarde del viernes 01 de enero del 2027",
+  "hasta": "la tarde del domingo 03 de enero del 2027",
+  "observacion": "",
+  "textoZonaAfecta": "Antofagasta (Litoral)",
+  "tablaTitulo": "Valores estimados de temperatura en grados Celsius (°C)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 4,
+        "texto": "Región: Antofagasta"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "viernes 01"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "sábado 02"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 03"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Litoral"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      }
+    ]
+  ]
+}

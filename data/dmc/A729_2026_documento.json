@@ -1,0 +1,131 @@
+{
+  "codigo": "A729/2026",
+  "tipo": "Aviso",
+  "titulo": "Precipitaciones Normales a Moderadas en zonas de las regiones de Arica y Parinacota y Tarapacá",
+  "fenomeno": "Precipitaciones",
+  "emisionTexto": "Jueves 31 de diciembre del 2026 a las 16:38 hrs.",
+  "condicionSinoptica": "Alta de Bolivia",
+  "desde": "la tarde del viernes 01 de enero del 2027",
+  "hasta": "la noche del sábado 02 de enero del 2027",
+  "observacion": "",
+  "textoZonaAfecta": "Arica y Parinacota (Precordillera, Cordillera)\nTarapacá (Precordillera, Cordillera)",
+  "tablaTitulo": "Montos estimados de precipitaciones en milímetros (mm)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 3,
+        "texto": "Región: Arica y Parinacota"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "viernes 01"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "sábado 02"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Precordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "8-13"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "5-10"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "10-15"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "8-13"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 3,
+        "texto": "Región: Tarapacá"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "viernes 01"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "sábado 02"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Precordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "8-13"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "5-10"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Cordillera"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "10-15"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "8-13"
+      }
+    ]
+  ]
+}
