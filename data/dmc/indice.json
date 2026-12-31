@@ -1,26 +1,26 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-31 06:02",
+  "catalogoActualizadoEn": "2026-12-31 13:24",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-31T16:20:27+00:00",
+  "ultimaConsultaExitosa": "2026-12-31T16:30:42+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "0c22eb15c46a150bf71740c53435cf4f77b5ac7d107813b36e80500d5a4d88d2",
-    "bytes": 833674
+    "sha256": "1190a544e5b4afb6b08746f7acdf495303caa9a8ab26cde33ad535903064138e",
+    "bytes": 834183
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
     {
-      "codigo": "A726-1/2026",
+      "codigo": "A726-2/2026",
       "tipo": "Aviso",
       "fenomeno": "Altas Temperaturas",
       "titulo": "Altas Temperaturas en zonas desde la región de La Araucanía a la región de Aysén",
       "desdeTexto": "la madrugada del sábado 02 de enero del 2027",
-      "hastaTexto": "la noche del domingo 03 de enero del 2027",
+      "hastaTexto": "la noche del lunes 04 de enero del 2027",
       "fechaInicioDia": "2027-01-02",
-      "fechaFinDia": "2027-01-03",
-      "fechaEmision": "2026-12-30T16:34:00-03:00",
+      "fechaFinDia": "2027-01-04",
+      "fechaEmision": "2026-12-31T13:19:00-03:00",
       "regiones": [
         "Aysén",
         "La Araucanía",
@@ -28,11 +28,11 @@
         "Los Ríos"
       ],
       "numeroPoligonos": 9,
-      "archivoGeojson": "data/dmc/A726-1_2026.geojson",
-      "archivoCobertura": "data/dmc/A726-1_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A726-1_2026_impactos.json",
+      "archivoGeojson": "data/dmc/A726-2_2026.geojson",
+      "archivoCobertura": "data/dmc/A726-2_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A726-2_2026_impactos.json",
       "observacion": "Este evento también afectará la comuna de Valdivia",
-      "archivoDocumento": "data/dmc/A726-1_2026_documento.json"
+      "archivoDocumento": "data/dmc/A726-2_2026_documento.json"
     },
     {
       "codigo": "A728/2026",
@@ -170,5 +170,5 @@
       "archivoDocumento": "data/dmc/A719-1_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-31T06:10:27.576097-03:00"
+  "generadoEn": "2026-12-31T13:30:42.023412-03:00"
 }
