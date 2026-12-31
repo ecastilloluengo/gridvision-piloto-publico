@@ -101,9 +101,9 @@
       "maxBrechaMin": 44
     },
     "2026-12-31": {
-      "consultas": 6,
+      "consultas": 22,
       "primera": "2026-12-31T00:01:26.714311-03:00",
-      "ultima": "2026-12-31T03:21:06.241043-03:00",
+      "ultima": "2026-12-31T14:01:30.942757-03:00",
       "maxBrechaMin": 43
     }
   },
@@ -550,7 +550,7 @@
           ],
           "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-magallanes-y-de-la-antartica-chilena-por-tormentas-electricas-2026-12-23-13-42-07",
           "primeraObservacion": "2026-12-25T18:41:06.528334-03:00",
-          "ultimaObservacion": "2026-12-31T03:21:06.241043-03:00"
+          "ultimaObservacion": "2026-12-31T14:01:30.942757-03:00"
         },
         "24d79314a59f2334cd6d9d67": {
           "titulo": "Monitoreo Alerta Temprana Preventiva para la región de Magallanes y de la Antártica Chilena por evento meteorológico",
@@ -625,7 +625,7 @@
           ],
           "url": "monitoreo-alerta-temprana-preventiva-para-la-region-de-magallanes-y-de-la-antartica-chilena-por-evento-meteorologico-2026-12-26-16-32-01",
           "primeraObservacion": "2026-12-29T22:31:33.368750-03:00",
-          "ultimaObservacion": "2026-12-31T03:21:06.241043-03:00"
+          "ultimaObservacion": "2026-12-31T14:01:30.942757-03:00"
         }
       },
       "dias": {
@@ -668,7 +668,7 @@
       }
     }
   },
-  "ultimoCommit": "5a9feafa96e95e55dcc797b47ef29a85a00b37e0",
-  "ultimaConsulta": "2026-12-31T03:21:06.241043-03:00",
+  "ultimoCommit": "7e8cebc78df4e4da742d58933d1d2e918ce55f2f",
+  "ultimaConsulta": "2026-12-31T14:01:30.942757-03:00",
   "omitidas": 0
 }
