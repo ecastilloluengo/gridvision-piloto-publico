@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-30 22:48",
+  "catalogoActualizadoEn": "2026-12-31 06:02",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-31T09:00:30+00:00",
+  "ultimaConsultaExitosa": "2026-12-31T09:10:27+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "66abee386c105da965284f4fe6f0823521f5e87dfa5d5c865708bde2fbd390b1",
-    "bytes": 894565
+    "sha256": "0c22eb15c46a150bf71740c53435cf4f77b5ac7d107813b36e80500d5a4d88d2",
+    "bytes": 833674
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -150,26 +150,6 @@
       "archivoDocumento": "data/dmc/AA217-1_2026_documento.json"
     },
     {
-      "codigo": "A724/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Viento",
-      "titulo": "Viento Normal a Moderado en pampa patagonica sur de la región de Magallanes",
-      "desdeTexto": "la tarde del miércoles 30 de diciembre del 2026",
-      "hastaTexto": "la madrugada del jueves 31 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-30",
-      "fechaFinDia": "2026-12-31",
-      "fechaEmision": "2026-12-28T15:23:00-03:00",
-      "regiones": [
-        "Magallanes"
-      ],
-      "numeroPoligonos": 1,
-      "archivoGeojson": "data/dmc/A724_2026.geojson",
-      "archivoCobertura": "data/dmc/A724_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A724_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A724_2026_documento.json"
-    },
-    {
       "codigo": "A719-1/2026",
       "tipo": "Aviso",
       "fenomeno": "Altas Temperaturas",
@@ -190,5 +170,5 @@
       "archivoDocumento": "data/dmc/A719-1_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-30T22:50:31.369123-03:00"
+  "generadoEn": "2026-12-31T06:10:27.576097-03:00"
 }
