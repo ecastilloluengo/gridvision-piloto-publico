@@ -320,7 +320,13 @@
     caveat.className='gv-u-foot';
     caveat.textContent='Datos de referencia. Alertas en vivo y satélite necesitan internet.';
     const toDetails=button('Ver detalles técnicos ›','gv-u-link');
-    main.append(intro,summary,mini,mainButton,bar,cancelButton,caveat,toDetails);
+    main.append(intro,summary,mini,mainButton,bar,cancelButton);
+    if(window.GVOSMDetail){
+      const osmButton=button('🗺 Mapas detallados offline','gv-offline-main');
+      osmButton.addEventListener('click',()=>window.GVOSMDetail.open());
+      main.append(osmButton);
+    }
+    main.append(caveat,toDetails);
 
     details=document.createElement('section');
     details.id='gv-u-details';

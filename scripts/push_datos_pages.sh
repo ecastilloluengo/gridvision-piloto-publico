@@ -4,7 +4,7 @@ set -euo pipefail
 [[ $# -eq 1 ]] || { echo 'Indicar ruta de datos autorizada' >&2; exit 2; }
 ruta="$1"
 case "$ruta" in
-  data/dmc/|data/alertas_senapred.json|data/historial_senapred.json|data/vulcano/estados_oficiales.json) ;;
+  data/dmc/|data/alertas_senapred.json|data/historial_senapred.json|data/vulcano/estados_oficiales.json|data/offline/osm-zonas-v1/) ;;
   *) echo "Ruta no autorizada: $ruta" >&2; exit 2;;
 esac
 for intento in 1 2 3; do

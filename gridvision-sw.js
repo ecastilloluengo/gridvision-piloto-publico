@@ -38,6 +38,8 @@ const CORE=['portal.html','portal-salud-v1.js','portal-salud-v1.css',
 // GV_OFFLINE_VISOR_V2: paquete básico de los tres visores. No incluye estados
 // oficiales ni las geometrías voluminosas de Vulcano, que siguen bajo descarga explícita.
 const VIEWER_CORE=[
+  'components/gridvision-nav/gridvision-osm-zonas-v1.js',
+  'components/gridvision-nav/gridvision-osm-zonas-v1.css',
   'app.js',
   'clima-lineas.js',
   'clima.js',
