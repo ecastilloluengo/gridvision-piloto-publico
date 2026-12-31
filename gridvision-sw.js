@@ -240,3 +240,5 @@ self.addEventListener('fetch',event=>{
 // GV_PERSISTENCIA_OFFLINE_V2: conservar cache existente durante actualizaciones.
 
 // GV V5.0.1 revision 3: actualizar scripts del consolidado sin eliminar respaldos.
+
+// GV_OFFLINE_INCREMENTAL_V2: renovar control de verificación en Chile y Fire.
