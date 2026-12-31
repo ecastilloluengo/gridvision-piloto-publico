@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2026-12-30 16:39",
+  "catalogoActualizadoEn": "2026-12-30 22:48",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2026-12-31T01:40:28+00:00",
+  "ultimaConsultaExitosa": "2026-12-31T01:50:31+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "b7ad65f7d64cd070e929da1e431431ae76189608642fd44b9ec91d241bf5fc23",
-    "bytes": 953301
+    "sha256": "66abee386c105da965284f4fe6f0823521f5e87dfa5d5c865708bde2fbd390b1",
+    "bytes": 894565
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -188,28 +188,7 @@
       "archivoImpactos": "data/dmc/A719-1_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A719-1_2026_documento.json"
-    },
-    {
-      "codigo": "A725/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Viento",
-      "titulo": "Viento Normal a Moderado en zonas de las regiones de Ñuble y Biobío",
-      "desdeTexto": "la madrugada del miércoles 30 de diciembre del 2026",
-      "hastaTexto": "la noche del miércoles 30 de diciembre del 2026",
-      "fechaInicioDia": "2026-12-30",
-      "fechaFinDia": "2026-12-30",
-      "fechaEmision": "2026-12-29T12:17:00-03:00",
-      "regiones": [
-        "Biobío",
-        "Ñuble"
-      ],
-      "numeroPoligonos": 5,
-      "archivoGeojson": "data/dmc/A725_2026.geojson",
-      "archivoCobertura": "data/dmc/A725_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A725_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A725_2026_documento.json"
     }
   ],
-  "generadoEn": "2026-12-30T16:40:28.429192-03:00"
+  "generadoEn": "2026-12-30T22:50:31.369123-03:00"
 }
