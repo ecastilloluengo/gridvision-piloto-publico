@@ -238,7 +238,11 @@
       'data/processed/activos_puntuales_validados.geojson',
       'data/processed/lineas_validadas.geojson',
       'data/processed/pfv_netbilling.geojson',
-      'data/vulcano/catalogo_vulcano_v06.json','data/vulcano/volcanes_v068.json'
+      'data/vulcano/catalogo_vulcano_v06.json','data/vulcano/volcanes_v068.json',
+      'data/offline/localidades-v374.json','data/offline/sectores-v382/manifest-v382.json',
+      'data/vulcano/manifest-offline-v388d.json',
+      'vendor/leaflet/images/layers.png','vendor/leaflet/images/layers-2x.png',
+      'vendor/leaflet/images/marker-icon.png','vendor/leaflet/images/marker-icon-2x.png','vendor/leaflet/images/marker-shadow.png'
     ]);
     for (const page of pages) {
       let r=await cache.match(absolute(page));
@@ -487,8 +491,17 @@
     }
   });
   if ('serviceWorker' in navigator && window.isSecureContext) {
+    const repararRecursos = () => {
+      if(navigator.onLine)navigator.serviceWorker.controller?.postMessage({type:'GV_REPAIR_VIEWER_CORE'});
+    };
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{repararRecursos();void refreshOfflineState();});
+    navigator.serviceWorker.addEventListener('message',event=>{
+      if(event.data?.type==='GV_VIEWER_CORE_CHECKED')void refreshOfflineState();
+    });
+    window.addEventListener('online',repararRecursos);
     navigator.serviceWorker.register(absolute('gridvision-sw.js'),{scope:ROOT.pathname})
-      .then(()=>refreshOfflineState()).catch(err=>{console.warn('GridVision SW no disponible:',err);void refreshOfflineState();});
+      .then(()=>navigator.serviceWorker.ready).then(()=>{repararRecursos();return refreshOfflineState();})
+      .catch(err=>{console.warn('GridVision SW no disponible:',err);void refreshOfflineState();});
   } else {
     void refreshOfflineState();
   }
