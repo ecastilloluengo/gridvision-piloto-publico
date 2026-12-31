@@ -1,0 +1,60 @@
+name: GridVision - Cartografia OSM descargable
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/generar_osm_zonas.py'
+      - 'scripts/validar_osm_zonas.py'
+      - 'data/offline/osm-zonas-v1/zonas.json'
+      - '.github/workflows/gridvision-osm-zonas.yml'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: gridvision-osm-zonas
+  cancel-in-progress: false
+jobs:
+  generar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar herramientas cartograficas
+        run: python -m pip install 'osmium==4.4.0' 'shapely==2.2.0'
+      - name: Descargar extracto Chile (Geofabrik ODbL)
+        run: curl --retry 3 --fail --location --max-time 600 --output "$RUNNER_TEMP/chile.osm.pbf" https://download.geofabrik.de/south-america/chile-latest.osm.pbf
+      - name: Generar y validar paquetes por celdas
+        run: |
+          set -euo pipefail
+          python scripts/generar_osm_zonas.py "$RUNNER_TEMP/chile.osm.pbf" --out "$RUNNER_TEMP/osm-zonas"
+          python scripts/validar_osm_zonas.py "$RUNNER_TEMP/osm-zonas"
+      - name: Persistir solo cartografia OSM validada
+        shell: bash
+        run: |
+          set -euo pipefail
+          destino=data/offline/osm-zonas-v1
+          # El catálogo viejo se mantiene hasta que todos los archivos nuevos estén validados.
+          find "$destino" -maxdepth 1 -type f -name 'celda_*.bin' -delete
+          cp "$RUNNER_TEMP/osm-zonas/"* "$destino/"
+          git add -- "$destino/"
+          nombres=$(git diff --cached --name-only)
+          if [[ -z "$nombres" ]]; then exit 0; fi
+          if echo "$nombres" | grep -Ev '^data/offline/osm-zonas-v1/(celda_-?[0-9]+_-?[0-9]+_[a-f0-9]{16}\.bin|manifest\.json)$'; then
+            echo "Archivo fuera de cartografia OSM" >&2; exit 1
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'GridVision: cartografia OSM de 24 zonas validada'
+          bash scripts/push_datos_pages.sh "$destino/"
+      - name: Solicitar publicacion central Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run gridvision-publicador-pages.yml --repo "${{ github.repository }}" --ref main

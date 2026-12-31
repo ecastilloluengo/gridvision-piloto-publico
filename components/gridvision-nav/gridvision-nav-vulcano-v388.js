@@ -522,6 +522,16 @@
   const liveObserver=new MutationObserver(markLiveUnavailable);
   liveObserver.observe(document.body,{childList:true,subtree:true});
   if(window.GridVisionBaseOfflineInstall)window.GridVisionBaseOfflineInstall(map,baseBtn,status);
+  if(window.GVOSMDetail){
+    window.GVOSMDetail.install(map,baseBtn,status);
+    const navDialog=document.getElementById('gv-nav-dialog');
+    if(navDialog&&viewId!=='vulcano-map'){
+      const osmButton=document.createElement('button');osmButton.type='button';osmButton.className='gv-nav-download';
+      osmButton.textContent='🗺 Mapas detallados offline';
+      osmButton.addEventListener('click',()=>window.GVOSMDetail.open());
+      navDialog.append(osmButton);
+    }
+  }
   window.addEventListener('offline',()=>{
     offlineStyle();markLiveUnavailable();status('Sin internet · consulta datos descargados; clima y alertas NO son en vivo.','warning');void refreshOfflineState();
   });
