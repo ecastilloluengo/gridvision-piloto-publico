@@ -17,6 +17,7 @@
   const zone = Object.hasOwn(presets, params.get('zona')) ? params.get('zona') : 'osorno';
   const manifestPath = 'data/offline/sectores-v382/manifest-v382.json';
   const originalPath = 'data/offline/base-chile-vulcano-v388.geojson';
+  const compactPath = 'data/offline/base-chile-v2.geojson';
   const sectorPrefix = 'data/offline/sectores-v382/';
   const baseCache = 'gridvision-nav-offline-v1';
   const REQUIRED = ['pais','region','lago','rio','camino','localidad'];
@@ -216,7 +217,7 @@
           if(!paths.length){fallbackReason=fallbackReason||'sectores no disponibles';}
         }catch(e){fallbackReason='manifiesto no disponible: '+e.message;}
         if(fallbackReason){kind='respaldo nacional';infos=[{}];paths=[originalPath];}
-        const filesKey=paths.join('|');
+        let filesKey=paths.join('|');
         if(active&&filesKey===lastKey){
           renderLabels();window.GV386.estado='ACTIVADO';button.disabled=false;button.textContent='Volver al fondo en línea';return;
         }
@@ -224,15 +225,26 @@
         try{
           docs=await Promise.all(paths.map(fetchDocument));
         }catch(err){
-          if(kind!=='regional')throw err;
-          fallbackReason='falló un sector: '+err.message;
-          kind='respaldo nacional';infos=[{}];paths=[originalPath];
-          docs=await Promise.all(paths.map(fetchDocument));
+          if(kind==='regional'){
+            fallbackReason='falló un sector: '+err.message;
+            kind='respaldo nacional';infos=[{}];paths=[originalPath];
+            try{docs=await Promise.all(paths.map(fetchDocument));}
+            catch(originalError){if(navigator.onLine)throw originalError;}
+          }else if(navigator.onLine){throw err;}
+          // Si no se descargó el detalle, no dejar un mapa vacío.
+          // No confundir el fondo general con capas volcánicas de peligro.
+          if(!docs){
+            kind='mapa general (detalle pendiente)';infos=[{}];paths=[compactPath];
+            docs=await Promise.all(paths.map(fetchDocument));
+            fallbackReason='Detalle por sectores no guardado; mapa nacional de referencia.';
+          }
         }
+        filesKey=paths.join('|');
         if(token!==generation||!desired)return;
+        if(active&&filesKey===lastKey){renderLabels();window.GV386.estado='ACTIVADO';return;}
         const t1=performance.now();
         const nextFeatures=assemble(docs,infos);
-        if(kind==='respaldo nacional' && !REQUIRED.every(k=>nextFeatures.some(f=>f.properties?.capa===k)))
+        if(kind!=='regional' && !REQUIRED.every(k=>nextFeatures.some(f=>f.properties?.capa===k)))
           throw new Error('Base nacional original incompleta');
         const next=L.layerGroup();
         if(!renderer)renderer=L.canvas({pane:'gv-base-v2',padding:.4});
@@ -265,7 +277,7 @@
           cargaTotalMs:tMetric(t3-t0),gruposRetirados:layersRetired,cambiosDeArchivos:changed,
           documentosEnMemoria:memory.size,zoom:map.getZoom(),
           nota:fallbackReason||'Cartografía de referencia por sectores. Descarga previa requerida para el uso offline.'};
-        report('V3.8.6 · '+kind+' · '+nextFeatures.length+' entidades · '+window.GV386.cargaTotalMs+' ms','ok');
+        report(kind.startsWith('mapa general')?'Mapa nacional de referencia · detalle sectorizado pendiente de descarga.':'V3.8.6 · '+kind+' · '+nextFeatures.length+' entidades · '+window.GV386.cargaTotalMs+' ms',kind.startsWith('mapa general')?'warning':'ok');
         console.info('[GV386] Mapa nacional sectorizado:',window.GV386);
       }catch(e){
         if(token!==generation)return;

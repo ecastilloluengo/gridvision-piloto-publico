@@ -67,7 +67,8 @@
                 {scope: raiz.pathname}
             );
 
-            await navigator.serviceWorker.ready;
+            const registration = await navigator.serviceWorker.ready;
+            registration.active?.postMessage({type:'GV_REPAIR_VIEWER_CORE'});
 
             const cache = await caches.open(CACHE);
 

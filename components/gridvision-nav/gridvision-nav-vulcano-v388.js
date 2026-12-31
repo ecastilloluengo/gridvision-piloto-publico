@@ -203,7 +203,7 @@
     const targets=new Set([
       ...pages,'vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css',
       'components/gridvision-nav/gridvision-nav.js','components/gridvision-nav/gridvision-nav.css',
-      'gridvision-sw.js','data/offline/base-chile-v2.geojson','data/offline/localidades-v374.json',
+      'gridvision-sw.js','data/offline/base-chile-v2.geojson',
       'components/localizador-fallas/localizador-fallas.html',
       'components/panel-operacional.html',
       'components/gridvision-nav/gridvision-modo-clima.js',
@@ -211,11 +211,15 @@
       'data/processed/activos_puntuales_validados.geojson',
       'data/processed/lineas_validadas.geojson',
       'data/processed/pfv_netbilling.geojson',
-      'data/vulcano/catalogo_vulcano_v06.json','data/vulcano/volcanes_v068.json'
+      'data/vulcano/catalogo_vulcano_v06.json','data/vulcano/volcanes_v068.json',
+      'data/offline/localidades-v374.json','data/offline/sectores-v382/manifest-v382.json',
+      'data/vulcano/manifest-offline-v388d.json',
+      'vendor/leaflet/images/layers.png','vendor/leaflet/images/layers-2x.png',
+      'vendor/leaflet/images/marker-icon.png','vendor/leaflet/images/marker-icon-2x.png','vendor/leaflet/images/marker-shadow.png'
     ]);
     for (const page of pages) {
       let r=await cache.match(absolute(page));
-      if(!r?.ok && !cachedOnly) r=await fetch(absolute(page),{cache:'no-store'});
+      if(!cachedOnly){try{const fresh=await fetch(absolute(page),{cache:'no-store'});if(fresh.ok){await cache.put(absolute(page),fresh.clone());r=fresh;}}catch(_){}}
       if(!r?.ok){if(cachedOnly)continue;throw new Error('No fue posible cargar '+page);}
       const doc=new DOMParser().parseFromString(await r.text(),'text/html');
       for (const el of doc.querySelectorAll('script[src],link[rel="stylesheet"][href],link[rel="icon"][href]')) {
@@ -252,7 +256,7 @@
           if(valid && name==='data/offline/base-chile-v2.geojson'){
             try{const d=await response.clone().json();valid=d.type==='FeatureCollection'&&d.metadata?.schema==='gv-base-chile-v2'&&Array.isArray(d.features)&&['pais','region','lago','rio','camino','localidad'].every(x=>d.features.some(f=>f.properties?.capa===x));}catch(_){valid=false;}
           }
-          if(valid){complete++;reused++;status('Verificando SEN offline: '+(complete+failed.length)+'/'+files.length+' archivos…');continue;}
+          if(valid && name!=='data/processed/pfv_netbilling.geojson' && !/\.(js|css)$/i.test(name)){complete++;reused++;status('Verificando SEN offline: '+(complete+failed.length)+'/'+files.length+' archivos…');continue;}
           response=await fetch(url,{cache:'no-store'});
           if (!response.ok) throw new Error('HTTP '+response.status);
           if(name==='data/offline/base-chile-v2.geojson'){
@@ -526,8 +530,17 @@
   window.GridVisionNavigationV1={version:VERSION,prepareOffline,stopFollow,refreshOfflineState};
   window.addEventListener('pageshow',()=>void refreshOfflineState());
   if ('serviceWorker' in navigator && window.isSecureContext) {
+    const repararRecursos = () => {
+      if(navigator.onLine)navigator.serviceWorker.controller?.postMessage({type:'GV_REPAIR_VIEWER_CORE'});
+    };
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{repararRecursos();void refreshOfflineState();});
+    navigator.serviceWorker.addEventListener('message',event=>{
+      if(event.data?.type==='GV_VIEWER_CORE_CHECKED')void refreshOfflineState();
+    });
+    window.addEventListener('online',repararRecursos);
     navigator.serviceWorker.register(absolute('gridvision-sw.js'),{scope:ROOT.pathname})
-      .then(()=>refreshOfflineState()).catch(err=>{console.warn('GridVision SW no disponible:',err);void refreshOfflineState();});
+      .then(()=>navigator.serviceWorker.ready).then(()=>{repararRecursos();return refreshOfflineState();})
+      .catch(err=>{console.warn('GridVision SW no disponible:',err);void refreshOfflineState();});
   } else {
     void refreshOfflineState();
   }
