@@ -101,9 +101,9 @@
       "maxBrechaMin": 44
     },
     "2026-12-31": {
-      "consultas": 22,
+      "consultas": 32,
       "primera": "2026-12-31T00:01:26.714311-03:00",
-      "ultima": "2026-12-31T14:01:30.942757-03:00",
+      "ultima": "2026-12-31T20:01:26.499002-03:00",
       "maxBrechaMin": 43
     }
   },
@@ -550,7 +550,7 @@
           ],
           "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-magallanes-y-de-la-antartica-chilena-por-tormentas-electricas-2026-12-23-13-42-07",
           "primeraObservacion": "2026-12-25T18:41:06.528334-03:00",
-          "ultimaObservacion": "2026-12-31T14:01:30.942757-03:00"
+          "ultimaObservacion": "2026-12-31T20:01:26.499002-03:00"
         },
         "24d79314a59f2334cd6d9d67": {
           "titulo": "Monitoreo Alerta Temprana Preventiva para la región de Magallanes y de la Antártica Chilena por evento meteorológico",
@@ -625,7 +625,7 @@
           ],
           "url": "monitoreo-alerta-temprana-preventiva-para-la-region-de-magallanes-y-de-la-antartica-chilena-por-evento-meteorologico-2026-12-26-16-32-01",
           "primeraObservacion": "2026-12-29T22:31:33.368750-03:00",
-          "ultimaObservacion": "2026-12-31T14:01:30.942757-03:00"
+          "ultimaObservacion": "2026-12-31T20:01:26.499002-03:00"
         }
       },
       "dias": {
@@ -666,9 +666,40 @@
           "PEVP": "ATP"
         }
       }
+    },
+    "3daa59d36ace806125472162": {
+      "inicio": "2026-12-31",
+      "region": "Región de Magallanes y de la Antártica Chilena",
+      "regionClave": "region de magallanes y de la antartica chilena",
+      "enlaces": [
+        "se-declara-alerta-temprana-preventiva-para-las-provincias-de-magallanes-y-ultima-esperanza-por-amenaza-de-incendios-forestales-2026-12-31-16-18-22"
+      ],
+      "publicaciones": {
+        "60a5e88022bc852e07028f62": {
+          "titulo": "Se declara Alerta Temprana Preventiva para las provincias de Magallanes y Última Esperanza por amenaza de incendios forestales",
+          "fecha": "2026-12-31T16:17:30.303000-03:00",
+          "nivel": "ATP",
+          "estado": "VIGENTE",
+          "riesgo": "Incendio Forestal",
+          "riesgoClave": "incendio forestal",
+          "activos": [
+            "PECN",
+            "PEVP"
+          ],
+          "url": "se-declara-alerta-temprana-preventiva-para-las-provincias-de-magallanes-y-ultima-esperanza-por-amenaza-de-incendios-forestales-2026-12-31-16-18-22",
+          "primeraObservacion": "2026-12-31T16:41:07.505025-03:00",
+          "ultimaObservacion": "2026-12-31T20:01:26.499002-03:00"
+        }
+      },
+      "dias": {
+        "2026-12-31": {
+          "PECN": "ATP",
+          "PEVP": "ATP"
+        }
+      }
     }
   },
-  "ultimoCommit": "7e8cebc78df4e4da742d58933d1d2e918ce55f2f",
-  "ultimaConsulta": "2026-12-31T14:01:30.942757-03:00",
+  "ultimoCommit": "1f9bf40fc253de7a635ba712fcc6984efd21169d",
+  "ultimaConsulta": "2026-12-31T20:01:26.499002-03:00",
   "omitidas": 0
 }
