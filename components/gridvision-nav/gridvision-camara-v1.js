@@ -129,7 +129,7 @@
   const safeName=(v)=>String(v||'registro').replace(/[^a-zA-Z0-9_-]+/g,'_').slice(0,70);
   function csv(records){
     const cell=v=>{let s=String(v??'');if(/^[=+@\t\r]/.test(s)||(/^-/ .test(s)&&!/^[-+]?\d+(?:\.\d+)?$/.test(s)))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
-    const cols=['ID registro','Fecha captura/selección UTC','Origen de foto','Línea ID','Línea','Tensión','Latitud observador','Longitud observador','Precisión GPS m','Rumbo aprox °','Origen orientación','Torre ID','Torre','Latitud catastro torre','Longitud catastro torre','Notas','Método'];
+    const cols=['ID registro','Fecha de referencia foto UTC','Origen de foto','Línea ID','Línea','Tensión','Latitud observador','Longitud observador','Precisión GPS m','Rumbo aprox °','Origen orientación','Torre ID','Torre','Latitud catastro torre','Longitud catastro torre','Notas','Método'];
     const rows=records.map(r=>[r.id,r.photoAt,r.photoSource,r.line.id,r.line.name,r.line.voltage,r.observation.lat,r.observation.lon,r.observation.accuracyM,r.heading,r.headingSource,r.tower?.id,r.tower?.name,r.tower?.latitude,r.tower?.longitude,r.notes,r.method]);
     return '\ufeff'+[cols,...rows].map(row=>row.map(cell).join(';')).join('\r\n');
   }
@@ -167,9 +167,11 @@
     const start=btn('Activar cámara + GPS',()=>startSensors(true),'gv-cam-primary');
     const locate=btn('Actualizar GPS',()=>startSensors(false));
     const take=btn('Tomar foto',()=>takePhoto(),'gv-cam-primary');take.disabled=true;
-    const reset=btn('Nueva foto',()=>resetPhoto());reset.hidden=true;
+    const reset=btn('Nueva foto',()=>requestRetake());reset.hidden=true;
     const fileLabel=el('label','Tomar o elegir foto','gv-cam-file'),file=el('input');file.type='file';file.accept='image/*';file.setAttribute('capture','environment');file.id='gv-cam-file';fileLabel.setAttribute('for',file.id);
-    file.addEventListener('change',()=>{if(file.files?.[0])void loadPhoto(file.files[0]);file.value='';});
+    file.addEventListener('click',()=>{pickerSnapshot=recent(fix)?{fix:{...fix},heading:heading(),autoHeading:autoHeading(),at:Date.now()}:null;});
+    file.addEventListener('cancel',()=>{pickerSnapshot=null;});
+    file.addEventListener('change',()=>{const chosen=file.files?.[0],snapshot=pickerSnapshot;pickerSnapshot=null;file.value='';if(chosen)void loadPhoto(chosen,snapshot);});
     buttons.append(start,locate,take,reset,fileLabel,file);
     const status=el('p','GPS: pendiente · Rumbo: pendiente','gv-cam-status');status.setAttribute('role','status');
     const options=el('div',null,'gv-cam-options');
@@ -187,8 +189,9 @@
     const confirmLabel=el('label',null,'gv-cam-confirm'),confirm=el('input');confirm.type='checkbox';confirm.id='gv-cam-confirm';confirmLabel.htmlFor=confirm.id;
     confirmLabel.append(confirm,el('span','Confirmo que la fotografía corresponde a este punto de observación y que la línea (y torre, si seleccioné una) son las correctas.'));
     const save=btn('Guardar observación privada',()=>saveRecord(),'gv-cam-primary gv-cam-save');save.disabled=true;
+    const saveHint=el('p','Falta tomar una foto.','gv-cam-save-hint');saveHint.setAttribute('role','status');saveHint.id='gv-cam-save-hint';save.setAttribute('aria-describedby',saveHint.id);
     const result=el('p','Las fotografías se guardan únicamente en este navegador. Exporta una copia si necesitas conservarlas.','gv-cam-status');result.setAttribute('role','status');
-    capturePage.append(preview,cameraState,buttons,status,options,linesTitle,lineSearch,lineList,chosenLine,towerTitle,towerSearch,towerList,noTower,chosenTower,noteLabel,notes,confirmLabel,save,result);
+    capturePage.append(preview,cameraState,buttons,status,options,linesTitle,lineSearch,lineList,chosenLine,towerTitle,towerSearch,towerList,noTower,chosenTower,noteLabel,notes,confirmLabel,saveHint,save,result);
     const historyIntro=el('p','Tus registros están en este dispositivo; no se sincronizan con otros usuarios ni con el portal. Exporta antes de borrar los datos del navegador.','gv-cam-intro');
     const exportBtn=btn('Exportar registros a CSV',async()=>{try{const records=await listSaved();if(!records.length){historyMsg.textContent='No hay registros que exportar.';return;}download(new Blob([csv(records)],{type:'text/csv;charset=utf-8'}),'GridVision_observaciones.csv');}catch(e){historyMsg.textContent=e.message;}});
     const historyMsg=el('p','', 'gv-cam-status');historyMsg.setAttribute('role','status');
@@ -197,7 +200,7 @@
     dialog.append(header,intro,tabs,capturePage,historyPage);document.body.append(dialog);
     let stream=null,watch=null,fix=null,sensorHeading=null,sensorAt=0,frozen=null,photo=null,photoAt=null,photoSource=null,photoURL=null;
     let selectedLine=null,selectedTower=null,epoch=0,rafTimer=null,lastRender=0,sensorListening=false,historyURLs=[],saving=false;
-    let currentPage='capture';
+    let currentPage='capture',preparingPhoto=false,photoGeneration=0,pickerSnapshot=null;
     function autoHeading(){return sensorHeading!==null&&Date.now()-sensorAt<=15000?{value:sensorHeading,source:'sensor absoluto, rumbo aproximado'}:{value:null,source:null};}
     function heading(){
       if(dir.value==='none')return {value:null,source:null};
@@ -209,10 +212,20 @@
     function updateStatus(){
       const s=current(),p=s.fix,h=s.heading;
       status.textContent=(p?('GPS: '+coord(p.lat)+', '+coord(p.lon)+' · ±'+Math.round(p.accuracy)+' m'+(!frozen&&!recent(p)?' · lectura antigua':'')+(p.accuracy>50?' · precisión baja':'')):'GPS: esperando posición')+
-        (h.value===null?' · rumbo no disponible; candidatos por cercanía':' · rumbo aprox. '+Math.round(h.value)+'°')+(frozen?' · posición al tomar/seleccionar foto':'');
-      take.disabled=!stream||!video.videoWidth||!recent(fix)||!!photo;
-      file.disabled=!recent(fix)||!!photo;
-      save.disabled=saving||!selectedLine||!photo||!frozen||!confirm.checked;
+        (h.value===null?' · rumbo no disponible; candidatos por cercanía':' · rumbo aprox. '+Math.round(h.value)+'°')+(frozen?(photoSource==='camera'?' · GPS al tomar foto':' · GPS de referencia al abrir/elegir foto'):'');
+      take.disabled=preparingPhoto||!stream||!video.videoWidth||!recent(fix)||!!photo;
+      file.disabled=preparingPhoto||!recent(fix)||!!photo;
+      locate.disabled=preparingPhoto||!!photo;
+      reset.disabled=preparingPhoto||saving;
+      const missing=[];
+      if(!photo)missing.push('tomar o elegir una foto');
+      if(photo&&!frozen?.fix)missing.push('coordenadas GPS de referencia');
+      if(!selectedLine)missing.push('seleccionar una línea');
+      if(!confirm.checked)missing.push('marcar la confirmación');
+      save.disabled=saving||preparingPhoto||missing.length>0;
+      const msg=saving?'Guardando observación…':preparingPhoto?'Preparando foto… espera unos segundos.':missing.length?'Para guardar falta: '+missing.join(', ')+'.':'Listo para guardar. La torre y las notas son opcionales.';
+      if(saveHint.textContent!==msg)saveHint.textContent=msg;
+      saveHint.classList.toggle('gv-cam-save-ready',!save.disabled);
     }
     function setHeading(e){const h=cameraHeading(e);if(h===null)return;sensorHeading=h;sensorAt=Date.now();queueRender();}
     function listenOrientation(){
@@ -226,7 +239,7 @@
       if(watch!==null&&navigator.geolocation)navigator.geolocation.clearWatch(watch);watch=null;
       if(sensorListening){root.removeEventListener('deviceorientationabsolute',setHeading,true);root.removeEventListener('deviceorientation',setHeading,true);sensorListening=false;}
       clearTimeout(rafTimer);rafTimer=null;
-      if(!photo)empty.hidden=false;
+      if(!photo){empty.hidden=false;empty.textContent=preparingPhoto?'Preparando foto…':'📷 Activa la cámara cuando estés detenido.';}
       updateStatus();
     }
     function receivePosition(pos){
@@ -234,6 +247,7 @@
       fix={lat:c.latitude,lon:c.longitude,accuracy:c.accuracy,at:pos.timestamp};queueRender();
     }
     async function startSensors(withCamera){
+      if(preparingPhoto)return;
       if(frozen){result.textContent='Pulsa Nueva foto para efectuar otra observación.';return;}
       const token=++epoch;
       if(watch!==null&&navigator.geolocation){navigator.geolocation.clearWatch(watch);watch=null;}
@@ -260,10 +274,10 @@
           if(token!==epoch||!dialog.open||currentPage!=='capture'){opened.getTracks().forEach(t=>t.stop());return;}
           stream=opened;video.srcObject=stream;video.hidden=false;empty.hidden=true;cross.hidden=false;
           await video.play().catch(()=>{});
-          cameraState.textContent='Apunta al activo y toma una foto cuando tengas la posición GPS.';
+          if(token===epoch&&!preparingPhoto&&!photo)cameraState.textContent='Apunta al activo y toma una foto cuando tengas la posición GPS.';
         }catch(e){
           if(token===epoch)cameraState.textContent='No se pudo activar la cámara. Revisa sus permisos o usa Tomar o elegir foto.';
-        }finally{start.disabled=false;updateStatus();}
+        }finally{start.disabled=preparingPhoto||!!photo;updateStatus();}
       }
       queueRender();
     }
@@ -273,41 +287,72 @@
       return new Promise((resolve,reject)=>{
         if(!w||!h){reject(Error('Imagen no disponible.'));return;}
         const scale=Math.min(1,1600/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*scale);c.height=Math.round(h*scale);
-        c.getContext('2d').drawImage(source,0,0,c.width,c.height);c.toBlob(b=>b?resolve(b):reject(Error('No se pudo preparar la foto.')),'image/jpeg',.84);
+        c.getContext('2d').drawImage(source,0,0,c.width,c.height);
+        const timeout=setTimeout(()=>reject(Error('La preparación de la foto tardó demasiado. Vuelve a intentarlo.')),30000);
+        try{c.toBlob(b=>{clearTimeout(timeout);b?resolve(b):reject(Error('No se pudo preparar la foto.'));},'image/jpeg',.84);}
+        catch(e){clearTimeout(timeout);reject(e);}
       });
     }
     function photoReady(blob,source,snapshot,at){
+      preparingPhoto=false;
       if(photoURL)URL.revokeObjectURL(photoURL);
       photo=blob;photoSource=source;photoAt=at;frozen=snapshot;photoURL=URL.createObjectURL(blob);
       image.src=photoURL;image.hidden=false;empty.hidden=true;reset.hidden=false;
       confirm.checked=false;stopSensors();start.disabled=true;locate.disabled=true;file.disabled=true;
-      cameraState.textContent=source==='camera'?'Foto capturada en este dispositivo.':'Foto elegida. Confirma que fue tomada en este punto.';
+      cameraState.textContent=source==='camera'?'Foto capturada en este dispositivo.':'Foto elegida. GPS de referencia del selector; confirma que la imagen corresponde a este punto.';
       result.textContent='Selecciona la línea candidata y confirma antes de guardar.';
       renderCandidates();
     }
-    async function takePhoto(){
-      if(!stream||!recent(fix)){result.textContent='Espera una posición GPS reciente antes de tomar la foto.';return;}
-      const token=epoch,snapshot={fix:{...fix},heading:heading(),autoHeading:autoHeading()},at=Date.now();
-      take.disabled=true;
-      try{const blob=await canvasBlob(video,video.videoWidth,video.videoHeight);if(dialog.open&&token===epoch)photoReady(blob,'camera',snapshot,at);}
-      catch(e){result.textContent=e.message;updateStatus();}
+    function beginPhoto(){
+      preparingPhoto=true;const token=++photoGeneration;
+      cameraState.textContent='Preparando foto…';result.textContent='No cierres ni recargues la página mientras se prepara la imagen.';
+      confirm.checked=false;start.disabled=true;updateStatus();return token;
     }
-    async function loadPhoto(fileBlob){
-      if(!recent(fix)){result.textContent='Activa/actualiza GPS antes de elegir la foto; no se guardarán coordenadas inventadas.';return;}
-      const token=epoch,snapshot={fix:{...fix},heading:heading(),autoHeading:autoHeading()},at=Date.now();
+    function failedPhoto(token,e){
+      if(token!==photoGeneration)return;
+      preparingPhoto=false;start.disabled=false;
+      empty.textContent='📷 Captura pendiente. Vuelve a activar la cámara.';cameraState.textContent='No se pudo preparar la fotografía. Vuelve a activar la cámara o elige una foto.';
+      result.textContent=e?.message||'La captura se interrumpió. Toma otra foto.';
+      updateStatus();
+    }
+    async function takePhoto(){
+      if(preparingPhoto||photo)return;
+      if(!stream||!recent(fix)){result.textContent='Espera una posición GPS reciente antes de tomar la foto.';return;}
+      const snapshot={fix:{...fix},heading:heading(),autoHeading:autoHeading()},at=Date.now();
+      const token=beginPhoto();
+      try{
+        // drawImage is synchronous: once pixels are on the canvas, the
+        // asynchronous JPEG completion belongs to the draft, not the stream.
+        const pending=canvasBlob(video,video.videoWidth,video.videoHeight);
+        stopSensors();
+        const blob=await pending;if(token===photoGeneration)photoReady(blob,'camera',snapshot,at);
+      }catch(e){failedPhoto(token,e);}
+    }
+    async function loadPhoto(fileBlob,picker){
+      if(preparingPhoto||photo)return;
+      const initial=picker|| (recent(fix)?{fix:{...fix},heading:heading(),autoHeading:autoHeading(),at:Date.now()}:null);
+      if(!initial){result.textContent='Activa/actualiza GPS antes de elegir la foto; no se guardarán coordenadas inventadas.';updateStatus();return;}
+      const {at,...snapshot}=initial,source=picker?'file (hora de apertura del selector; no EXIF)':'file (hora de selección; no EXIF)';
+      const token=beginPhoto();stopSensors();
       const url=URL.createObjectURL(fileBlob),img=new Image();
       try{
         await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('No se pudo leer esta fotografía.'));img.src=url;});
         const blob=await canvasBlob(img,img.naturalWidth,img.naturalHeight);
-        if(dialog.open&&token===epoch)photoReady(blob,'file (hora de selección, no EXIF)',snapshot,at);
-      }catch(e){result.textContent=e.message;}finally{URL.revokeObjectURL(url);}
+        if(token===photoGeneration)photoReady(blob,source,snapshot,at);
+      }catch(e){failedPhoto(token,e);}finally{URL.revokeObjectURL(url);}
     }
-    function resetPhoto(){
-      stopSensors();
+    function requestRetake(){
+      if(preparingPhoto||saving)return;
+      if(photo&&!root.confirm('¿Descartar la fotografía sin guardar y tomar otra?'))return;
+      // Conservar selección y notas en un retake, pero exigir confirmación nueva.
+      resetPhoto(true);
+    }
+    function resetPhoto(keepSelection=false){
+      preparingPhoto=false;photoGeneration++;pickerSnapshot=null;stopSensors();
       if(photoURL)URL.revokeObjectURL(photoURL);photoURL=null;image.removeAttribute('src');image.hidden=true;empty.hidden=false;
-      photo=frozen=photoAt=photoSource=null;selectedLine=selectedTower=null;confirm.checked=false;notes.value='';reset.hidden=true;
+      photo=frozen=photoAt=photoSource=null;if(!keepSelection){selectedLine=selectedTower=null;notes.value='';}confirm.checked=false;reset.hidden=true;
       start.disabled=false;locate.disabled=false;file.disabled=!recent(fix);
-      cameraState.textContent='Cámara desactivada. Activa cámara o GPS para una nueva observación.';
+      empty.textContent='📷 Activa la cámara cuando estés detenido.';cameraState.textContent='Cámara desactivada. Activa cámara o GPS para una nueva observación.';
       result.textContent='Los registros se guardan únicamente en este navegador.';
       renderCandidates();
     }
@@ -376,7 +421,7 @@
         historyMsg.textContent=rows.length+' observación'+(rows.length===1?'':'es')+' guardada'+(rows.length===1?'':'s')+' en este dispositivo.';
         for(const r of rows){
           const card=el('article',null,'gv-cam-record'),thumb=el('img');thumb.alt='Fotografía de '+r.line.name;const u=URL.createObjectURL(r.photo);historyURLs.push(u);thumb.src=u;thumb.loading='lazy';
-          const info=el('div',null,'gv-cam-record-info');info.append(el('strong',r.line.name),el('small',new Date(r.photoAt).toLocaleString('es-CL')+' · '+(r.photoSource==='camera'?'Captura':'Selección de foto')+' · '+(r.line.voltage||'Tensión no informada')),el('p','Observador: '+coord(r.observation.lat)+', '+coord(r.observation.lon)+' · ±'+Math.round(r.observation.accuracyM)+' m'));
+          const info=el('div',null,'gv-cam-record-info');info.append(el('strong',r.line.name),el('small',new Date(r.photoAt).toLocaleString('es-CL')+' · '+(r.photoSource==='camera'?'Captura':r.photoSource?.includes('apertura')?'GPS al abrir selector':'Selección de foto')+' · '+(r.line.voltage||'Tensión no informada')),el('p','Observador: '+coord(r.observation.lat)+', '+coord(r.observation.lon)+' · ±'+Math.round(r.observation.accuracyM)+' m'));
           if(r.tower)info.append(el('p','Torre del catastro: '+r.tower.name+' · '+coord(r.tower.latitude)+', '+coord(r.tower.longitude)));
           if(r.notes)info.append(el('p',r.notes));
           const actions=el('div',null,'gv-cam-actions');
@@ -393,8 +438,16 @@
       if(page==='history'){stopSensors();await loadHistory();}
       else{clearHistoryURLs();renderCandidates();}
     }
-    dialog.addEventListener('close',()=>{resetPhoto();clearHistoryURLs();});
-    document.addEventListener('visibilitychange',()=>{if(document.hidden&&dialog.open){stopSensors();cameraState.textContent='Cámara pausada al salir de la aplicación. Vuelve a activarla cuando estés listo.';}});
+    function pauseCamera(){
+      stopSensors();
+      if(preparingPhoto){cameraState.textContent='Preparando foto…';return;}
+      if(photo){cameraState.textContent='Foto conservada. Confirma la línea y guarda la observación.';return;}
+      cameraState.textContent='Cámara pausada. Vuelve a activarla o elige una foto.';
+    }
+    // Cerrar el diálogo conserva el borrador en esta pestaña. Una recarga
+    // puede perderlo; Guardar observación es el paso de persistencia local.
+    dialog.addEventListener('close',()=>{pauseCamera();clearHistoryURLs();if(photo)result.textContent='Foto sin guardar conservada en esta pestaña. Guarda antes de recargar.';});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden&&dialog.open)pauseCamera();});
     root.addEventListener('pagehide',stopSensors);
     ui={dialog,showPage,resetPhoto};return ui;
   }
