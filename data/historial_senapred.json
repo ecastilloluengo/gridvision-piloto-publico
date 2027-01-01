@@ -107,10 +107,10 @@
       "maxBrechaMin": 43
     },
     "2027-01-01": {
-      "consultas": 7,
+      "consultas": 23,
       "primera": "2027-01-01T00:01:10.524015-03:00",
-      "ultima": "2027-01-01T04:01:18.472179-03:00",
-      "maxBrechaMin": 40
+      "ultima": "2027-01-01T14:21:13.356948-03:00",
+      "maxBrechaMin": 41
     }
   },
   "eventos": {
@@ -556,7 +556,7 @@
           ],
           "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-magallanes-y-de-la-antartica-chilena-por-tormentas-electricas-2026-12-23-13-42-07",
           "primeraObservacion": "2026-12-25T18:41:06.528334-03:00",
-          "ultimaObservacion": "2027-01-01T04:01:18.472179-03:00"
+          "ultimaObservacion": "2027-01-01T14:21:13.356948-03:00"
         },
         "24d79314a59f2334cd6d9d67": {
           "titulo": "Monitoreo Alerta Temprana Preventiva para la región de Magallanes y de la Antártica Chilena por evento meteorológico",
@@ -631,7 +631,7 @@
           ],
           "url": "monitoreo-alerta-temprana-preventiva-para-la-region-de-magallanes-y-de-la-antartica-chilena-por-evento-meteorologico-2026-12-26-16-32-01",
           "primeraObservacion": "2026-12-29T22:31:33.368750-03:00",
-          "ultimaObservacion": "2027-01-01T04:01:18.472179-03:00"
+          "ultimaObservacion": "2027-01-01T14:21:13.356948-03:00"
         }
       },
       "dias": {
@@ -698,7 +698,7 @@
           ],
           "url": "se-declara-alerta-temprana-preventiva-para-las-provincias-de-magallanes-y-ultima-esperanza-por-amenaza-de-incendios-forestales-2026-12-31-16-18-22",
           "primeraObservacion": "2026-12-31T16:41:07.505025-03:00",
-          "ultimaObservacion": "2027-01-01T04:01:18.472179-03:00"
+          "ultimaObservacion": "2027-01-01T14:21:13.356948-03:00"
         }
       },
       "dias": {
@@ -713,7 +713,7 @@
       }
     }
   },
-  "ultimoCommit": "88da0d52b0a642327057b1fbf6d26ac837c5ec43",
-  "ultimaConsulta": "2027-01-01T04:01:18.472179-03:00",
+  "ultimoCommit": "14fc40cec4b188600bac57e84b3b09e2a7a61b2e",
+  "ultimaConsulta": "2027-01-01T14:21:13.356948-03:00",
   "omitidas": 0
 }
