@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2027-01-01 14:46",
+  "catalogoActualizadoEn": "2027-01-01 18:32",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2027-01-01T21:30:27+00:00",
+  "ultimaConsultaExitosa": "2027-01-01T21:40:27+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "7f8e4ac73e8e73fc97515c792af86f50580cc8027f94be6aee8a64fc6ffb2fd2",
-    "bytes": 870513
+    "sha256": "18b878d1c5b827770be19fc20ac556ef6a4d8c484c9f50a224e91a5a1af1a1e5",
+    "bytes": 835809
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -146,26 +146,6 @@
       "archivoDocumento": "data/dmc/A729_2026_documento.json"
     },
     {
-      "codigo": "A727/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Altas Temperaturas",
-      "titulo": "Altas Temperaturas en zonas de la región de Atacama",
-      "desdeTexto": "la tarde del miércoles 30 de diciembre del 2026",
-      "hastaTexto": "la noche del viernes 01 de enero del 2027",
-      "fechaInicioDia": "2026-12-30",
-      "fechaFinDia": "2027-01-01",
-      "fechaEmision": "2026-12-29T17:09:00-03:00",
-      "regiones": [
-        "Atacama"
-      ],
-      "numeroPoligonos": 2,
-      "archivoGeojson": "data/dmc/A727_2026.geojson",
-      "archivoCobertura": "data/dmc/A727_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A727_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A727_2026_documento.json"
-    },
-    {
       "codigo": "AA218/2026",
       "tipo": "Alerta",
       "fenomeno": "Altas Temperaturas",
@@ -213,5 +193,5 @@
       "archivoDocumento": "data/dmc/AA217-1_2026_documento.json"
     }
   ],
-  "generadoEn": "2027-01-01T14:46:51.979466-03:00"
+  "generadoEn": "2027-01-01T18:40:27.255006-03:00"
 }
