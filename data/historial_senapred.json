@@ -107,10 +107,10 @@
       "maxBrechaMin": 43
     },
     "2027-01-01": {
-      "consultas": 23,
+      "consultas": 32,
       "primera": "2027-01-01T00:01:10.524015-03:00",
-      "ultima": "2027-01-01T14:21:13.356948-03:00",
-      "maxBrechaMin": 41
+      "ultima": "2027-01-01T20:31:24.500494-03:00",
+      "maxBrechaMin": 46
     }
   },
   "eventos": {
@@ -556,7 +556,7 @@
           ],
           "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-magallanes-y-de-la-antartica-chilena-por-tormentas-electricas-2026-12-23-13-42-07",
           "primeraObservacion": "2026-12-25T18:41:06.528334-03:00",
-          "ultimaObservacion": "2027-01-01T14:21:13.356948-03:00"
+          "ultimaObservacion": "2027-01-01T20:31:24.500494-03:00"
         },
         "24d79314a59f2334cd6d9d67": {
           "titulo": "Monitoreo Alerta Temprana Preventiva para la región de Magallanes y de la Antártica Chilena por evento meteorológico",
@@ -631,7 +631,7 @@
           ],
           "url": "monitoreo-alerta-temprana-preventiva-para-la-region-de-magallanes-y-de-la-antartica-chilena-por-evento-meteorologico-2026-12-26-16-32-01",
           "primeraObservacion": "2026-12-29T22:31:33.368750-03:00",
-          "ultimaObservacion": "2027-01-01T14:21:13.356948-03:00"
+          "ultimaObservacion": "2027-01-01T16:21:00.494625-03:00"
         }
       },
       "dias": {
@@ -698,7 +698,7 @@
           ],
           "url": "se-declara-alerta-temprana-preventiva-para-las-provincias-de-magallanes-y-ultima-esperanza-por-amenaza-de-incendios-forestales-2026-12-31-16-18-22",
           "primeraObservacion": "2026-12-31T16:41:07.505025-03:00",
-          "ultimaObservacion": "2027-01-01T14:21:13.356948-03:00"
+          "ultimaObservacion": "2027-01-01T20:31:24.500494-03:00"
         }
       },
       "dias": {
@@ -711,9 +711,40 @@
           "PEVP": "ATP"
         }
       }
+    },
+    "9dfdf98dd4e85c1ac66dbc92": {
+      "inicio": "2027-01-01",
+      "region": "Región de los Lagos",
+      "regionClave": "region de los lagos",
+      "enlaces": [
+        "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-tormentas-electricas-2027-01-01-18-05-38"
+      ],
+      "publicaciones": {
+        "a7e1deea0477689e362f2da9": {
+          "titulo": "Se declara Alerta Temprana Preventiva para la Región de Los Lagos por tormentas eléctricas",
+          "fecha": "2027-01-01T18:03:19.191900-03:00",
+          "nivel": "ATP",
+          "estado": "VIGENTE",
+          "riesgo": "Tormentas eléctricas",
+          "riesgoClave": "tormentas electricas",
+          "activos": [
+            "Capullo",
+            "Pulelfu"
+          ],
+          "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-tormentas-electricas-2027-01-01-18-05-38",
+          "primeraObservacion": "2027-01-01T18:21:03.101339-03:00",
+          "ultimaObservacion": "2027-01-01T20:31:24.500494-03:00"
+        }
+      },
+      "dias": {
+        "2027-01-01": {
+          "Capullo": "ATP",
+          "Pulelfu": "ATP"
+        }
+      }
     }
   },
-  "ultimoCommit": "14fc40cec4b188600bac57e84b3b09e2a7a61b2e",
-  "ultimaConsulta": "2027-01-01T14:21:13.356948-03:00",
+  "ultimoCommit": "530aef0f17037f3708a38508ca4385d49dac7406",
+  "ultimaConsulta": "2027-01-01T20:31:24.500494-03:00",
   "omitidas": 0
 }
