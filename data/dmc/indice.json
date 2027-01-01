@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2027-01-01 12:32",
+  "catalogoActualizadoEn": "2027-01-01 14:46",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2027-01-01T17:40:24+00:00",
+  "ultimaConsultaExitosa": "2027-01-01T17:46:52+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "a7508c0fe492818a8b7da46077120e05e3da2c16562cce44f24725efda9b40d3",
-    "bytes": 941507
+    "sha256": "7f8e4ac73e8e73fc97515c792af86f50580cc8027f94be6aee8a64fc6ffb2fd2",
+    "bytes": 870513
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -77,6 +77,32 @@
       "archivoDocumento": "data/dmc/A728_2026_documento.json"
     },
     {
+      "codigo": "A715-9/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Altas Temperaturas en zonas desde la región de Coquimbo a la región del Biobío",
+      "desdeTexto": "la tarde del viernes 01 de enero del 2027",
+      "hastaTexto": "la tarde del sábado 02 de enero del 2027",
+      "fechaInicioDia": "2027-01-01",
+      "fechaFinDia": "2027-01-02",
+      "fechaEmision": "2027-01-01T14:41:00-03:00",
+      "regiones": [
+        "Biobío",
+        "Coquimbo",
+        "Maule",
+        "Metropolitana",
+        "O’Higgins",
+        "Valparaíso",
+        "Ñuble"
+      ],
+      "numeroPoligonos": 16,
+      "archivoGeojson": "data/dmc/A715-9_2026.geojson",
+      "archivoCobertura": "data/dmc/A715-9_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A715-9_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A715-9_2026_documento.json"
+    },
+    {
       "codigo": "A1/2027",
       "tipo": "Aviso",
       "fenomeno": "Tormentas Eléctricas",
@@ -118,32 +144,6 @@
       "archivoImpactos": "data/dmc/A729_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A729_2026_documento.json"
-    },
-    {
-      "codigo": "A715-8/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Altas Temperaturas",
-      "titulo": "Altas Temperaturas en zonas desde la región de Coquimbo a la región del Biobío",
-      "desdeTexto": "la tarde del miércoles 30 de diciembre del 2026",
-      "hastaTexto": "la tarde del sábado 02 de enero del 2027",
-      "fechaInicioDia": "2026-12-30",
-      "fechaFinDia": "2027-01-02",
-      "fechaEmision": "2026-12-30T11:49:00-03:00",
-      "regiones": [
-        "Biobío",
-        "Coquimbo",
-        "Maule",
-        "Metropolitana",
-        "O’Higgins",
-        "Valparaíso",
-        "Ñuble"
-      ],
-      "numeroPoligonos": 22,
-      "archivoGeojson": "data/dmc/A715-8_2026.geojson",
-      "archivoCobertura": "data/dmc/A715-8_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A715-8_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A715-8_2026_documento.json"
     },
     {
       "codigo": "A727/2026",
@@ -213,5 +213,5 @@
       "archivoDocumento": "data/dmc/AA217-1_2026_documento.json"
     }
   ],
-  "generadoEn": "2027-01-01T12:40:27.733028-03:00"
+  "generadoEn": "2027-01-01T14:46:51.979466-03:00"
 }
