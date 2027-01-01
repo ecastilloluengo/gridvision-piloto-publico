@@ -11,7 +11,7 @@
   let saved=null,selected=null,assets=false,gpsWarning="";
   const header=el('div','','gv-terreno-header');header.hidden=true;header.setAttribute('aria-label','Controles de vista Terreno');
   const heading=el('div','','gv-terreno-heading');
-  const title=el('strong','GridVision · Terreno');const hint=el('small','Mapa de consulta · sin rutas guiadas');heading.append(title,hint);
+  const title=el('strong','GridVision · Terreno');const hint=el('small','Sin clima · mapa de consulta, sin rutas guiadas');heading.append(title,hint);
   const exitButton=btn('Volver',()=>leave(),'gv-terreno-back');header.append(heading,exitButton);
   const bar=el('div','','gv-terreno-bar');bar.hidden=true;
   const status=el('div','GPS desactivado','gv-terreno-status');status.setAttribute('role','status');
@@ -25,16 +25,12 @@
   const top=el('div','','gv-terreno-line-top'),label=el('strong','Línea seleccionada');
   const close=btn('×',()=>clearLine(),'gv-terreno-close');close.setAttribute('aria-label','Cerrar información de línea');
   top.append(label,close);
-  const name=el('h2',''),detail=el('p',''),full=btn('Ficha completa',()=>{
-    const item=selected;if(!item)return;
-    leave();
-    // A previously filtered-out line should not leave the full view on an
-    // unrelated record. Open only if it was visible, otherwise restore it via existing search.
+  const name=el('h2',''),detail=el('p',''),full=btn('Ficha eléctrica',()=>{
+    const item=selected;if(!item||!active())return;
+    // Inspect the electrical popup inside Terreno. Only Volver exits this mode.
+    sheet.hidden=true;
+    blockWeather();
     if(map.hasLayer(item.entry.layer))item.entry.layer.openPopup(item.ll);
-    else {
-      const input=document.getElementById('buscador-activos');
-      if(input){input.value=item.entry.name;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();}
-    }
   });
   sheet.append(top,name,detail,full);main.append(header,bar,sheet);
   const sizeBar=()=>{if(!bar.hidden) main.style.setProperty('--gv-terreno-bar-height',bar.offsetHeight+'px');};
@@ -46,6 +42,10 @@
   const active=()=>!!saved;
   const groupList=()=>{const list=Object.entries(capas),stll=window.GridVisionSTLL?.getLayers?.();if(stll)for(const k of ['estructuras','numeros','accesos'])list.push(['stll-'+k,stll[k]]);return list;};
   const baseList=()=>[mapaCalles,mapaClaro,mapaSatelitalHD,mapaSatelital,mapaGoogleSatelite];
+  function blockWeather(){
+    window.GridVisionModoClima?.setSuspended?.(true);
+    window.GridVisionClima?.ocultar?.();window.GridVisionClimaLineas?.ocultar?.();
+  }
   function clearLine(){selected=null;sheet.hidden=true;window.GridVisionElectricHover?.clearSelection(map);}
   function showLine(entry,ll){
     if(!active())return;
@@ -109,8 +109,7 @@
       else if(map.hasLayer(group))map.removeLayer(group);
     }
     map.closePopup();clearLine();
-    window.GridVisionClima?.ocultar?.();window.GridVisionClimaLineas?.ocultar?.();
-    window.GridVisionModoClima?.setSuspended?.(true);
+    blockWeather();
     if(saved.dmcPane)saved.dmcPane.style.display='none';
     // If the user already chose offline cartography, do not replace it.
     if(navigator.onLine&&!national&&originalBase!==mapaCalles){
@@ -138,6 +137,12 @@
     trigger.focus({preventScroll:true});
   }
   trigger.addEventListener('click',enter);trigger.disabled=false;
+  // Defensive against a late or previously cached weather popup, not electrical or GPS popups.
+  map.on('popupopen',event=>{
+    if(!active())return;
+    blockWeather();
+    if(event.popup?.options?.className?.includes('gv-popup-clima')) map.closePopup(event.popup);
+  });
   window.addEventListener('gridvision:gps-state',updateGPS);
   window.addEventListener('online',updateGPS);window.addEventListener('offline',updateGPS);
   window.addEventListener('pageshow',updateGPS);

@@ -17,7 +17,7 @@
     let bloqueadas = 0;
     let generacion = 0;
 
-    const habilitado = () => activo && navigator.onLine;
+    const habilitado = () => activo && navigator.onLine && !suspendido && !window.GridVisionTerreno?.active?.();
 
     function render() {
         document.documentElement.classList.toggle(

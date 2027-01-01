@@ -41,3 +41,6 @@
 .gv-touch-choices button small{margin-top:3px;color:#4d6879;font-size:12px}
 
 @media(max-width:500px){.gv-terreno-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.gv-terreno-buttons button{width:100%}}
+
+/* Hard UI isolation when Terreno is active, including late weather layer popups. */
+.gv-terreno-activo #panel-clima,.gv-terreno-activo #panel-clima-linea,.gv-terreno-activo .leaflet-popup.gv-popup-clima,.gv-terreno-activo .gv-marca-tramo,.gv-terreno-activo .popup-boton-localizar-falla{display:none!important}
