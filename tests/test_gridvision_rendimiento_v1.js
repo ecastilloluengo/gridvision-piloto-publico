@@ -27,7 +27,7 @@ function testStart(){
   assert(!between(app,'async function iniciarGridVision()', 'function normalizarBusqueda').includes('mapa.fitBounds'));
   assert.equal((between(app,'function crearMapaSatelitalEsri()', 'const GOOGLE_BACKEND_BASE').match(/updateWhenIdle: true/g)||[]).length,2);
   assert(html.includes('app.js?v=gv-rendimiento-v1-20261223'));
-  assert(html.includes('gridvision-nav.js?v=gv-nav-offline-incremental-v2-20261231'));
+  assert(html.includes('gridvision-nav.js?v=gv-nav-terreno-v1-20270101'));
   console.log('OK: encuadre inicial único, enlaces y carga de mosaicos.');
 }
 function testLegacy(){

@@ -39,6 +39,7 @@
     if (!statusEl) return;
     setText(statusEl,message);
     setAttr(statusEl,'data-kind',kind);
+    if (window.GridVisionTerreno?.active()) window.dispatchEvent(new CustomEvent('gridvision:gps-state',{detail:{mode:gpsMode,fix:lastFix,message,kind}}));
     if (offlineMenuBtn) {
       setAttr(offlineMenuBtn,'data-kind',kind);
       setAttr(offlineMenuBtn,'title','Navegación y SEN offline · ' + message);
@@ -83,6 +84,7 @@
     // Solo "Mi ubicación" cambia el zoom. No provocar un nuevo moveend
     // (mosaicos, etiquetas y otros controles) con cada lectura estacionaria.
     if (initial) map.setView(latlng, Math.min(17,map.getMaxZoom()), {animate:false});
+    else if(center&&first&&window.GridVisionTerreno?.active()&&map.getZoom()<13) map.setView(latlng,Math.min(15,map.getMaxZoom()),{animate:false});
     else if (center) {
       const pixel=map.latLngToContainerPoint(latlng), size=map.getSize();
       if(first || Math.hypot(pixel.x-size.x/2,pixel.y-size.y/2)>=3)
@@ -504,7 +506,7 @@
   });
   window.addEventListener('online',()=>{offlineStyle();status('Conexion recuperada. Recarga para actualizar clima y alertas.','warning');void refreshOfflineState();});
   window.addEventListener('pagehide',()=>{clearGps();liveObserver.disconnect();});
-  window.GridVisionNavigationV1={version:VERSION,prepareOffline,stopFollow,refreshOfflineState};
+  window.GridVisionNavigationV1={version:VERSION,prepareOffline,stopFollow,refreshOfflineState,toggleFollow,locateOnce,getGPSState:()=>({mode:gpsMode,fix:lastFix}),recenter(){if(lastFix)map.setView([lastFix.lat,lastFix.lon],Math.max(15,map.getZoom()),{animate:false});}};
   window.addEventListener('pageshow',event=>{
     // La carga inicial ya verifica tras registrar el SW. Solo repetir al
     // volver desde la caché de navegación, donde pagehide pausó el observer.

@@ -17,6 +17,7 @@ function corregirLineas(datos) {
  feature.properties.observacion_stll = "Continuidad STS–E22; ramal antiguo separado en capa STLL";
  return true;
 }
+let installedLayers=null;
 function instalar(mapa, control, indice) {
  const trazado=L.layerGroup(), estructuras=L.layerGroup(), numeros=L.layerGroup(), accesos=L.layerGroup();
  control.addOverlay(trazado,"STLL · trazado");
@@ -26,17 +27,20 @@ function instalar(mapa, control, indice) {
  const popup=(titulo,xy,detalle="") => `<strong>${titulo}</strong><br>${detalle}<br>Latitud: ${xy[1].toFixed(7)}<br>Longitud: ${xy[0].toFixed(7)}<br><a href="https://www.google.com/maps?q=${xy[1]},${xy[0]}" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>`;
  const coords=data.points.map(p=>latlng(p.xy));
  const conectado=L.polyline(coords.slice(21),{color:"#e53935",weight:4,opacity:0.95}).addTo(trazado);
+ window.GridVisionElectricHover?.register(mapa,conectado,"STLL · E22–E113");
  conectado.bindPopup("<strong>STLL · E22–E113</strong><br>Conexión con STS en E22.<br>Fuente: KMZ aportado por Operaciones.");
  const antiguo=coords.slice(0,22).map(p=>p.slice());
  // Separacion cartografica de 12 m: no representa una distancia fisica medida.
  const fin=antiguo[21], prev=antiguo[20], d=mapa.distance(fin,prev);
  const f=Math.min(12/d,0.25);
  antiguo[21]=[fin[0]+(prev[0]-fin[0])*f,fin[1]+(prev[1]-fin[1])*f];
- L.polyline(antiguo,{color:"#64748b",weight:3,dashArray:"8 6"}).addTo(trazado)
+ const desconectado=L.polyline(antiguo,{color:"#64748b",weight:3,dashArray:"8 6"}).addTo(trazado)
   .bindPopup("<strong>STLL · E1–E22</strong><br>Desconectado en E22 según Operaciones.<br>La separación de 12 m es solo gráfica. Estado de energización no informado.");
+ window.GridVisionElectricHover?.register(mapa,desconectado,"STLL · E1–E22");
  for(const p of data.points){
   const is22=p.name==="22";
   const marker=L.circleMarker(latlng(p.xy),{radius:is22?7:5,color:is22?"#111827":"#334155",weight:2,fillColor:is22?"#fbbf24":"#ffffff",fillOpacity:1}).addTo(estructuras);
+  window.GridVisionElectricHover?.register(mapa,marker,"STLL · E"+p.name);
   marker.bindTooltip(`STLL · E${p.name}`);
   marker.bindPopup(popup(`STLL · Estructura ${p.name}`,p.xy,is22?"Conexión con STS. Ramal E1–E21 desconectado aquí.":"Posición original del KMZ STLL."));
   L.marker(latlng(p.xy),{interactive:false,keyboard:false,icon:L.divIcon({className:"stll-label",html:`<span style="display:inline-block;background:white;color:#111827;border:1px solid #64748b;border-radius:3px;padding:1px 3px;font:600 11px sans-serif;white-space:nowrap">E${p.name}</span>`,iconAnchor:[-8,10]})}).addTo(numeros);
@@ -44,7 +48,8 @@ function instalar(mapa, control, indice) {
  }
  for(const p of data.access) L.circleMarker(latlng(p.xy),{radius:6,color:"#0369a1",fillColor:"#38bdf8",fillOpacity:1}).bindPopup(popup(`STLL · ${p.name}`,p.xy,"Acceso indicado en KMZ.")).addTo(accesos);
  estructuras.addTo(mapa);
- return {trazado,estructuras,numeros,accesos};
+ installedLayers={trazado,estructuras,numeros,accesos};
+ return installedLayers;
 }
-return {corregirLineas,instalar};
+return {corregirLineas,instalar,getLayers:()=>installedLayers};
 })();
