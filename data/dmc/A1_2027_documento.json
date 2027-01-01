@@ -1,0 +1,14 @@
+{
+  "codigo": "A1/2027",
+  "tipo": "Aviso",
+  "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
+  "fenomeno": "Tormentas Eléctricas",
+  "emisionTexto": "Viernes 1 de enero del 2027 a las 12:27 hrs.",
+  "condicionSinoptica": "Inestabilidad atmosférica",
+  "desde": "la tarde del sábado 02 de enero del 2027",
+  "hasta": "la noche del sábado 02 de enero del 2027",
+  "observacion": "",
+  "textoZonaAfecta": "La Araucanía (Valle, Precordillera, Cordillera)\nLos Ríos (Precordillera, Cordillera)\nLos Lagos (Precordillera, Cordillera)",
+  "tablaTitulo": "",
+  "tablaFilas": []
+}
