@@ -473,7 +473,14 @@
         return datos;
     }
 
+    function climaPermitido() {
+        return !window.GridVisionTerreno?.active?.()
+            && !document.body?.classList.contains("gv-terreno-activo")
+            && (window.GridVisionModoClima?.enabled() ?? navigator.onLine);
+    }
+
     function mostrarEstado(estado, mensaje = "") {
+        if (!climaPermitido()) { ocultar(); return; }
         elemento("panel-clima-linea").hidden = false;
         elemento("linea-clima-cargando").hidden =
             estado !== "cargando";
@@ -576,6 +583,7 @@ return contenedor;
     }
 
     function dibujarTramos(resultados) {
+        if (!climaPermitido()) { ocultar(); return; }
                 capaAnalisis.clearLayers();
 
         resultados.forEach((resultado) => {
@@ -612,7 +620,7 @@ L.marker(puntoInicio, {
 }).addTo(capaAnalisis);
 
             if (resultado.disponible) {
-                linea.bindPopup(crearPopupTramo(resultado));
+                linea.bindPopup(crearPopupTramo(resultado), {className:"gv-popup-clima"});
             }
 
             linea.on("mouseover", () => {
@@ -703,6 +711,7 @@ L.marker(puntoInicio, {
     }
 
     function actualizarAnalisis() {
+        if (!climaPermitido()) { ocultar(); return; }
         if (!analisisActivo) {
             return;
         }
@@ -801,7 +810,7 @@ mostrarEstado("contenido");
     }
 
     async function seleccionarLinea(feature) {
-        if (!(window.GridVisionModoClima?.enabled() ?? navigator.onLine)) {
+        if (!climaPermitido()) {
             ocultar();
             return;
         }
@@ -826,6 +835,7 @@ mostrarEstado("contenido");
         }
 
         controladorActivo = new AbortController();
+        const solicitud = controladorActivo;
         analisisActivo = null;
         capaAnalisis.clearLayers();
 
@@ -847,7 +857,7 @@ mostrarEstado("contenido");
                 controladorActivo.signal
             );
 
-            if (!(window.GridVisionModoClima?.enabled() ?? navigator.onLine)) return;
+            if (solicitud !== controladorActivo || !climaPermitido()) return;
             analisisActivo = {
                 feature,
                 longitudTotalKm: segmentacion.longitudTotalKm,
@@ -857,7 +867,7 @@ mostrarEstado("contenido");
 
             actualizarAnalisis();
         } catch (error) {
-            if (error.name === "AbortError") {
+            if (solicitud !== controladorActivo || !climaPermitido() || error.name === "AbortError") {
                 return;
             }
 

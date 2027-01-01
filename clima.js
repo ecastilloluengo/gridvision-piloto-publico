@@ -29,7 +29,14 @@ const CODIGOS_TORMENTA = new Set([95, 96, 99]);
         return document.getElementById(id);
     }
 
+    function climaPermitido() {
+        return !window.GridVisionTerreno?.active?.()
+            && !document.body?.classList.contains("gv-terreno-activo")
+            && (window.GridVisionModoClima?.enabled() ?? navigator.onLine);
+    }
+
     function mostrarEstado(estado) {
+        if (!climaPermitido()) { ocultar(); return; }
         elemento("panel-clima").hidden = false;
         elemento("clima-vacio").hidden =
             estado !== "vacio";
@@ -662,7 +669,7 @@ escribirAlertaExtendida(
     }
 
     async function seleccionarActivo(feature) {
-        if (!(window.GridVisionModoClima?.enabled() ?? navigator.onLine)) {
+        if (!climaPermitido()) {
             ocultar();
             return;
         }
@@ -682,6 +689,7 @@ escribirAlertaExtendida(
         }
 
         controladorActivo = new AbortController();
+        const solicitud = controladorActivo;
 
         elemento("clima-activo").textContent =
             propiedades.nombre || "Activo sin nombre";
@@ -708,7 +716,7 @@ escribirAlertaExtendida(
             }
 
             const datos = await respuesta.json();
-            if (!(window.GridVisionModoClima?.enabled() ?? navigator.onLine)) return;
+            if (solicitud !== controladorActivo || !climaPermitido()) return;
 
 escribirActual(datos);
 escribirPronostico(datos);
@@ -729,7 +737,7 @@ window.dispatchEvent(
 );
 mostrarEstado("contenido");
         } catch (error) {
-            if (error.name === "AbortError") {
+            if (solicitud !== controladorActivo || !climaPermitido() || error.name === "AbortError") {
                 return;
             }
 
