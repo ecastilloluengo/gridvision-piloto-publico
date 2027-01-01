@@ -31,7 +31,7 @@ const api=vm.runInNewContext('let preparing=false,stateSequence=0,stateCheck=nul
 (async()=>{
   // Both Chile and Fire use the same button handler and cache.
   for(const page of ['index.html','gridvision-fire.html']){
-    assert(fs.readFileSync(path.join(repo,page),'utf8').includes(script.split('/').pop()+'?v=gv-nav-offline-incremental-v2-20261231'));
+    assert(fs.readFileSync(path.join(repo,page),'utf8').includes(script.split('/').pop()+'?v='+(page==='index.html'?'gv-nav-terreno-v1-20270101':'gv-nav-offline-incremental-v2-20261231')));
   }
   // Initial inventory: check real page dependencies and full package.
   for(const page of ['index.html','gridvision-fire.html','gridvision-vulcano.html']){

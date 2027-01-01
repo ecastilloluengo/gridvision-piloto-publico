@@ -91,6 +91,7 @@
 
 <link rel="stylesheet" href="components/gridvision-nav/gridvision-modo-clima.css?v=2141-integrado">
   <link rel="stylesheet" href="components/gridvision-nav/gridvision-osm-zonas-v1.css?v=1">
+  <link rel="stylesheet" href="components/gridvision-nav/gridvision-terreno-v1.css?v=1">
 </head>
 
 <body>
@@ -165,6 +166,7 @@
                 Filtros
             </button>
 <div id="contenedor-centro-alertas"></div>
+            <button id="gv-terreno-abrir" class="boton-header-gridvision" type="button" disabled aria-pressed="false" title="Vista simplificada para terreno">🧭 Terreno</button>
             <details id="gv-vista">
     <summary title="Control de paneles">
         &#9638; Vista
@@ -662,7 +664,7 @@
         <div id="contenedor-administracion-accesos"></div>
 </main>
 
-<script src="components/gridvision-nav/gridvision-modo-clima.js?v=2143"></script>
+<script src="components/gridvision-nav/gridvision-modo-clima.js?v=2144-terreno"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 
 <script src="piloto.js"></script>
@@ -679,17 +681,18 @@
 <script src="components/senapred/senapred.js?v=gv-v201-20261112"></script>
 <script src="components/panel-operacional.js?v=gv-v21"></script>
 <script src="components/google-streetview.js?v=9"></script>
-<script src="components/stll/stll.js?v=20261019-1"></script>
-<script src="components/gridvision-nav/gridvision-electric-hover.js?v=1"></script>
+<script src="components/stll/stll.js?v=20270101-1"></script>
+<script src="components/gridvision-nav/gridvision-electric-hover.js?v=2"></script>
 <script src="app.js?v=gv-rendimiento-v1-20261223"></script>
 <script src="gridvision-medidor-lineas-v01/gridvision-medidor-lineas.js?v=2131"></script>
 <script src="gridvision-medidor-lineas-v01/integracion-gridvision.js?v=2131"></script>
-<script src="components/dmc/dmc.js?v=gv-dmc-v14"></script>
+<script src="components/dmc/dmc.js?v=gv-dmc-v14-terreno"></script>
 <script src="components/medicion/medicion.js?v=1"></script>
 <script src="components/medicion/medicion-unificada-v01.js?v=20261022-04"></script>
 <script src="components/buscador-coordenadas.js?v=1"></script>
   <script src="components/gridvision-nav/gridvision-base-offline.js?v=gv-base-v201-20261112"></script>
   <script src="components/gridvision-nav/gridvision-osm-zonas-v1.js?v=1"></script>
-  <script src="components/gridvision-nav/gridvision-nav.js?v=gv-nav-offline-incremental-v2-20261231"></script>
+  <script src="components/gridvision-nav/gridvision-nav.js?v=gv-nav-terreno-v1-20270101"></script>
+  <script src="components/gridvision-nav/gridvision-terreno-v1.js?v=1"></script>
 </body>
 </html>

@@ -10,6 +10,7 @@
         if (localStorage.getItem(KEY) === 'sin') preferencia = 'sin';
     } catch (_) {}
 
+    let suspendido = false;
     let activo = preferencia === 'con' && navigator.onLine;
     let controlador = new AbortController();
     let solicitudes = 0;
@@ -35,7 +36,7 @@
     }
 
     function sincronizar() {
-        const siguiente = preferencia === 'con' && navigator.onLine;
+        const siguiente = preferencia === 'con' && navigator.onLine && !suspendido;
 
         if (siguiente !== activo) {
             controlador.abort();
@@ -115,6 +116,7 @@
         version: VERSION,
         enabled: habilitado,
         setMode: seleccionar,
+        setSuspended(valor) { suspendido=Boolean(valor); sincronizar(); },
         fetch: consultar,
         get preferencia() { return preferencia; },
         get modo() { return habilitado() ? 'con' : 'sin'; },

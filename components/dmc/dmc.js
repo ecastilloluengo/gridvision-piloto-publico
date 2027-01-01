@@ -544,6 +544,7 @@
                       ({alarma:0,alerta:1,aviso:2})[obtenerNivel(b.tipo)]);
     }
     function clickCobertura(evt) {
+        if (window.GridVisionTerreno?.active()) return false;
         if (!capaDmc || !window.GridVisionMapa?.hasLayer(capaDmc)) return false;
         const encontrados = documentosEnPunto(evt.latlng);
         if (!encontrados.length) return false;

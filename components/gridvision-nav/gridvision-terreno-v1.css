@@ -1,0 +1,43 @@
+/* GridVision Terreno · a clean, reversible view on the existing SEN map. */
+#gv-terreno-abrir{min-height:42px;background:#175875;color:#fff;border-color:#6bb4cb;font-weight:700}
+.gv-terreno-header[hidden],.gv-terreno-bar[hidden],.gv-terreno-line[hidden]{display:none!important}
+.gv-terreno-activo>header.gv-unified-header{display:none!important}
+.gv-terreno-activo main{height:100dvh;min-height:0;flex:1}
+.gv-terreno-activo main>.panel-busqueda,.gv-terreno-activo main>#panel-filtros,.gv-terreno-activo main>#panel-inventario,
+.gv-terreno-activo main>.panel-clima,.gv-terreno-activo main>.leyenda-tension,
+.gv-terreno-activo main>#contenedor-alertas-senapred,.gv-terreno-activo main>#contenedor-avisos-dmc,
+.gv-terreno-activo main>#contenedor-panel-operacional,.gv-terreno-activo main>#contenedor-localizador-fallas,
+.gv-terreno-activo main>#contenedor-acerca-gridvision,.gv-terreno-activo main>#contenedor-administracion-accesos,
+.gv-terreno-activo .leaflet-control-layers,.gv-terreno-activo .gv-nav-panel,.gv-terreno-activo .control-medicion,
+.gv-terreno-activo .leaflet-dmcAvisos-pane,.gv-terreno-activo .leaflet-dmc-avisos-pane,.gv-terreno-activo .gvmx-menu,.gv-terreno-activo .gvmx-result{display:none!important}
+.gv-terreno-activo #mapa .leaflet-top{top:76px}
+.gv-terreno-activo #mapa .leaflet-bottom.leaflet-left{bottom:132px}
+.gv-terreno-activo #mapa .leaflet-control-zoom a{width:46px;height:46px;line-height:46px;font-size:25px}
+.gv-terreno-header,.gv-terreno-bar,.gv-terreno-line{position:absolute;z-index:1000;color:#132b3c;background:rgba(255,255,255,.97);border:1px solid #b6cbd6;border-radius:14px;box-shadow:0 4px 16px #10253535;font:14px/1.3 system-ui,sans-serif}
+.gv-terreno-header{display:flex;align-items:center;justify-content:space-between;gap:12px;top:max(8px,env(safe-area-inset-top));left:10px;right:10px;padding:10px 12px}
+.gv-terreno-heading{min-width:0}.gv-terreno-heading strong{display:block;font-size:17px}.gv-terreno-heading small{display:block;color:#536c7d;font-size:12px;margin-top:2px}
+.gv-terreno-header button,.gv-terreno-bar button,.gv-terreno-line button{border:1px solid #b6cbd6;border-radius:9px;color:#163d53;background:#eef6fa;min-height:44px;padding:8px 12px;font:700 14px system-ui,sans-serif;cursor:pointer}
+.gv-terreno-header button:focus-visible,.gv-terreno-bar button:focus-visible,.gv-terreno-line button:focus-visible,.gv-touch-choices button:focus-visible{outline:3px solid #1586b0;outline-offset:2px}
+.gv-terreno-bar{left:10px;right:10px;bottom:max(22px,calc(env(safe-area-inset-bottom) + 14px));padding:10px}
+.gv-terreno-buttons{display:flex;flex-wrap:wrap;gap:7px}.gv-terreno-buttons button{flex:1 1 100px;min-width:0}
+.gv-terreno-buttons .gv-terreno-gps{background:#125e92;color:#fff;border-color:#125e92}
+.gv-terreno-buttons button[aria-pressed=true]{background:#d9eef8;border-color:#268dcc;color:#164d78}
+.gv-terreno-status{font-size:13px;font-weight:650;color:#254a60;margin-bottom:7px;overflow-wrap:anywhere}
+.gv-terreno-safety{display:block;color:#566d79;font-size:11px;margin-top:7px}
+.gv-terreno-line{bottom:calc(var(--gv-terreno-bar-height,160px) + max(22px,calc(env(safe-area-inset-bottom) + 14px)) + 8px);left:10px;right:10px;padding:13px;max-height:32vh;overflow:auto}
+.gv-terreno-line-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#53707e;font-size:13px}
+.gv-terreno-line-top button{min-width:44px;font-size:22px;padding:4px}
+.gv-terreno-line h2{font-size:19px;line-height:1.25;margin:4px 0;overflow-wrap:anywhere}
+.gv-terreno-line p{color:#426175;margin:7px 0;overflow-wrap:anywhere}
+.gv-terreno-line>button{width:100%}
+@media(min-width:680px){.gv-terreno-header,.gv-terreno-bar,.gv-terreno-line{max-width:580px;left:50%;right:auto;transform:translateX(-50%);width:calc(100% - 24px)}.gv-terreno-activo #mapa .leaflet-top{top:16px}.gv-terreno-activo #mapa .leaflet-bottom.leaflet-left{bottom:22px}}
+@media(max-height:480px){.gv-terreno-line{max-height:38vh}.gv-terreno-header{padding:5px 10px}.gv-terreno-bar{padding:6px}.gv-terreno-activo #mapa .leaflet-top{top:62px}}
+/* Candidate disambiguation for tapping parallel/crossing lines in full or terrain view. */
+.gv-touch-choices{color:#203847;width:min(290px,calc(100vw - 74px));font:14px/1.35 system-ui,sans-serif}
+.gv-touch-choices>strong{font-size:16px}.gv-touch-choices p{margin:6px 0}
+.gv-touch-choices-list{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+.gv-touch-choices button{width:100%;min-height:48px;border:1px solid #afc9d7;background:#f2f8fb;color:#163c53;border-radius:8px;padding:9px 10px;font:inherit;text-align:left;overflow-wrap:anywhere;cursor:pointer}
+.gv-touch-choices button strong,.gv-touch-choices button small{display:block}
+.gv-touch-choices button small{margin-top:3px;color:#4d6879;font-size:12px}
+
+@media(max-width:500px){.gv-terreno-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.gv-terreno-buttons button{width:100%}}
