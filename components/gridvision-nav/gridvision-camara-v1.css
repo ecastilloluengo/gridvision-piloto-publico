@@ -1,0 +1,52 @@
+/* GridVision Camera — phone-first, keyboard and tablet compatible. */
+.gv-terreno-camera {white-space:nowrap;flex:none}
+.gv-terreno-heading{flex:1 1 auto;min-width:0}
+.gv-terreno-activo #mapa .leaflet-top{top:calc(var(--gv-terreno-header-height,68px) + 14px)}
+.gv-cam-dialog{box-sizing:border-box;width:min(98vw,700px);max-width:calc(100vw - 16px);max-height:calc(100dvh - 20px);padding:16px;margin:auto;border:1px solid #a9c5d3;border-radius:16px;background:#f8fbfd;color:#183348;font:14px/1.4 system-ui,sans-serif;overflow:auto;overscroll-behavior:contain;box-shadow:0 14px 50px #09233577}
+.gv-cam-dialog::backdrop{background:#061827b8}
+.gv-cam-dialog *{box-sizing:border-box}
+.gv-cam-dialog [hidden]{display:none!important}
+.gv-cam-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.gv-cam-header h2{font-size:19px;line-height:1.2;margin:0;color:#123448}
+.gv-cam-header .gv-cam-close{flex:none;min-width:44px;min-height:44px;padding:0;font-size:24px}
+.gv-cam-intro{font-size:13px;line-height:1.5;color:#495e71;margin:8px 0 12px}
+.gv-cam-tabs,.gv-cam-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.gv-cam-tabs button,.gv-cam-actions button,.gv-cam-file{flex:1 1 135px}
+.gv-cam-dialog button,.gv-cam-file{appearance:none;display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 12px;border:1px solid #b3c8d4;background:#eaf3f8;color:#173f56;border-radius:9px;font:700 14px/1.3 system-ui,sans-serif;cursor:pointer;text-align:center;overflow-wrap:anywhere}
+.gv-cam-dialog .gv-cam-primary,.gv-cam-tabs button[aria-pressed=true]{color:white;background:#125e92;border-color:#125e92}
+.gv-cam-dialog button:disabled,.gv-cam-file:has(+ input:disabled){opacity:.48;cursor:not-allowed}
+.gv-cam-dialog button:focus-visible,.gv-cam-dialog input:focus-visible,.gv-cam-dialog select:focus-visible,.gv-cam-dialog textarea:focus-visible{outline:3px solid #2c9cc1;outline-offset:2px}
+.gv-cam-preview{position:relative;height:min(40vh,270px);min-height:175px;border-radius:12px;overflow:hidden;background:#122d3d;display:grid;place-items:center;color:#dceff7}
+.gv-cam-preview video,.gv-cam-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.gv-cam-empty{text-align:center;padding:16px;max-width:340px}
+.gv-cam-crosshair{position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%);pointer-events:none;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #183348}
+.gv-cam-crosshair::before,.gv-cam-crosshair::after{content:"";position:absolute;background:white;box-shadow:0 0 1px #173f56}
+.gv-cam-crosshair::before{width:18px;height:2px;left:12px;top:20px}
+.gv-cam-crosshair::after{width:2px;height:18px;left:20px;top:12px}
+.gv-cam-status{font-size:13px;line-height:1.5;background:#edf4f8;border-radius:8px;padding:8px 10px;color:#2e5266;overflow-wrap:anywhere;margin:8px 0}
+.gv-cam-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.gv-cam-dialog label:not(.gv-cam-confirm):not(.gv-cam-file){display:block;margin:5px 0;font-weight:650;color:#264b62}
+.gv-cam-dialog select,.gv-cam-dialog input[type=search],.gv-cam-dialog textarea{width:100%;min-height:44px;border:1px solid #b6c9d5;border-radius:8px;background:white;color:#173447;padding:9px;font:16px/1.3 system-ui,sans-serif}
+.gv-cam-dialog textarea{resize:vertical}
+.gv-cam-dialog h3{font-size:16px;margin:14px 0 7px}
+.gv-cam-dialog input[type=file]{position:absolute;left:-9999px;width:1px;height:1px}
+.gv-cam-candidates{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.gv-cam-dialog button.gv-cam-candidate{display:block;text-align:left;min-height:52px;background:#fff;color:#193b50;padding:10px;border:1px solid #bdced7}
+.gv-cam-candidate strong,.gv-cam-candidate small{display:block}
+.gv-cam-candidate small{font-size:12px;color:#496477;margin-top:4px;font-weight:500;line-height:1.35}
+.gv-cam-dialog button.gv-cam-candidate[aria-pressed=true]{border:2px solid #1680ad;background:#e3f3fa;padding:9px}
+.gv-cam-empty-list{color:#5a7182;font-size:13px;margin:8px}
+.gv-cam-chosen{font-size:13px;line-height:1.45;background:#e2f1e8;padding:9px;color:#245640;border-radius:8px;overflow-wrap:anywhere}
+.gv-cam-confirm{display:flex;align-items:flex-start;gap:9px;padding:12px 8px;margin:12px 0;background:#fff7dc;border:1px solid #dfcc9b;border-radius:8px;color:#644f1e;min-height:44px;line-height:1.5}
+.gv-cam-confirm input{flex:none;width:22px;height:22px;accent-color:#126591;margin:1px 0}
+.gv-cam-dialog .gv-cam-save{width:100%;font-size:15px}
+.gv-cam-record{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;border:1px solid #bdd0db;border-radius:12px;margin:12px 0;padding:10px;background:white}
+.gv-cam-record>img{width:90px;height:90px;object-fit:cover;border-radius:8px;background:#e0e9ee}
+.gv-cam-record-info{overflow-wrap:anywhere;min-width:0}
+.gv-cam-record-info strong,.gv-cam-record-info small{display:block}
+.gv-cam-record-info small{margin-top:3px;color:#5d7786;font-size:12px}
+.gv-cam-record-info p{margin:5px 0;font-size:13px}
+.gv-cam-record .gv-cam-actions{grid-column:1/-1;margin:0}
+@media(max-width:450px){.gv-cam-dialog{padding:12px}.gv-cam-options{gap:6px}.gv-cam-actions button,.gv-cam-file{flex:1 1 120px}.gv-terreno-header .gv-terreno-camera{padding:9px;min-width:44px}.gv-terreno-heading small{font-size:11px}}
+
+.gv-cam-live-hint{position:absolute;left:8px;right:8px;bottom:8px;border-radius:8px;padding:7px 9px;background:#061827e6;color:white;font-size:12px;font-weight:650;line-height:1.3;pointer-events:none;overflow-wrap:anywhere}

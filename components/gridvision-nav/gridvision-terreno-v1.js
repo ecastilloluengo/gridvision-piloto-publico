@@ -12,7 +12,9 @@
   const header=el('div','','gv-terreno-header');header.hidden=true;header.setAttribute('aria-label','Controles de vista Terreno');
   const heading=el('div','','gv-terreno-heading');
   const title=el('strong','GridVision · Terreno');const hint=el('small','Sin clima · mapa de consulta, sin rutas guiadas');heading.append(title,hint);
-  const exitButton=btn('Volver',()=>leave(),'gv-terreno-back');header.append(heading,exitButton);
+  const exitButton=btn('Volver',()=>leave(),'gv-terreno-back');
+  const camera=btn('📷',()=>window.GridVisionCamara?.open?.(),'gv-terreno-camera');camera.title='Identificar con cámara';camera.setAttribute('aria-label','Identificar con cámara');
+  header.append(heading,camera,exitButton);
   const bar=el('div','','gv-terreno-bar');bar.hidden=true;
   const status=el('div','GPS desactivado','gv-terreno-status');status.setAttribute('role','status');
   const controls=el('div','','gv-terreno-buttons');
@@ -33,8 +35,8 @@
     if(map.hasLayer(item.entry.layer))item.entry.layer.openPopup(item.ll);
   });
   sheet.append(top,name,detail,full);main.append(header,bar,sheet);
-  const sizeBar=()=>{if(!bar.hidden) main.style.setProperty('--gv-terreno-bar-height',bar.offsetHeight+'px');};
-  if(typeof ResizeObserver!=='undefined')new ResizeObserver(sizeBar).observe(bar);
+  const sizeBar=()=>{if(!bar.hidden) main.style.setProperty('--gv-terreno-bar-height',bar.offsetHeight+'px');if(!header.hidden)main.style.setProperty('--gv-terreno-header-height',header.offsetHeight+'px');};
+  if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(sizeBar);observer.observe(bar);observer.observe(header);}
   window.addEventListener('resize',sizeBar);
   for(const n of [header,bar,sheet]){
     L.DomEvent.disableClickPropagation(n);L.DomEvent.disableScrollPropagation(n);
