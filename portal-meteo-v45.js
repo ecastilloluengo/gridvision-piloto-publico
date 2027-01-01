@@ -1471,9 +1471,9 @@ async function cargarClima(id, zona) {
     await Promise.all(Object.entries(zonas).map(([id, zona]) => cargarClima(id, zona)));
   }
 
-  const enlacesOffice365 = {
+  const enlacesModulos = {
     novedades:
-      "https://ingenieriacivilvicentesa.sharepoint.com/sites/OperacionesPecketEnergy/Lists/Novedades%20Operacionales/AllItems.aspx?FocusModeOff=1",
+      "https://bitacora-pecket-energy.comfortingflour8.chatgpt.site/",
 
     fatiga:
       "https://ingenieriacivilvicentesa.sharepoint.com/sites/OperacionesPecketEnergy/Lists/Monitoreo%20Fatiga%20y%20Somnolencia/AllItems.aspx"
@@ -1481,10 +1481,10 @@ async function cargarClima(id, zona) {
 
   function abrirModulo(name) {
 
-    if (enlacesOffice365[name]) {
+    if (enlacesModulos[name]) {
       window.open(
-        enlacesOffice365[name],
-        "_blank"
+        enlacesModulos[name],
+        "_blank", "noopener,noreferrer"
       );
 
       return;
