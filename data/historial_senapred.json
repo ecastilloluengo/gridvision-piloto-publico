@@ -107,10 +107,16 @@
       "maxBrechaMin": 43
     },
     "2027-01-01": {
-      "consultas": 32,
+      "consultas": 37,
       "primera": "2027-01-01T00:01:10.524015-03:00",
-      "ultima": "2027-01-01T20:31:24.500494-03:00",
+      "ultima": "2027-01-01T23:44:16.972763-03:00",
       "maxBrechaMin": 46
+    },
+    "2027-01-02": {
+      "consultas": 5,
+      "primera": "2027-01-02T00:21:29.383680-03:00",
+      "ultima": "2027-01-02T03:01:30.164562-03:00",
+      "maxBrechaMin": 40
     }
   },
   "eventos": {
@@ -698,7 +704,7 @@
           ],
           "url": "se-declara-alerta-temprana-preventiva-para-las-provincias-de-magallanes-y-ultima-esperanza-por-amenaza-de-incendios-forestales-2026-12-31-16-18-22",
           "primeraObservacion": "2026-12-31T16:41:07.505025-03:00",
-          "ultimaObservacion": "2027-01-01T20:31:24.500494-03:00"
+          "ultimaObservacion": "2027-01-02T03:01:30.164562-03:00"
         }
       },
       "dias": {
@@ -707,6 +713,10 @@
           "PEVP": "ATP"
         },
         "2027-01-01": {
+          "PECN": "ATP",
+          "PEVP": "ATP"
+        },
+        "2027-01-02": {
           "PECN": "ATP",
           "PEVP": "ATP"
         }
@@ -733,18 +743,22 @@
           ],
           "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-tormentas-electricas-2027-01-01-18-05-38",
           "primeraObservacion": "2027-01-01T18:21:03.101339-03:00",
-          "ultimaObservacion": "2027-01-01T20:31:24.500494-03:00"
+          "ultimaObservacion": "2027-01-02T03:01:30.164562-03:00"
         }
       },
       "dias": {
         "2027-01-01": {
           "Capullo": "ATP",
           "Pulelfu": "ATP"
+        },
+        "2027-01-02": {
+          "Capullo": "ATP",
+          "Pulelfu": "ATP"
         }
       }
     }
   },
-  "ultimoCommit": "530aef0f17037f3708a38508ca4385d49dac7406",
-  "ultimaConsulta": "2027-01-01T20:31:24.500494-03:00",
+  "ultimoCommit": "c2fe8c2521ff040a7065b626ebdb30a80a8dad40",
+  "ultimaConsulta": "2027-01-02T03:01:30.164562-03:00",
   "omitidas": 0
 }
