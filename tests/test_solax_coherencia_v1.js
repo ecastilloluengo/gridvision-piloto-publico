@@ -32,6 +32,25 @@ test('normalización operacional y espera son independientes de comunicar cero k
   const espera=crear(a,now);assert.equal(espera.estado,'ESPERA');assert.equal(espera.enEspera,1);
   assert.equal(espera.conTelemetria,3);assert.equal(espera.operativos,2);
 });
+test('espera nocturna normal cuenta 3/3 sin confundir falla, mantenimiento ni dato antiguo',()=>{
+  const n=Date.parse('2027-01-02T02:07:00Z');
+  const a=equipos(n-4*60000).map(e=>({...e,nivel:'espera',estado:'ESPERA',potencia_ac:0}));
+  const noche={esNoche:()=>true};
+  let m=crear(a,n,noche);
+  assert.equal(m.operativos,0);assert.equal(m.enEsperaNocturna,3);assert.equal(m.okOEsperaNocturna,3);
+  assert.equal(m.estado,'ESPERA');assert.equal(m.potenciaTotalKw,0);
+  assert.equal(crear(a,n).okOEsperaNocturna,0); // no es noche
+  assert.equal(crear(a,n,{...noche,alarmaActiva:true}).okOEsperaNocturna,0);
+  const falla=a.map(e=>({...e}));falla[2].nivel='falla';falla[2].estado='FALLA RECUPERABLE';
+  m=crear(falla,n,noche);assert.equal(m.okOEsperaNocturna,2);assert.equal(m.estado,'FALLA');
+  const estados=a.map((e,i)=>({...e,estado:['STANDBY','ACTUALIZANDO','ESTADO 999'][i]}));
+  assert.equal(crear(estados,n,noche).okOEsperaNocturna,1);
+  const autotest=a.map((e,i)=>({...e,estado:i===2?'AUTOTEST':'SLEEP'}));
+  assert.equal(crear(autotest,n,noche).okOEsperaNocturna,2);
+  const sinDatos=a.map(e=>({...e}));sinDatos[0].ultimo_dato=iso(n-600001);sinDatos[1].potencia_ac=null;
+  assert.equal(crear(sinDatos,n,noche).okOEsperaNocturna,1);
+  assert.equal(crear(a,n,{esNoche:t=>t===n}).okOEsperaNocturna,0); // lectura diurna
+});
 test('vencimiento exacto y escalonado: no sumar potencia antigua ni certificar una falla antigua',()=>{
   const a=equipos();a[0].ultimo_dato=iso(now-600000);a[2].ultimo_dato=iso(now-600000);
   assert.equal(crear(a,now).conTelemetria,3);
@@ -164,7 +183,7 @@ test('tarjeta y modal reales conservan potencia, estados y hora al recibir actua
   send(equipos());
   check('88,39 kW','2 / 3',['2/3','1/3','0/3']);
   assert.equal(txt('gv-res-p-lo-aguirre'),'88,39 kW');
-  assert.equal(get('solar-inverters-lo-aguirre').previousElementSibling.textContent,'Operativos confirmados');
+  assert.equal(get('solar-inverters-lo-aguirre').previousElementSibling.textContent,'OK / espera nocturna');
   assert.ok(get('gv-solax-v7-potencias').textContent.includes(txt('solar-update-lo-aguirre')));
   const partial=equipos();partial[0].ultimo_dato=iso(now-599500);
   send(partial);check('88,39 kW','2 / 3',['2/3','1/3','0/3']);
@@ -174,6 +193,20 @@ test('tarjeta y modal reales conservan potencia, estados y hora al recibir actua
   check('41,96 kW','1 / 3',['1/3','1/3','1/3']);
   assert.equal(txt('gv-res-p-lo-aguirre'),'41,96 kW*');
   assert.equal(get('gv-solax-v5-dialogo').open,true);
+  // Reproducir la captura del 1 de enero 23:07 Chile, sin llamar al fabricante.
+  clock=Date.parse('2027-01-02T02:07:00Z');
+  const nocturnos=equipos(clock-4*60000).map(e=>({...e,estado:'ESPERA',nivel:'espera',potencia_ac:0}));
+  send(nocturnos);check('0 kW','3 / 3',['3/3','0/3','0/3']);
+  assert.equal(txt('solar-status-lo-aguirre'),'ESPERA');
+  assert.match(txt('solar-inverters-detail-lo-aguirre'),/3 en espera nocturna normal/);
+  assert.equal(window.__gvSolaxLoAguirreEstado.operativos,0);
+  assert.equal(window.__gvSolaxLoAguirreEstado.conTelemetria,3);
+  assert.equal(txt('gv-res-inv'),'3 / 14');
+  const conFalla=nocturnos.map((e,i)=>i===2?{...e,nivel:'falla',estado:'FALLA RECUPERABLE'}:e);
+  send(conFalla);check('0 kW','2 / 3',['2/3','1/3','0/3']);
+  assert.equal(txt('solar-status-lo-aguirre'),'FALLA');
+  const antiguos=nocturnos.map((e,i)=>i===2?{...e,ultimo_dato:iso(clock-600001)}:e);
+  send(antiguos);check('0 kW','2 / 3',['2/3','0/3','1/3']);
   nav.onLine=false;
   window.pintarSolarLoAguirre({datos:null,error:new Error('offline'),verificando:false});
   assert.equal(txt('solar-inverters-lo-aguirre'),'-- / 3');

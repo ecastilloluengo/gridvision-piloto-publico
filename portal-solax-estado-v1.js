@@ -16,7 +16,7 @@
     const n = Number(v);
     return Number.isFinite(n) ? n : null;
   }
-  function crear(entrada, ahora=Date.now()) {
+  function crear(entrada, ahora=Date.now(), {esNoche=()=>false, alarmaActiva=false}={}) {
     const lista = Array.isArray(entrada) ? entrada : [];
     const filas = NOMINALES.map(nominal => {
       // No sumar dos veces un equipo ni aceptar un inventario ambiguo.
@@ -43,6 +43,13 @@
     const fallasVigentes = vigentes.filter(e => e.nivel === 'falla').length;
     const fallasConocidas = filas.filter(e => e.nivel === 'falla').length;
     const enEspera = vigentes.filter(e => e.nivel === 'espera').length;
+    // Espera nocturna esperada, no confirmación de generación ni disponibilidad contractual.
+    // El servidor también agrupa AUTOTEST, ACTUALIZANDO y estados desconocidos como espera.
+    const estadosNocturnos = new Set(['ESPERA', 'SLEEP', 'STANDBY']);
+    const enEsperaNocturna = !alarmaActiva && esNoche(ahora) ? vigentes.filter(e =>
+      e.nivel === 'espera' && e.potenciaKw === 0 && esNoche(e.fechaMs) &&
+      estadosNocturnos.has(e.estado.trim().toUpperCase())).length : 0;
+    const okOEsperaNocturna = operativos + enEsperaNocturna;
     const sinVerificar = total - vigentes.length;
     const potenciaTotalKw = conTelemetria ? telemetria.reduce((s,e) => s + e.potenciaKw, 0) : null;
     const ultima = vigentes.reduce((a,e) => !a || e.fechaMs > a.fechaMs ? e : a, null);
@@ -53,7 +60,7 @@
       conTelemetria < total || sinVerificar ? 'COMUNICACIÓN PARCIAL' :
       operativos === total ? 'OK' : 'ESPERA';
     return Object.freeze({filas:Object.freeze(filas),total,operativos,fallasVigentes,fallasConocidas,
-      enEspera,sinVerificar,conTelemetria,potenciaTotalKw,potenciaTexto:formato(potenciaTotalKw),
+      enEspera,enEsperaNocturna,okOEsperaNocturna,sinVerificar,conTelemetria,potenciaTotalKw,potenciaTexto:formato(potenciaTotalKw),
       ultimaFuente,textoLectura,venceEn,estado});
   }
   const api = {crear,formato};

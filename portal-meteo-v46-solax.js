@@ -262,7 +262,7 @@ window.GVPortalContadoresOffline = {
       const nombres = {
         power: historico ? 'Potencia registrada' : 'Potencia actual',
         energy: historico ? 'Energia registrada' : 'Energ\u00EDa hoy',
-        inverters: id === 'lo-aguirre' ? 'Operativos confirmados' : historico
+        inverters: id === 'lo-aguirre' ? 'OK / espera nocturna' : historico
           ? 'Ultimo conteo'
           : 'Inversores'
       };
@@ -821,14 +821,14 @@ window.GVPortalContadoresOffline = {
         inversores.textContent = conteo;
 
         inversores.title = id === 'lo-aguirre'
-          ? 'Inversores operativos confirmados'
+          ? 'Equipos OK o en espera nocturna normal, según estado vigente de SolaX'
           : 'Inversores con telemetria en la consulta actual';
 
         const etiqueta =
           inversores.parentElement?.querySelector('span');
 
         if (etiqueta) {
-          etiqueta.textContent = id === 'lo-aguirre' ? 'Operativos confirmados' : ['techo','paidahuen'].includes(id) ? 'Inversores informados' : 'Inversores';
+          etiqueta.textContent = id === 'lo-aguirre' ? 'OK / espera nocturna' : ['techo','paidahuen'].includes(id) ? 'Inversores informados' : 'Inversores';
         }
       }
     }
@@ -1767,15 +1767,19 @@ async function cargarClima(id, zona) {
 
       const inversores = Array.isArray(datos.inversores) ? datos.inversores.filter(Boolean) : [];
       const ahoraSolax = Date.now();
-      const modelo = window.GVSolaxEstado.crear(inversores, ahoraSolax);
+      const alarmasFabricante = window.GVSolaxAlarmas?.leer(datos, ahoraSolax);
+      const modelo = window.GVSolaxEstado.crear(inversores, ahoraSolax, {
+        esNoche: fecha => solarOffline.esNochePFV(id, fecha),
+        alarmaActiva: (alarmasFabricante?.cantidad ?? 0) > 0
+      });
       const {total:totalInversores, operativos, fallasConocidas, fallasVigentes,
-        enEspera, sinVerificar, conTelemetria, potenciaTotalKw, ultimaFuente} = modelo;
+        enEspera, enEsperaNocturna, okOEsperaNocturna, sinVerificar, conTelemetria, potenciaTotalKw, ultimaFuente} = modelo;
       solarOffline.guardarEnergiaSolax(inversores, ahoraSolax);
 
-      actualizarInversoresSolar(id, operativos, totalInversores);
+      actualizarInversoresSolar(id, okOEsperaNocturna, totalInversores);
       const indicadorOperativos = document.getElementById('solar-inverters-' + id);
       if (indicadorOperativos) indicadorOperativos.title =
-        'Inversores confirmados en estado OK con lectura vigente';
+        'Equipos OK o en espera nocturna normal con lectura vigente. No equivale a generación ni disponibilidad contractual.';
 
       // GRIDVISION SOLAX DISENO V5: resumen discreto + diagnostico modal.
       const detalle = document.getElementById("solar-inverters-detail-lo-aguirre");
@@ -1807,6 +1811,11 @@ async function cargarClima(id, zona) {
             (fallasAntiguas > 0
               ? ` \u00B7 \u00DAltimo estado: falla en ${fallasAntiguas}`
               : "");
+        } else if (enEsperaNocturna > 0) {
+          mensajeOperacional =
+            `${enEsperaNocturna} en espera nocturna normal` +
+            (operativos ? ` · ${operativos} en estado OK` : '') +
+            (enEspera > enEsperaNocturna ? ` · ${enEspera - enEsperaNocturna} en otra espera` : '');
         } else if (enEspera > 0) {
           mensajeOperacional =
             `${enEspera} inversor(es) en espera` +
@@ -1858,11 +1867,13 @@ async function cargarClima(id, zona) {
 
         const notaDiag = dialogo.querySelector(".gv-solax-v5-nota");
         notaDiag.textContent = "Estado comunicado por SolaX. Una lectura antigua no confirma el estado actual." +
-          (enEspera ? ` ${enEspera}/${totalInversores} en espera.` : "");
+          (enEsperaNocturna ? ` ${enEsperaNocturna}/${totalInversores} en espera nocturna normal, ${operativos} en estado OK.` :
+          enEspera ? ` ${enEspera}/${totalInversores} en espera.` : "") +
+          " El conteo OK / espera nocturna no certifica generación ni disponibilidad contractual.";
         const indicadores = dialogo.querySelector("#gv-solax-v5-indicadores");
         indicadores.replaceChildren();
         for (const [titulo, valor, clase] of [
-          ["Operativos confirmados", `${operativos}/${totalInversores}`, "ok"],
+          ["OK / espera nocturna", `${okOEsperaNocturna}/${totalInversores}`, "ok"],
           ["Fallas vigentes", `${fallasVigentes}/${totalInversores}`, fallasVigentes ? "falla" : "vigente"],
           ["Sin estado vigente", `${sinVerificar}/${totalInversores}`, sinVerificar ? "antiguo" : "vigente"]
         ]) {
@@ -2005,10 +2016,9 @@ async function cargarClima(id, zona) {
       }
       if (indicadorOperativos) {
         delete indicadorOperativos.dataset.gvSolarHistorico;
-        indicadorOperativos.title = 'Inversores confirmados en estado OK con lectura vigente';
+        indicadorOperativos.title = 'Equipos OK o en espera nocturna normal con lectura vigente. No equivale a generación ni disponibilidad contractual.';
       }
       // La etiqueta tecnica no cambia potencia, energia, conteo ni captura offline.
-      const alarmasFabricante = window.GVSolaxAlarmas?.leer(datos);
       if (estado === "OK") {
         if (!alarmasFabricante) actualizarEstadoSolar(id, verificando ? "VERIFICANDO" : "SIN VERIFICAR", "estado-espera");
         else if (alarmasFabricante.cantidad > 0) actualizarEstadoSolar(id, "ALARMA ACTIVA", "estado-espera");
