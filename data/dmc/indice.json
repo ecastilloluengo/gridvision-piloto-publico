@@ -1,16 +1,36 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2027-01-01 21:07",
+  "catalogoActualizadoEn": "2027-01-02 04:55",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2027-01-02T07:50:22+00:00",
+  "ultimaConsultaExitosa": "2027-01-02T08:00:34+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "4261b8b66478185b884085274199a8cbdb4435fc1fd76e5b61081d77dacc383e",
-    "bytes": 497343
+    "sha256": "1a27d3d76e3ee4d7dd923bad653417c50138798411f6d3eea1714b16076fd854",
+    "bytes": 563928
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
+    {
+      "codigo": "A2/2027",
+      "tipo": "Aviso",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Altas Temperaturas en zonas de la región de Magallanes",
+      "desdeTexto": "la tarde del lunes 04 de enero del 2027",
+      "hastaTexto": "la noche del lunes 04 de enero del 2027",
+      "fechaInicioDia": "2027-01-04",
+      "fechaFinDia": "2027-01-04",
+      "fechaEmision": "2027-01-02T04:50:00-03:00",
+      "regiones": [
+        "Magallanes"
+      ],
+      "numeroPoligonos": 2,
+      "archivoGeojson": "data/dmc/A2_2027.geojson",
+      "archivoCobertura": "data/dmc/A2_2027_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A2_2027_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A2_2027_documento.json"
+    },
     {
       "codigo": "A726-2/2026",
       "tipo": "Aviso",
@@ -146,5 +166,5 @@
       "archivoDocumento": "data/dmc/A729_2026_documento.json"
     }
   ],
-  "generadoEn": "2027-01-01T21:10:25.242109-03:00"
+  "generadoEn": "2027-01-02T05:00:34.736578-03:00"
 }
