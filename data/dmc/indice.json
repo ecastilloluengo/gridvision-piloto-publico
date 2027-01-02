@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2027-01-01 20:10",
+  "catalogoActualizadoEn": "2027-01-01 21:07",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2027-01-02T00:00:32+00:00",
+  "ultimaConsultaExitosa": "2027-01-02T00:10:25+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "d09dcdfeebfa6578aa82e92bd0b6f98c7c9d4c7b91c7343fe2dd66ce78ee78b3",
-    "bytes": 593569
+    "sha256": "4261b8b66478185b884085274199a8cbdb4435fc1fd76e5b61081d77dacc383e",
+    "bytes": 497343
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -144,29 +144,7 @@
       "archivoImpactos": "data/dmc/A729_2026_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A729_2026_documento.json"
-    },
-    {
-      "codigo": "AA218/2026",
-      "tipo": "Alerta",
-      "fenomeno": "Altas Temperaturas",
-      "titulo": "Evento de Altas Temperaturas Extremas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
-      "desdeTexto": "la madrugada del viernes 01 de enero del 2027",
-      "hastaTexto": "la noche del viernes 01 de enero del 2027",
-      "fechaInicioDia": "2027-01-01",
-      "fechaFinDia": "2027-01-01",
-      "fechaEmision": "2026-12-29T14:17:00-03:00",
-      "regiones": [
-        "La Araucanía",
-        "Los Lagos",
-        "Los Ríos"
-      ],
-      "numeroPoligonos": 7,
-      "archivoGeojson": "data/dmc/AA218_2026.geojson",
-      "archivoCobertura": "data/dmc/AA218_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/AA218_2026_impactos.json",
-      "observacion": "Este evento también afectará la comuna de Valdivia",
-      "archivoDocumento": "data/dmc/AA218_2026_documento.json"
     }
   ],
-  "generadoEn": "2027-01-01T20:10:29.053280-03:00"
+  "generadoEn": "2027-01-01T21:10:25.242109-03:00"
 }
