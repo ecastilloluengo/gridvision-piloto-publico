@@ -1,12 +1,12 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2027-01-02 04:55",
+  "catalogoActualizadoEn": "2027-01-02 10:12",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2027-01-02T13:10:22+00:00",
+  "ultimaConsultaExitosa": "2027-01-02T13:20:56+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "1a27d3d76e3ee4d7dd923bad653417c50138798411f6d3eea1714b16076fd854",
-    "bytes": 563928
+    "sha256": "7256a346859f7e48173afbd67859e71401a053ae0c2ab4953001c17246d1867a",
+    "bytes": 565708
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
@@ -53,6 +53,28 @@
       "archivoImpactos": "data/dmc/A726-2_2026_impactos.json",
       "observacion": "Este evento también afectará la comuna de Valdivia",
       "archivoDocumento": "data/dmc/A726-2_2026_documento.json"
+    },
+    {
+      "codigo": "A1-1/2027",
+      "tipo": "Aviso",
+      "fenomeno": "Tormentas Eléctricas",
+      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
+      "desdeTexto": "la tarde del sábado 02 de enero del 2027",
+      "hastaTexto": "la noche del domingo 03 de enero del 2027",
+      "fechaInicioDia": "2027-01-02",
+      "fechaFinDia": "2027-01-03",
+      "fechaEmision": "2027-01-02T10:07:00-03:00",
+      "regiones": [
+        "La Araucanía",
+        "Los Lagos",
+        "Los Ríos"
+      ],
+      "numeroPoligonos": 7,
+      "archivoGeojson": "data/dmc/A1-1_2027.geojson",
+      "archivoCobertura": "data/dmc/A1-1_2027_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A1-1_2027_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A1-1_2027_documento.json"
     },
     {
       "codigo": "A719-2/2026",
@@ -123,28 +145,6 @@
       "archivoDocumento": "data/dmc/A715-9_2026_documento.json"
     },
     {
-      "codigo": "A1/2027",
-      "tipo": "Aviso",
-      "fenomeno": "Tormentas Eléctricas",
-      "titulo": "Probables Tormentas Eléctricas en zonas de las regiones de La Araucanía, Los Ríos y Los Lagos",
-      "desdeTexto": "la tarde del sábado 02 de enero del 2027",
-      "hastaTexto": "la noche del sábado 02 de enero del 2027",
-      "fechaInicioDia": "2027-01-02",
-      "fechaFinDia": "2027-01-02",
-      "fechaEmision": "2027-01-01T12:27:00-03:00",
-      "regiones": [
-        "La Araucanía",
-        "Los Lagos",
-        "Los Ríos"
-      ],
-      "numeroPoligonos": 7,
-      "archivoGeojson": "data/dmc/A1_2027.geojson",
-      "archivoCobertura": "data/dmc/A1_2027_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A1_2027_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A1_2027_documento.json"
-    },
-    {
       "codigo": "A729/2026",
       "tipo": "Aviso",
       "fenomeno": "Precipitaciones",
@@ -166,5 +166,5 @@
       "archivoDocumento": "data/dmc/A729_2026_documento.json"
     }
   ],
-  "generadoEn": "2027-01-02T05:00:34.736578-03:00"
+  "generadoEn": "2027-01-02T10:20:55.849772-03:00"
 }
