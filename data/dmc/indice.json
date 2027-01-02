@@ -1,16 +1,38 @@
 {
   "alcanceCatalogo": "DECLARADO_COMPLETO",
-  "catalogoActualizadoEn": "2027-01-02 10:12",
+  "catalogoActualizadoEn": "2027-01-02 14:35",
   "origenCatalogo": "https://archivos.meteochile.gob.cl/portaldmc/AAA/datos_AAA.json",
-  "ultimaConsultaExitosa": "2027-01-02T17:30:28+00:00",
+  "ultimaConsultaExitosa": "2027-01-02T17:40:46+00:00",
   "snapshotV14": {
     "archivo": "data/dmc/snapshot_v14.json",
-    "sha256": "7256a346859f7e48173afbd67859e71401a053ae0c2ab4953001c17246d1867a",
-    "bytes": 565708
+    "sha256": "acacfc455d4c84d4258ff00fbd74458315488d6095aa345a78633d84ade33013",
+    "bytes": 580709
   },
   "fuente": "DMC",
   "modoActualizacion": "INSTANTANEA_DMC",
   "avisos": [
+    {
+      "codigo": "A719-3/2026",
+      "tipo": "Aviso",
+      "fenomeno": "Altas Temperaturas",
+      "titulo": "Altas Temperaturas en litoral de las regiones de Arica y Parinacota, Tarapacá y Antofagasta",
+      "desdeTexto": "la tarde del sábado 02 de enero del 2027",
+      "hastaTexto": "la tarde del martes 05 de enero del 2027",
+      "fechaInicioDia": "2027-01-02",
+      "fechaFinDia": "2027-01-05",
+      "fechaEmision": "2027-01-02T14:30:00-03:00",
+      "regiones": [
+        "Antofagasta",
+        "Arica y Parinacota",
+        "Tarapacá"
+      ],
+      "numeroPoligonos": 3,
+      "archivoGeojson": "data/dmc/A719-3_2026.geojson",
+      "archivoCobertura": "data/dmc/A719-3_2026_cobertura.geojson",
+      "archivoImpactos": "data/dmc/A719-3_2026_impactos.json",
+      "observacion": "",
+      "archivoDocumento": "data/dmc/A719-3_2026_documento.json"
+    },
     {
       "codigo": "A2/2027",
       "tipo": "Aviso",
@@ -75,26 +97,6 @@
       "archivoImpactos": "data/dmc/A1-1_2027_impactos.json",
       "observacion": "",
       "archivoDocumento": "data/dmc/A1-1_2027_documento.json"
-    },
-    {
-      "codigo": "A719-2/2026",
-      "tipo": "Aviso",
-      "fenomeno": "Altas Temperaturas",
-      "titulo": "Altas Temperaturas en litoral de la región de Antofagasta",
-      "desdeTexto": "la tarde del viernes 01 de enero del 2027",
-      "hastaTexto": "la tarde del domingo 03 de enero del 2027",
-      "fechaInicioDia": "2027-01-01",
-      "fechaFinDia": "2027-01-03",
-      "fechaEmision": "2026-12-31T16:36:00-03:00",
-      "regiones": [
-        "Antofagasta"
-      ],
-      "numeroPoligonos": 1,
-      "archivoGeojson": "data/dmc/A719-2_2026.geojson",
-      "archivoCobertura": "data/dmc/A719-2_2026_cobertura.geojson",
-      "archivoImpactos": "data/dmc/A719-2_2026_impactos.json",
-      "observacion": "",
-      "archivoDocumento": "data/dmc/A719-2_2026_documento.json"
     },
     {
       "codigo": "A728/2026",
@@ -166,5 +168,5 @@
       "archivoDocumento": "data/dmc/A729_2026_documento.json"
     }
   ],
-  "generadoEn": "2027-01-02T10:20:55.849772-03:00"
+  "generadoEn": "2027-01-02T14:40:46.201816-03:00"
 }

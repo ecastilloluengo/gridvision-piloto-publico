@@ -1,0 +1,198 @@
+{
+  "codigo": "A719-3/2026",
+  "tipo": "Aviso",
+  "titulo": "Altas Temperaturas en litoral de las regiones de Arica y Parinacota, Tarapacá y Antofagasta",
+  "fenomeno": "Altas Temperaturas",
+  "emisionTexto": "Sábado 2 de enero del 2027 a las 14:30 hrs.",
+  "condicionSinoptica": "Alta presión cálida",
+  "desde": "la tarde del sábado 02 de enero del 2027",
+  "hasta": "la tarde del martes 05 de enero del 2027",
+  "observacion": "",
+  "textoZonaAfecta": "Arica y Parinacota (Litoral)\nTarapacá (Litoral)\nAntofagasta (Litoral)",
+  "tablaTitulo": "Valores estimados de temperatura en grados Celsius (°C)",
+  "tablaFilas": [
+    [
+      {
+        "encabezado": true,
+        "colspan": 5,
+        "texto": "Región: Arica y Parinacota"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "sábado 02"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 03"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 04"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 05"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Litoral"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "29-31"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "29-31"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "29-31"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "29-31"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 5,
+        "texto": "Región: Tarapacá"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "sábado 02"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 03"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 04"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 05"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Litoral"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "29-31"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "29-31"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "29-31"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "29-31"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 5,
+        "texto": "Región: Antofagasta"
+      }
+    ],
+    [
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "Zona"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "sábado 02"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "domingo 03"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "lunes 04"
+      },
+      {
+        "encabezado": true,
+        "colspan": 1,
+        "texto": "martes 05"
+      }
+    ],
+    [
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "Litoral"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      },
+      {
+        "encabezado": false,
+        "colspan": 1,
+        "texto": "28-30"
+      }
+    ]
+  ]
+}
