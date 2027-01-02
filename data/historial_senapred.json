@@ -113,10 +113,10 @@
       "maxBrechaMin": 46
     },
     "2027-01-02": {
-      "consultas": 5,
+      "consultas": 21,
       "primera": "2027-01-02T00:21:29.383680-03:00",
-      "ultima": "2027-01-02T03:01:30.164562-03:00",
-      "maxBrechaMin": 40
+      "ultima": "2027-01-02T12:41:17.243855-03:00",
+      "maxBrechaMin": 41
     }
   },
   "eventos": {
@@ -704,7 +704,7 @@
           ],
           "url": "se-declara-alerta-temprana-preventiva-para-las-provincias-de-magallanes-y-ultima-esperanza-por-amenaza-de-incendios-forestales-2026-12-31-16-18-22",
           "primeraObservacion": "2026-12-31T16:41:07.505025-03:00",
-          "ultimaObservacion": "2027-01-02T03:01:30.164562-03:00"
+          "ultimaObservacion": "2027-01-02T12:41:17.243855-03:00"
         }
       },
       "dias": {
@@ -743,7 +743,7 @@
           ],
           "url": "se-declara-alerta-temprana-preventiva-para-la-region-de-los-lagos-por-tormentas-electricas-2027-01-01-18-05-38",
           "primeraObservacion": "2027-01-01T18:21:03.101339-03:00",
-          "ultimaObservacion": "2027-01-02T03:01:30.164562-03:00"
+          "ultimaObservacion": "2027-01-02T12:41:17.243855-03:00"
         }
       },
       "dias": {
@@ -758,7 +758,7 @@
       }
     }
   },
-  "ultimoCommit": "c2fe8c2521ff040a7065b626ebdb30a80a8dad40",
-  "ultimaConsulta": "2027-01-02T03:01:30.164562-03:00",
+  "ultimoCommit": "dbdc3d79ef2721f50896d933641844002732e7cf",
+  "ultimaConsulta": "2027-01-02T12:41:17.243855-03:00",
   "omitidas": 0
 }
